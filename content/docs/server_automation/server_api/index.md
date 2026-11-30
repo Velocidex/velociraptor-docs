@@ -142,7 +142,7 @@ certificates, the CA's certificate, and connection parameters.
 ###### Example
 
 ```
-$ velociraptor --config server.config.yaml config api_client --name Mike --role administrator api.config.yaml
+$ velociraptor --config server.config.yaml config api_client --name Mike --role api api.config.yaml
 ```
 
 This command can be broken into:
@@ -158,12 +158,15 @@ This command can be broken into:
    the user does not exist then it will be created in the datastore and the
    server will need to be restarted for it to recognize the new user.
 
-4. `--role administrator`: This option will also assign a role to the new
-   identity. The role is used to test permissions of what the caller may do. If
-   `--role` is specified then the user will be created on the server if it does
-   not already exist. In the example above the user is granted the role
-   `administrator` which includes all the permissions of the minimal API role
-   `api` - see note below.
+4. `--role api`: This option also assigns a role to the new identity. The role
+   is used to test permissions of what the caller may do. If `--role` is
+   specified then the user will be created on the server if it does not already
+   exist. In the example above the user is granted the `api` role, which is
+   required for API queries and event watching. If the client also needs to
+   perform actions, add the appropriate role as a comma-separated value, such as
+   `--role investigator,api` or `--role administrator,api`. The `administrator`
+   role does not include `api`; without `api`, even an administrator is refused
+   by the API `Query` endpoint.
 
 The API connection string included in the API config is constructed from the
 values `API.hostname` and `API.bindaddress` in the server configuration, so you
@@ -185,14 +188,13 @@ avoid being impacted by the certificate expiry.
 
 ##### Granting roles
 
-For an API user to be able to connect it must have at least the `api` role. This
-is the minimum role to allow external connections to the API. In addition the
-API user will need roles granted that provide it with the permissions that you
-need it to have. The roles and permissions should be appropriate for your
-specific use case. Note that the `administrator` role is very powerful and we
-recommend that external programs NOT be given this role. Instead consider
-carefully what permission the external program requires on the server and select
-the appropriate role for it based on "least permissions" principles.
+An API user needs the `api` role to run queries or watch events. The API client
+also needs roles that grant the permissions for its actions. The roles and
+permissions should be appropriate for your specific use
+case. `administrator` alone is not enough for API queries; it does not grant
+`api`. Note that the `administrator` role is very powerful and we recommend that
+external programs NOT be given this role. Instead, determine what permission the
+external program needs and select the least-privilege role for it.
 
 
 ##### Inspecting roles

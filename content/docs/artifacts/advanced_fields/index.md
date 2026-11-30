@@ -6,7 +6,7 @@ draft: false
 weight: 11
 summary: |
   Artifact fields that provide more advanced functionality.
-last_reviewed: 2025-05-26
+last_reviewed: 2026-11-30
 description: |
   These are less frequently used fields which deal with more advanced artifact
   functionality.
@@ -322,8 +322,19 @@ This is similar to the Unix suid mechanism or the Windows impersonation
 mechanism in that it allows artifact writers to craft a curated set of powerful
 artifacts that can be run by low privileged users in a controlled way.
 
+> [!WARNING] The artifact runs with the impersonated user's authority
+> `impersonate` is not an alternative to granting `IMPERSONATION`; it packages
+> the artifact to run as the target user. The launcher still needs the normal
+> launch permissions for the artifact, such as `COLLECT_SERVER` or
+> `COLLECT_BASIC`, but not `IMPERSONATION` or the target user's other
+> permissions. Because `COLLECT_BASIC` covers client and server artifacts,
+> marking the artifact basic makes it available to every user with that
+> permission. `impersonate` only affects `SERVER` artifacts. A custom
+> artifact can only impersonate the user who saves it; only artifacts loaded
+> by the server itself can impersonate another user.
+
 See [Artifact Security](/docs/artifacts/security/#server-artifacts-and-impersonation)
-for more information.
+for the decision table and the restrictions on impersonating artifacts.
 
 
 ---
