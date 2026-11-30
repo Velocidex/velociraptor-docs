@@ -3,7 +3,7 @@ menutitle: Security
 title: Velociraptor Security Configuration
 date: 2024-01-17
 weight: 46
-last_reviewed: 2026-11-19
+last_reviewed: 2026-11-30
 summary: |
   Velociraptor is a highly privileged service with elevated access to thousands
   of endpoints across the enterprise, so securing the deployment is critical.
@@ -587,43 +587,258 @@ role. You can assign the new user to any number of orgs using the GUI
 
 #### Roles and permissions
 
-Velociraptor users are assigned various permissions to control their
-actions in different orgs. To make it easier to deal with a group of
-permissions, Velociraptor has the concept of a `role`, which is a
-predefined set of permissions.
+Velociraptor controls access with **permissions**. A **role** is a named set of
+permissions that you can assign to a user. Roles are templates: a user can hold
+more than one role, and you can also grant individual permissions directly.
 
-The actual permission check is made against the set of permissions
-the user has. Assigning a role to a user gives them a set of
-permissions, but you can also assign permissions separately.
+The permission check is made against the user's effective permissions, not the
+role name. Assigning a role gives the user the permissions in that role; it does
+not prevent you from granting additional permissions. `READ_RESULTS` is required
+to log into the GUI.
 
 ![Assign Roles and Permissions to a user](user_assign_roles.png)
 
-In this screenshot, `testuser` has the read-only role, which lets
-them read already collected results from clients. The user also has
-the `Label Clients` permission, so they can assign labels to different
-clients (potentially affecting their membership in hunts).
+In this screenshot, `testuser` has the **Read Only** role, which lets them read
+collected results. The user also has the **Label Clients** permission, so they
+can label clients. This combination is not a built-in role; it is a role plus
+one extra permission.
 
-User roles and permissions extend beyond the interface. Because
-Velociraptor is a VQL engine with powerful capabilities for automation
-and post-processing via notebooks, the VQL engine respects the user's
+Roles and permissions are scoped to an org. A user can have different roles in
+different orgs. ACLs apply at the org level, not to individual clients or flows.
+
+##### Choosing a role
+
+Use this table as a starting point. The capability matrix shows what each role
+grants on its own, and the [full matrix](#full-permission-matrix) lists the exact
 permissions.
 
-When a VQL query runs, the user's permissions are checked against the
-different VQL plugins and functions. If the user does not have
-permission to run them, the plugin is prevented from running.
+| Start with... | If you need to... |
+| --- | --- |
+| Read-Only User<br>(`reader`) | View collected results. Can read every result in the org. |
+| Analyst<br>(`analyst`) | Query existing results and use notebooks. Cannot start new collections. |
+| Investigator<br>(`investigator`) | Collect client artifacts and start hunts. Cannot collect server artifacts or write artifacts. |
+| Artifact Writer<br>(`artifact_writer`) | Author or modify artifacts.<br>Effectively administrator-equivalent. Grant it only to trusted administrators.<br>Does not grant GUI login by itself; add `READ_RESULTS` if the user also needs access via the GUI. |
+| Organization Administrator<br>(`org_admin`) | Manage organizations and users across the deployment.<br>Can create and delete organizations and grant or revoke roles in any organization.<br>Add `READ_RESULTS` if the user also needs access via the GUI. |
+| Server Administrator<br>(`administrator`) | Full control of the organizations where the role is assigned.<br>Can run server VQL, reconfigure the server, and manage users and role assignments there. |
+| API Client<br>(`api`) | Access the [server API](/docs/server_automation/server_api/).<br>The API Client role is separate from Server Administrator and every other role. Add it to a user's existing role when they need API access. |
+
+> [!NOTE] Organization Administrator vs Server Administrator
+> The Organization Administrator (`org_admin`) role and its corresponding
+> `ORG_ADMIN` permission are global. Assign the role in the root organization.
+> The `ORG_ADMIN` permission is only meaningful when granted in the root
+> organization; assigning the role in a non-root organization has no effect.
+>
+> The Server Administrator (`administrator`) role is scoped to the organizations
+> where it is assigned, and can manage users and role assignments in those
+> organizations.
+> In a non-root organization, it is an administrator for that organization only.
+> In the root organization, the role also grants `ORG_ADMIN`, so a root-org
+> Server Administrator can manage users and role assignments across all
+> organizations and create or delete organizations. `SERVER_ADMIN` itself
+> remains scoped to the root organization, but because this role can grant roles
+> in any organization, it can also give itself Server Administrator in a
+> non-root organization. Treat a root-org Server Administrator as a global
+> administrator.
+>
+> See [Organizations and multi-tenancy](/docs/deployment/orgs/) for more
+> information about how orgs isolate data and access control.
+
+##### Role capabilities at a glance
+
+The table below shows what each role grants on its own, in terms of general capabilities. Because roles are additive, a user assigned to multiple roles has the union of their permissions.
+
+| Role | View results | Run VQL queries | Manage labels | Use notebooks | Run collections | Launch hunts | Write artifacts | Manage users | Manage server settings |
+| --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| Read-Only User | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |  |  |  |  |  |  |  |
+| Analyst | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |  |  |  |  |
+| Investigator | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |  |  |
+| Artifact Writer |  |  |  |  |  |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |  |
+| Organization Administrator |  |  |  |  |  |  |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |
+| Server Administrator | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |
+| API Client | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |  |  |  |  |  |  |
+
+“Run VQL queries” means the role can execute VQL through the GUI, notebooks, or
+artifact collections.
+
+##### Roles vs Permissions matrix
+
+| Permission | Read-Only User | Analyst | Investigator | Artifact Writer | Organization Administrator | Server Administrator | API Client |
+| --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| ANY_QUERY |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |  |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |
+| READ_RESULTS | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |
+| LABEL_CLIENT |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |
+| COLLECT_CLIENT |  |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |
+| COLLECT_BASIC |  |  |  |  |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |
+| START_HUNT |  |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |
+| COLLECT_SERVER |  |  |  |  |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |
+| ARTIFACT_WRITER |  |  |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |
+| SERVER_ARTIFACT_WRITER |  |  |  |  |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |
+| EXECVE |  |  |  |  |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |
+| NOTEBOOK_EDITOR |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |
+| SERVER_ADMIN |  |  |  |  |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |
+| ORG_ADMIN |  |  |  |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} (root org only) |  |
+| IMPERSONATION |  |  |  |  |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |
+| FILESYSTEM_READ |  |  |  |  |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |
+| FILESYSTEM_WRITE |  |  |  |  |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |
+| NETWORK |  |  |  |  |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |
+| MACHINE_STATE |  |  |  |  |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |
+| PREPARE_RESULTS |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |
+| DELETE_RESULTS |  |  |  |  |  | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |
+| DATASTORE_ACCESS |  |  |  |  |  |  |  |
+| PUBLISH |  |  |  |  |  |  |  |
+
+The role names used in the table above are their display names. Role IDs
+which you would use in VQL are `reader`, `analyst`, `investigator`,
+`artifact_writer`, `org_admin`, `administrator`, and `api`.
+
+`ANY_QUERY` is the API query permission. The `administrator` role does not
+grant it, so an API client that needs to query the server API must also have the
+`api` role.
+
+`ORG_ADMIN` is a deployment-wide permission: it allows creating and deleting
+orgs and managing users and role assignments across all orgs. Velociraptor
+therefore grants it only when the `administrator` role is assigned in the root
+org, and checks it against the root org. Assigning `administrator` in a
+non-root org grants `SERVER_ADMIN` there but not `ORG_ADMIN`. Honoring
+`ORG_ADMIN` in a non-root org would let an org-level administrator manage other
+orgs.
+
+`DATASTORE_ACCESS` is a built-in permission, but no role grants it.
+`PUBLISH` is a queue-specific permission used by `send_event()`. No built-in
+role grants it because it must be scoped to specific queues. See
+[Additional permissions](#additional-permissions) for details on both.
+
+##### Permission reference
+
+| Permission | What it allows |
+| --- | --- |
+| `ANY_QUERY` | Run queries through the server API. |
+| `READ_RESULTS` | Read results from already run hunts, flows, or notebooks. |
+| `LABEL_CLIENT` | Manipulate client labels and metadata. |
+| `COLLECT_CLIENT` | Schedule or cancel new collections on clients. |
+| `COLLECT_BASIC` | Collect basic client and server artifacts. `COLLECT_BASIC` is a single permission that covers both scopes, and the server skips `required_permissions` for these artifacts. |
+| `START_HUNT` | Start a hunt. |
+| `COLLECT_SERVER` | Schedule new artifact collections on Velociraptor servers. |
+| `ARTIFACT_WRITER` | Add or edit custom artifacts that run on endpoints. |
+| `SERVER_ARTIFACT_WRITER` | Add or edit custom artifacts that run on the server. |
+| `EXECVE` | Run the `execve()` command. |
+| `NOTEBOOK_EDITOR` | Change notebooks and cells. |
+| `SERVER_ADMIN` | Manage server configuration, users, and role assignments in the org. |
+| `ORG_ADMIN` | Create and delete orgs, and manage users and role assignments across orgs. |
+| `IMPERSONATION` | Specify a different username for the `query()` plugin. |
+| `FILESYSTEM_READ` | Read arbitrary files from the server filesystem. |
+| `FILESYSTEM_WRITE` | Create files on the server filesystem. |
+| `NETWORK` | Make network connections. |
+| `MACHINE_STATE` | Collect state information from machines, such as `pslist()`. |
+| `PREPARE_RESULTS` | Create zip files. |
+| `DELETE_RESULTS` | Delete results from the server. |
+| `DATASTORE_ACCESS` | Internal-use permission for raw datastore access, such as server-to-server calls. Do not grant it to users. |
+| `PUBLISH` | Publish events to specific server event queues with `send_event()`. |
+
+> [!WARNING] IMPERSONATION is administrator-equivalent
+> `IMPERSONATION` lets a user run a query as any other user, including an
+> administrator. Treat it as equivalent to granting administrator access. To
+> delegate one specific privileged operation, use a server artifact with the
+> [impersonation field](/docs/artifacts/security/#server-artifacts-and-impersonation)
+> instead.
+
+##### Common permission checks
+
+| Action | Permission |
+| --- | --- |
+| View clients, flows, hunts, or results | `READ_RESULTS` |
+| Launch a client artifact | `COLLECT_CLIENT` plus the artifact's `required_permissions` |
+| Launch a basic client or server artifact | `COLLECT_BASIC` |
+| Run a shell or arbitrary command | `EXECVE` |
+| Start a hunt | `START_HUNT` |
+| Edit a notebook | `NOTEBOOK_EDITOR` |
+| Use the API | `api`, in addition to the role that grants the action |
+
+For artifacts that are not marked `basic`, the server checks the artifact's
+`required_permissions` before launch, whichever role gave the user permission
+to launch it. Users with `COLLECT_BASIC` can launch `basic` artifacts without
+those checks. The field is a launch gate, not a security boundary. Client-side
+VQL runs without per-plugin ACLs. See
+[artifact security](/docs/artifacts/security/).
+
+> [!WARNING] COLLECT_BASIC is not scoped by artifact type
+> A user with `COLLECT_BASIC` can launch every basic client and server
+> artifact in the org. Marking a server artifact basic exposes it to every
+> such user, not only the users you intended. The artifact must enforce its
+> own access checks. See
+> [basic artifacts](/docs/artifacts/security/#basic-artifacts).
+
+When Velociraptor denies an action because the user lacks a permission, the
+error should name the permission, such as
+`PermissionDenied: Permission denied: [MACHINE_STATE]` or
+`permission denied COLLECT_BASIC`. If an error does not name a permission, it's
+probably not an ACL-related issue.
+
+##### Additional permissions
+
+- `PUBLISH` allows a user to publish events to specific server event queues
+  with `send_event()`. It is not part of the built-in permission list, no
+  built-in role grants it, and it does not appear in the GUI permission list.
+  Grant it with a JSON policy:
+
+    ```text
+    velociraptor acl grant <principal> '{"publish_queues":["Server.Audit.Logs"]}'
+    ```
+
+    `send_event()` checks `SERVER_ADMIN` first, then `PUBLISH` for the specific
+    queue. Grant only the queues the principal needs.
+
+- `DATASTORE_ACCESS` gives raw datastore access. It is intended for
+  server-to-server calls, such as minions talking to the master, and no built-in
+  role grants it. Do not grant it to human users.
+
+##### Granting and changing roles
+
+Roles and permissions can be changed in the
+[GUI's user management screen](#gui-users). Changes apply immediately.
+
+From the command line, `acl grant` replaces the principal's roles by default:
+
+```text
+velociraptor --config server.config.yaml acl grant Mike --role investigator,api
+```
+
+Use `--merge` to add roles or permissions without replacing the existing policy.
+CLI changes require a server restart. Changes made in the GUI or with
+`user_grant()` apply immediately. See the [`acl` command](/docs/cli/commands/acl/)
+for details.
+
+To grant an individual permission, pass a JSON policy:
+
+```text
+velociraptor --config server.config.yaml acl grant Mike \
+  '{"label_clients": true}'
+```
+
+For runtime changes, use `user_grant(user=..., roles=..., policy=...)`.
+
+##### Permissions in VQL
+
+When a VQL query runs on the server, each plugin and function checks the
+executing user's permissions. If the user does not have the required
+permission, the plugin is blocked. For example, `info()` requires
+`MACHINE_STATE`, and `execve()` requires `EXECVE`.
 
 ![User permissions are checked in notebook evaluation](VQL_permissions.png)
 
-In this screenshot, `testuser` attempted to run the
-`SELECT * FROM info()` plugin, but that plugin requires the
-`MACHINE_STATE` permission, because it inspects server properties
-such as the hostname. The plugin is rejected and an error is logged.
+In this screenshot, `testuser` tried `SELECT * FROM info()`, which requires
+`MACHINE_STATE`. The plugin was rejected. The user can still run plugins that
+only need `READ_RESULTS`, such as `hunt_results()`.
 
-The user can still run other plugins, such as `hunt_results()`, to
-inspect results, because the user has the read permission.
+You can check which permission each plugin requires in the
+[VQL Reference](/vql_reference/).
 
-You can check which permission each plugin requires in the reference
-site's `VQL Reference` section.
+![Inspecting VQL plugin permissions](VQL_permissions_reference.png)
+
+An artifact's `required_permissions` field is checked when the user launches
+the artifact. For example, `Generic.Client.VQL` declares `EXECVE`, so only users
+with `EXECVE` can launch it. The field does not restrict what the artifact can
+do on the endpoint after it is scheduled.
 
 > [!NOTE] Velociraptor's User Access Control
 > Velociraptor's security model is org scoped. This means that ACLs are
@@ -647,25 +862,14 @@ site's `VQL Reference` section.
 > authentication, and other best-practice tools so that account takeover
 > is unlikely.
 
-![Inspecting VQL plugin permissions](VQL_permissions_reference.png)
-
 > [!WARNING] Selecting user permissions
-> While you can control the user's roles and permissions in detail, we
-> suggest that you use the built-in roles and the way they should be
-> used as much as possible.
+> Use the built-in roles where possible. Some permission combinations create
+> escalation paths that are not obvious.
 >
-> This is because sometimes there are unexpected escalation paths
-> between permissions that you might not be aware of. For example,
-> giving a user the `Server Artifact Writer` role can lead to
-> privilege escalation, because the user can modify an existing server
-> artifact to run VQL to grant them other roles, and trick an
-> administrator into running that artifact.
->
-> This is why we say that some roles are "Administrator Equivalent":
-> it is easy to escalate from them to more powerful roles. Typically we
-> try to limit access to trusted users anyway and not rely too much on
-> the user roles.
-
+> Treat `artifact_writer`, `SERVER_ARTIFACT_WRITER`, and `COLLECT_SERVER` as
+> administrator-equivalent. Grant them only to trusted administrators. See
+> [Beware of admin-equivalent permissions](#beware-of-admin-equivalent-permissions)
+> for the escalation paths.
 
 > [!WARNING] User permissions do not apply on endpoints
 > Velociraptor clients execute VQL queries without per-plugin ACL
@@ -756,9 +960,9 @@ as OIDC.
 > [!WARNING] Org separation with Basic authentication
 > When using Basic authentication, any Velociraptor admin can reset any
 > user's password, regardless of whether the user "belongs" in their
-> org (administrators for a child org can add any user to their org).
+> org (administrators for a non-root org can add any user to their org).
 > Basic authentication cannot be used in environments that
-> require strong org user separation with untrusted child org
+> require strong org user separation with untrusted non-root org
 > administrators.
 
 Passwords enforced through `Basic` authentication are salted and
@@ -905,19 +1109,19 @@ user.
 
 #### Authorization
 
-The API Client role (`api`) is mandatory for API access. Every
-programmatic connection requires this role as a baseline. Without it,
+The API Client role (`api`) is required for API queries. The API
+`Query` endpoint and event-watching API check `ANY_QUERY`; without it,
 even a user with full administrator privileges gets a "permission
-denied" error when connecting through the API port. Think of it as the
-passport that gets you through the API door.
+denied" error. Other API endpoints check their own permissions.
 
 The client also needs permissions (usually assigned through the
 predefined roles) to do its work.
 
 ##### Apply the principle of least privilege
 
-It is tempting to grant your API clients the `administrator` role to
-"just make it work," but this is a dangerous shortcut. An API key
+Don't add the `administrator` role to an API client just to make it
+work. The client still needs the separate `api` role, and
+`administrator` gives it far more power than it needs. An API key
 with admin rights is effectively `root` on your entire server.
 
 Instead, evaluate exactly what the script needs to do and choose the
@@ -931,9 +1135,13 @@ appropriate "least privilege" role or permissions set:
 
 Some permissions are more dangerous than they might appear because
 they provide a path to full server control:
-- `ARTIFACT_WRITER`: This role allows a user to edit artifact
-  definitions. Since VQL runs unrestricted on endpoints, an artifact
-  writer effectively has root access to every client on your network.
+- `ARTIFACT_WRITER`: This role allows a user to edit client artifact
+  definitions. VQL runs unrestricted on endpoints, so an artifact writer can
+  use `execve` and other plugins to run arbitrary code there. An artifact
+  writer can also change artifact metadata and `required_permissions` to
+  bypass launch controls.
+- `SERVER_ARTIFACT_WRITER` with `COLLECT_SERVER`: A user with both can run
+  arbitrary VQL on the server.
 - `EXECVE`: This permission allows the execution of arbitrary shell
   commands on clients or the server (subject to
   [additional restrictions](/docs/deployment/security/#accessing-files-from-vql)

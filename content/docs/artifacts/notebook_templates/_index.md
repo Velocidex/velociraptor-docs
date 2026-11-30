@@ -2,7 +2,7 @@
 menutitle: "Notebook Templates"
 title: "Notebook Templates"
 date: 2025-05-13
-draft: true
+draft: false
 weight: 145
 noDisqus: true
 no_edit: true
