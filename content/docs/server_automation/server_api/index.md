@@ -142,7 +142,7 @@ certificates, the CA's certificate, and connection parameters.
 ###### Example
 
 ```
-$ velociraptor --config server.config.yaml config api_client --name Mike --role api api.config.yaml
+$ velociraptor --config server.config.yaml config api_client --name Mike --role api,investigator api.config.yaml
 ```
 
 This command can be broken into:
@@ -158,15 +158,15 @@ This command can be broken into:
    the user does not exist then it will be created in the datastore and the
    server will need to be restarted for it to recognize the new user.
 
-4. `--role api`: This option also assigns a role to the new identity. The role
-   is used to test permissions of what the caller may do. If `--role` is
-   specified then the user will be created on the server if it does not already
-   exist. In the example above the user is granted the `api` role, which is
-   required for API queries and event watching. If the client also needs to
-   perform actions, add the appropriate role as a comma-separated value, such as
-   `--role investigator,api` or `--role administrator,api`. The `administrator`
-   role does not include `api`; without `api`, even an administrator is refused
-   by the API `Query` endpoint.
+4. `--role api,investigator`: This option also assigns roles to the new
+   identity. Roles are used to test permissions of what the caller may do. If
+   `--role` is specified then the user will be created on the server if it does
+   not already exist. In the example above the user is granted the `api` role,
+   which is required for API queries and event watching, and the `investigator`
+   role, which allows the client to collect artifacts and perform other actions.
+   Separate roles with commas and no spaces. The `administrator` role does not
+   include `api`; without `api`, even an administrator is refused by the API
+   `Query` endpoint.
 
 The API connection string included in the API config is constructed from the
 values `API.hostname` and `API.bindaddress` in the server configuration, so you

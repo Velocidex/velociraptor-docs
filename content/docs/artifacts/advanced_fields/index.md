@@ -38,8 +38,6 @@ functionality.
 
 ## Fields
 
----
-
 ### [ column_types ]
 
 The `column_types` field allows you to customize how specific columns (i.e.
@@ -322,14 +320,18 @@ This is similar to the Unix suid mechanism or the Windows impersonation
 mechanism in that it allows artifact writers to craft a curated set of powerful
 artifacts that can be run by low privileged users in a controlled way.
 
-> [!WARNING] The artifact runs with the impersonated user's authority
-> `impersonate` is not an alternative to granting `IMPERSONATION`; it packages
-> the artifact to run as the target user. The launcher still needs the normal
-> launch permissions for the artifact, such as `COLLECT_SERVER` or
-> `COLLECT_BASIC`, but not `IMPERSONATION` or the target user's other
-> permissions. Because `COLLECT_BASIC` covers client and server artifacts,
-> marking the artifact basic makes it available to every user with that
-> permission. `impersonate` only affects `SERVER` artifacts. A custom
+> [!WARNING] The `impersonate` field is not the `IMPERSONATION` permission
+> `impersonate` is an artifact setting that runs the artifact as the target
+> user. `IMPERSONATION` is a permission that lets a user choose a different
+> user in `query(runas=...)`. They are separate: granting `IMPERSONATION` does
+> not make an artifact impersonate anyone, and setting `impersonate` does not
+> grant `IMPERSONATION`.
+>
+> The launcher still needs the normal launch permissions for the artifact, such
+> as `COLLECT_SERVER` or `COLLECT_BASIC`, but not `IMPERSONATION` or the target
+> user's other permissions. Because `COLLECT_BASIC` covers client and server
+> artifacts, marking the artifact basic makes it available to every user with
+> that permission. `impersonate` only affects `SERVER` artifacts. A custom
 > artifact can only impersonate the user who saves it; only artifacts loaded
 > by the server itself can impersonate another user.
 

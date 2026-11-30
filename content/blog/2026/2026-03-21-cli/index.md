@@ -433,7 +433,7 @@ Before I start I will create an
 so that I can connect to the server:
 
 ```shell
-velociraptor --config server.config.yaml config api_client --name APIClient --role administrator api.config.yaml
+velociraptor --config server.config.yaml config api_client --name APIClient --role administrator,api api.config.yaml
 
 Creating API client file on api.config.yaml.
 ```

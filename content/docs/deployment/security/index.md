@@ -657,8 +657,9 @@ The table below shows what each role grants on its own, in terms of general capa
 | Server Administrator | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |
 | API Client | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} | {{< icon name="check-circle" attributes="height=1.5em color=#00aa1c" >}} |  |  |  |  |  |  |  |
 
-“Run VQL queries” means the role can execute VQL through the GUI, notebooks, or
-artifact collections.
+“Run VQL queries” means the role can run VQL through at least one supported
+interface: the server API, the GUI, notebooks, or artifact collections. The role
+still needs the permissions required by that interface.
 
 ##### Roles vs Permissions matrix
 
