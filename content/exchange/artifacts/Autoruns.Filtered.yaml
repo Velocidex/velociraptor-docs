@@ -87,10 +87,8 @@ parameters:
       c:\\program files(?: \(x86\))?\\(?:[^\\]+\\)*[^\\]+\.(?:exe|dll),1,^(?:Microsoft|Intel|Broadcom Inc\z|NVIDIA Corporation\z),1,Program Files and Program Files (x86) including all subfolders; EXE/DLL; verified Microsoft or Intel prefixes or exact Broadcom Inc or NVIDIA Corporation publishers.
 sources:
   - query: |
-      LET Text(Value) = if(condition=Value, then=Value, else="")
-
       LET NormalizeText(Value) = regex_transform(
-          source=Text(Value=Value), key="autoruns-ascii-v4",
+          source= Value || "", key="autoruns-ascii-v4",
           map=dict(
               `(?-i)A`='a', `(?-i)B`='b', `(?-i)C`='c',
               `(?-i)D`='d', `(?-i)E`='e', `(?-i)F`='f',
@@ -103,7 +101,7 @@ sources:
               `(?-i)Y`='y', `(?-i)Z`='z'))
 
       LET NormalizePath(Value) = NormalizeText(Value=regex_transform(
-          source=Text(Value=Value),
+          source=Value || "",
           map=dict(
               `(?-i)%[lL][oO][cC][aA][lL][aA][pP][pP][dD][aA][tT][aA]%`="c:\\users\\USER\\appdata\\local",
               `(?-i)%[aA][pP][pP][dD][aA][tT][aA]%`="c:\\users\\USER\\appdata\\roaming",
