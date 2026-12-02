@@ -78,7 +78,7 @@ parameters:
     description: Directory/publisher rules. Enabled=1 and Verified=1 are required. ImagePathRegex is automatically
       anchored; VendorRegex matches the verified publisher without its prefix. Empty table disables only this matching
       route. Notes describes each rule and does not affect matching. All rules require an exact launch match
-      without arguments; optional surrounding quotes are allowed and extensionless names are EXE-only.
+      without arguments; optional surrounding quotes are allowed and names without an extension are EXE-only.
     default: |
       ImagePathRegex,Verified,VendorRegex,Enabled,Notes
       c:\\windows\\[^\\]+\.(?:exe|dll),1,^Microsoft,1,Windows root only; EXE/DLL; verified Microsoft; no subfolders.
