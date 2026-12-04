@@ -12,15 +12,14 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/plist.go#L44" source_label="vql/parsers/plist.go:44" >}}
+
+**Required permissions:** `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
 file|A list of files to parse.|OSPath (required)
 accessor|The accessor to use.|string
-
-**Required permissions:** `FILESYSTEM_READ`
-
 ### Description
 
 Parse plist file

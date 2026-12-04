@@ -40,7 +40,9 @@ build:
 
 
 
-{{< badge >}}Accessor{{< /badge >}}
+{{< vql-meta type="Accessor" platforms="apple|macOS (Intel);linux|Linux (x86_64);windows|Windows (32-bit, x86_64)" source_url="https://github.com/Velocidex/velociraptor/blob/master/accessors/s3/s3.go#L64" source_label="accessors/s3/s3.go:64" >}}
+
+**Required permissions:** `NETWORK`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -51,9 +53,6 @@ credentials_secret||string
 credentials_token||string
 endpoint||string
 skip_verify||bool
-
-**Required permissions:** `NETWORK`
-
 ### Description
 
 Allows access to S3 buckets.

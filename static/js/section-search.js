@@ -242,10 +242,81 @@
     );
   }
 
+  // VQL platform tokens -> compact human-readable summary used on the
+  // section-search cards. Detail pages use the vql-meta shortcode, which
+  // renders the same grouping with brand icons.
+  const VQL_ALL_PLATFORMS = [
+    "darwin_amd64_cgo",
+    "darwin_arm64_cgo",
+    "linux_amd64_cgo",
+    "linux_amd64_cgo_sumo",
+    "linux_arm64_cgo",
+    "windows_386_cgo",
+    "windows_amd64_cgo",
+  ];
+  const VQL_PLATFORM_OS = {
+    darwin: { label: "macOS", arch: { amd64: "Intel", arm64: "Apple Silicon" } },
+    linux: { label: "Linux", arch: { amd64: "x86_64", arm64: "arm64", arm: "ARM" } },
+    windows: { label: "Windows", arch: { "386": "32-bit", amd64: "x86_64", arm64: "arm64" } },
+  };
+
+  function platformSummary(platforms) {
+    if (!platforms || !platforms.length) {
+      return "";
+    }
+    const universal = VQL_ALL_PLATFORMS.every(function (p) {
+      return platforms.indexOf(p) !== -1;
+    });
+    if (universal) {
+      return "All";
+    }
+
+    const groups = {};
+    const order = [];
+    platforms.forEach(function (token) {
+      const parts = String(token).split("_");
+      const osKey = parts[0];
+      const arch = parts[1] || "";
+      const sumo = parts.slice(2).indexOf("sumo") !== -1;
+      if (!groups[osKey]) {
+        groups[osKey] = [];
+        order.push(osKey);
+      }
+      const osInfo = VQL_PLATFORM_OS[osKey];
+      const label = osInfo ? osInfo.arch[arch] || arch : arch;
+      if (sumo) {
+        if (groups[osKey].indexOf("Sumo") === -1) {
+          groups[osKey].push("Sumo");
+        }
+      } else if (label && groups[osKey].indexOf(label) === -1) {
+        groups[osKey].push(label);
+      }
+    });
+
+    return order
+      .map(function (osKey) {
+        const osInfo = VQL_PLATFORM_OS[osKey];
+        const osLabel = osInfo ? osInfo.label : osKey;
+        const archs = groups[osKey].filter(function (a) {
+          return a !== "Sumo";
+        });
+        if (groups[osKey].indexOf("Sumo") !== -1) {
+          archs.push("Sumo");
+        }
+        return archs.length ? osLabel + " (" + archs.join(", ") + ")" : osLabel;
+      })
+      .join(" · ");
+  }
+
   function vqlCard(item) {
-    const category = item.category || "other";
     const permissions = (item.metadata && item.metadata.permissions) || "";
-    const meta = [item.type || "", category]
+    const metaParts = [item.type || ""];
+    const platforms = platformSummary(item.platforms);
+    // Universal availability is the norm; only call out restricted sets.
+    if (platforms && platforms !== "All") {
+      metaParts.push("Platforms: " + platforms);
+    }
+    const meta = metaParts
       .filter(function (x) {
         return x;
       })

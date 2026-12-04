@@ -20,8 +20,7 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
-
+{{< vql-meta type="Plugin" platforms="linux|Linux (x86_64, arm64, Sumo)" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/linux/audit.go#L56" source_label="vql/linux/audit.go:56" >}}
 
 **Required permissions:** `MACHINE_STATE`
 

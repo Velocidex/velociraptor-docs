@@ -12,7 +12,9 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/repack.go#L594" source_label="vql/tools/repack.go:594" >}}
+
+**Required permissions:** `COLLECT_SERVER`, `FILESYSTEM_WRITE`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -24,9 +26,6 @@ binaries|List of tool names that will be repacked into the target|list of string
 config|The config to be repacked in the form of a json or yaml string|string (required)
 upload_name|The name of the upload to create|string
 dest_filename|If an upload name is not provided, the file will be written to this path|string
-
-**Required permissions:** `COLLECT_SERVER`, `FILESYSTEM_WRITE`
-
 ### Description
 
 Repack and upload a repacked binary or MSI to the server.

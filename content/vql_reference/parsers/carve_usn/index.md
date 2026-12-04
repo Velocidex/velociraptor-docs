@@ -29,7 +29,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/usn/carver.go#L232" source_label="vql/parsers/usn/carver.go:232" >}}
+
+**Required permissions:** `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -40,9 +42,6 @@ mft_filename|A path to a raw $MFT file to use for path resolution.|OSPath
 usn_filename|A path to a raw USN file to carve. If not provided we carve the image file or the device.|OSPath
 start|Starting offset.|uint64
 length|How long to scan for.|uint64
-
-**Required permissions:** `FILESYSTEM_READ`
-
 ### Description
 
 Carve for the USN journal entries from a device.

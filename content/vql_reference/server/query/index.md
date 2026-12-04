@@ -147,7 +147,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/query.go#L334" source_label="vql/tools/query.go:334" >}}
+
+**Required permissions:** `IMPERSONATION`, `EXECVE`, `FILESYSTEM_WRITE`, `MACHINE_STATE`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -162,9 +164,6 @@ org_id|If specified, the query will run in the specified org space (Use 'root' t
 runas|If specified, the query will run as the specified user|string
 inherit|If specified we inherit the scope instead of building a new one.|bool
 exit|A callback to consider each row. When the callback returns TRUE the query is aborted|Lambda
-
-**Required permissions:** `IMPERSONATION`, `EXECVE`, `FILESYSTEM_WRITE`, `MACHINE_STATE`
-
 ### Description
 
 Evaluate a VQL query.

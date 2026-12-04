@@ -12,8 +12,7 @@ build:
 
 
 
-{{< badge >}}Accessor{{< /badge >}}
-
+{{< vql-meta type="Accessor" platforms="windows|Windows (x86_64)" >}}
 
 **Required permissions:** `MACHINE_STATE`
 

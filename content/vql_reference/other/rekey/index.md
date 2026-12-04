@@ -15,14 +15,13 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/rekey.go#L107" source_label="vql/tools/rekey.go:107" >}}
+
+**Required permissions:** `EXECVE`
 
 Arg | Description | Type
 ----|-------------|-----
 wait|Wait this long before rekeying the client.|int64
-
-**Required permissions:** `EXECVE`
-
 ### Description
 
 Causes the client to rekey and regenerate a new client ID. DANGEROUS! This

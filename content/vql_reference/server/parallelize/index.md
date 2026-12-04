@@ -41,7 +41,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/flows/parallel.go#L173" source_label="vql/server/flows/parallel.go:173" >}}
+
+**Required permissions:** `READ_RESULTS`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -58,9 +60,6 @@ notebook_cell_table|A notebook cell can have multiple tables.)|int64
 query|The query will be run in parallel over batches.|StoredQuery (required)
 workers|Number of workers to spawn.)|int64
 batch|Number of rows in each batch.)|int64
-
-**Required permissions:** `READ_RESULTS`
-
 ### Description
 
 Runs query on result batches in parallel.

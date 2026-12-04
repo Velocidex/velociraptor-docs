@@ -15,7 +15,7 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="linux|Linux (x86_64)" >}}
 
 Arg | Description | Type
 ----|-------------|-----

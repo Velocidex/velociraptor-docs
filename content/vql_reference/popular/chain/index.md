@@ -33,7 +33,7 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/common/chain.go#L25" source_label="vql/common/chain.go:25" >}}
 
 Arg | Description | Type
 ----|-------------|-----

@@ -15,7 +15,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="windows|Windows (32-bit, x86_64)" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/windows/amsi.go#L88" source_label="vql/windows/amsi.go:88" >}}
 
 Arg | Description | Type
 ----|-------------|-----

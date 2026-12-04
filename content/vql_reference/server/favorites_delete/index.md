@@ -12,7 +12,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/favorites/delete.go#L75" source_label="vql/server/favorites/delete.go:75" >}}
 
 Arg | Description | Type
 ----|-------------|-----

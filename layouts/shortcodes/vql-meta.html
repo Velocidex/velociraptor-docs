@@ -1,0 +1,46 @@
+{{- /*
+VQL reference metadata row.
+
+Renders the definition type pill, an optional platform summary and an
+optional GitHub source link. The platform spec is produced by
+scripts/vql_reference.py and is either "all" or a semicolon-separated
+list of "brand|label" groups, e.g.:
+
+  apple|macOS (Intel, Apple Silicon);linux|Linux (x86_64, arm64)
+
+@param {string} type         Function / Plugin / Accessor
+@param {string} platforms    Optional platform spec (see above)
+@param {string} source_url   Optional GitHub source URL
+@param {string} source_label Optional human-readable source label
+*/ -}}
+{{- $type := .Get "type" | default "Unknown" -}}
+{{- $typeClass := lower $type -}}
+{{- $platforms := .Get "platforms" -}}
+{{- $sourceURL := .Get "source_url" -}}
+{{- $sourceLabel := .Get "source_label" -}}
+{{- $brands := hugo.Data.icons.brands -}}
+<div class="vql-meta">
+  <div class="vql-meta-tags">
+    <span class="vql-pill vql-pill-type vql-pill-{{ $typeClass }}">{{ $type }}</span>
+    {{- with $platforms }}
+    <span class="vql-platforms">
+      {{- if eq . "all" }}
+      <span class="vql-pill vql-pill-platform vql-pill-platform-all">Platforms: All</span>
+      {{- else }}
+        {{- range split . ";" }}
+          {{- $parts := split . "|" }}
+          {{- $brand := index $parts 0 }}
+          {{- $label := index $parts 1 }}
+      <span class="vql-pill vql-pill-platform">
+            {{- if $brand }}{{ with index $brands $brand }}<span class="vql-pill-icon">{{ . | safeHTML }}</span>{{ end }}{{ end -}}
+            {{ $label }}
+      </span>
+        {{- end }}
+      {{- end }}
+    </span>
+    {{- end }}
+  </div>
+  {{- with $sourceURL }}
+  <a class="vql-source" href="{{ . }}" target="_blank" rel="noopener">Source: <code>{{ $sourceLabel }}</code></a>
+  {{- end }}
+</div>

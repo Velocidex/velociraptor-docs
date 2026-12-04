@@ -12,7 +12,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/journald/journald.go#L33" source_label="vql/parsers/journald/journald.go:33" >}}
+
+**Required permissions:** `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -21,9 +23,6 @@ accessor|The accessor to use.|string
 raw|Emit raw events (not parsed).|bool
 start_time|Only parse events newer than this time (default all times).|time.Time
 end_time|Only parse events older than this time (default all times).|time.Time
-
-**Required permissions:** `FILESYSTEM_READ`
-
 ### Description
 
 Parse a journald file.

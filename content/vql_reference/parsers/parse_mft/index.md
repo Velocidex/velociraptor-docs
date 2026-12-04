@@ -33,7 +33,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/ntfs.go#L282" source_label="vql/parsers/ntfs.go:282" >}}
+
+**Required permissions:** `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -41,9 +43,6 @@ filename|The MFT file.|OSPath (required)
 accessor|The accessor to use.|string
 prefix|If specified we prefix all paths with this path.|OSPath
 start|The first entry to scan.|int64
-
-**Required permissions:** `FILESYSTEM_READ`
-
 ### Description
 
 Scan the $MFT from an NTFS volume.

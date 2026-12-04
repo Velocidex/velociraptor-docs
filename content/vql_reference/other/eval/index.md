@@ -30,7 +30,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/functions/eval.go#L25" source_label="vql/functions/eval.go:25" >}}
 
 Arg | Description | Type
 ----|-------------|-----

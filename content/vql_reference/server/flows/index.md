@@ -16,16 +16,15 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/flows/flows.go#L140" source_label="vql/server/flows/flows.go:140" >}}
+
+**Required permissions:** `READ_RESULTS`
 
 Arg | Description | Type
 ----|-------------|-----
 client_id||string (required)
 flow_id||string
 summary|If specified we fetch just the basic summary of the flow. This is a bit faster.|bool
-
-**Required permissions:** `READ_RESULTS`
-
 ### Description
 
 Retrieve the flows launched on each client.

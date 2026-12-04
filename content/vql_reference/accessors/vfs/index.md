@@ -35,8 +35,7 @@ build:
 
 
 
-{{< badge >}}Accessor{{< /badge >}}
-
+{{< vql-meta type="Accessor" platforms="apple|macOS (Intel);linux|Linux (x86_64);windows|Windows (32-bit, x86_64)" source_url="https://github.com/Velocidex/velociraptor/blob/master/accessors/vfs/vfs.go#L75" source_label="accessors/vfs/vfs.go:75" >}}
 
 **Required permissions:** `READ_RESULTS`
 

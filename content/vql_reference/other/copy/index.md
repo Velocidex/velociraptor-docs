@@ -28,7 +28,9 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/filesystem/copy.go#L163" source_label="vql/filesystem/copy.go:163" >}}
+
+**Required permissions:** `FILESYSTEM_WRITE`, `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -39,9 +41,6 @@ permissions|Permissions for the destination file (e.g. `rw-rw-rwx` or `0755`).|s
 dir_permissions|Permissions for intermediate directories.|string
 append|If true we append to the target file otherwise truncate it|bool
 create_directories|If true we ensure the destination directories exist|bool
-
-**Required permissions:** `FILESYSTEM_WRITE`, `FILESYSTEM_READ`
-
 ### Description
 
 Copy a file.

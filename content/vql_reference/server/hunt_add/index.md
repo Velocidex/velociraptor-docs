@@ -40,7 +40,9 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/hunts/create.go#L481" source_label="vql/server/hunts/create.go:481" >}}
+
+**Required permissions:** `START_HUNT`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -48,9 +50,6 @@ client_id||string (required)
 hunt_id||string (required)
 flow_id|If a flow id is specified we do not create a new flow, but instead add this flow_id to the hunt.|string
 relaunch|If specified we relaunch the hunt on this client again.|bool
-
-**Required permissions:** `START_HUNT`
-
 ### Description
 
 Assign a client to a hunt.

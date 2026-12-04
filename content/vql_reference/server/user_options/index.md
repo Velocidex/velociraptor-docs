@@ -32,7 +32,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/users/options.go#L123" source_label="vql/server/users/options.go:123" >}}
 
 Arg | Description | Type
 ----|-------------|-----
