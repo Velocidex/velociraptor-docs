@@ -37,16 +37,15 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/syslog/scanner.go#L41" source_label="vql/parsers/syslog/scanner.go:41" >}}
+
+**Required permissions:** `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
 filename|A list of log files to parse.|list of OSPath (required)
 accessor|The accessor to use.|string
 buffer_size|Maximum size of line buffer.|int
-
-**Required permissions:** `FILESYSTEM_READ`
-
 ### Description
 
 Parse a file separated into lines.

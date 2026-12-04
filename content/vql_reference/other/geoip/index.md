@@ -25,15 +25,14 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/geoip.go#L107" source_label="vql/tools/geoip.go:107" >}}
+
+**Required permissions:** `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
 ip|IP Address to lookup.|string (required)
 db|Path to the MaxMind GeoIP Database.|string (required)
-
-**Required permissions:** `FILESYSTEM_READ`
-
 ### Description
 
 Lookup an IP Address using the MaxMind GeoIP database.

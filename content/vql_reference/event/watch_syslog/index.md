@@ -50,7 +50,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/syslog/scanner.go#L339" source_label="vql/parsers/syslog/scanner.go:339" >}}
+
+**Required permissions:** `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -58,9 +60,6 @@ filename|A list of log files to parse.|list of OSPath
 accessor|The accessor to use.|string
 buffer_size|Maximum size of line buffer.|int
 query|If specified we run this query periodically to watch for new files. Rows must have an OSPath column.|StoredQuery
-
-**Required permissions:** `FILESYSTEM_READ`
-
 ### Description
 
 Watch a syslog file and stream events from it.

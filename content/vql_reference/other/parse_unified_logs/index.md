@@ -12,16 +12,15 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/unified_logs/parse_unified_logs.go#L97" source_label="vql/parsers/unified_logs/parse_unified_logs.go:97" >}}
+
+**Required permissions:** `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
 base|A base directory containing all the required files (.tracev3, .timesync, uuidtext, dsc).|OSPath (required)
 accessor|The accessor to use.|string
 threads|The number of threads to use (defalut 5).|int64
-
-**Required permissions:** `FILESYSTEM_READ`
-
 ### Description
 
 Parses MACOS unified logs.

@@ -12,7 +12,7 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/sql/sqlite.go#L61" source_label="vql/parsers/sql/sqlite.go:61" >}}
 
 Arg | Description | Type
 ----|-------------|-----

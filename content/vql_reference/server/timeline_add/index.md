@@ -12,7 +12,9 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/timelines/create.go#L130" source_label="vql/server/timelines/create.go:130" >}}
+
+**Required permissions:** `READ_RESULTS`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -23,9 +25,6 @@ key|The column representing the time to key off.|string (required)
 message_column|The column representing the message.|string
 ts_desc_column|The column representing the timestamp description.|string
 notebook_id|The notebook ID the timeline is stored in.|string
-
-**Required permissions:** `READ_RESULTS`
-
 ### Description
 
 Add a new query to a timeline.

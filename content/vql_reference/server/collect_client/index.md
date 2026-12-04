@@ -87,7 +87,9 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/flows/create.go#L193" source_label="vql/server/flows/create.go:193" >}}
+
+**Required permissions:** `COLLECT_CLIENT`, `COLLECT_SERVER`, `COLLECT_BASIC`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -104,9 +106,7 @@ max_rows|Max number of rows to fetch|uint64
 max_bytes|Max number of bytes to upload|uint64
 urgent|Set the collection as urgent - skips other queues collections on the client.|bool
 org_id|If set the collection will be started in the specified org.|string
-
-**Required permissions:** `COLLECT_CLIENT`, `COLLECT_SERVER`, `COLLECT_BASIC`
-
+do_not_schedule|If set we do not actually schedule the flow, only write the flow object into the filestore.|bool
 ### Description
 
 Launch an artifact collection against a client. If the client_id

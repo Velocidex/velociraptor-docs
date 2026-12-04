@@ -34,7 +34,9 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/lru/cache.go#L55" source_label="vql/tools/lru/cache.go:55" >}}
+
+**Required permissions:** `FILESYSTEM_WRITE`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -43,11 +45,8 @@ lambda|A VQL lambda to evaluate with the key as parameter. e.g.. x=>x+1 |Lambda
 name|The global name of this cache (needed when more than one)|string
 key|Cache key to use.|Any
 period|The latest age of the cache.|int64
-filename|Filename for a persistent cache.|string
+filename|Filename for a persistent cache.|OSPath
 max_size|Maximum size of the LRU (default 10000).|uint64
-
-**Required permissions:** `FILESYSTEM_WRITE`
-
 ### Description
 
 Creates a cache object.

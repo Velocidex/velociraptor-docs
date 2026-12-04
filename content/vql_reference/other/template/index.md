@@ -12,7 +12,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/template.go#L120" source_label="vql/tools/template.go:120" >}}
 
 Arg | Description | Type
 ----|-------------|-----

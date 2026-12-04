@@ -39,7 +39,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/sigma/sigma.go#L136" source_label="vql/sigma/sigma.go:136" >}}
+
+**Required permissions:** `MACHINE_STATE`, `SERVER_ADMIN`, `EXECVE`, `FILESYSTEM_READ`, `FILESYSTEM_WRITE`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -49,9 +51,6 @@ field_mapping|A dict containing a mapping between a rule field name and a VQL La
 debug|If enabled we emit all match objects with description of what would match.|bool
 rule_filter|If specified we use this callback to filter the rules for inclusion.|Lambda
 default_details|If specified we use this callback to determine a details column if the sigma rule does not specify it.|Lambda
-
-**Required permissions:** `MACHINE_STATE`, `EXECVE`, `FILESYSTEM_READ`, `FILESYSTEM_WRITE`
-
 ### Description
 
 Evaluate sigma rules.

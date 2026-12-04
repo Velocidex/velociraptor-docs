@@ -15,7 +15,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/golang/verify.go#L131" source_label="vql/golang/verify.go:131" >}}
 
 Arg | Description | Type
 ----|-------------|-----

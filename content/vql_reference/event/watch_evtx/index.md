@@ -25,7 +25,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/event_logs/evtx.go#L235" source_label="vql/parsers/event_logs/evtx.go:235" >}}
+
+**Required permissions:** `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -33,9 +35,6 @@ filename|A list of event log files to parse.|list of OSPath (required)
 accessor|The accessor to use.|string
 messagedb|A Message database from https://github.com/Velocidex/evtx-data.|string
 workers|If specified we use this many workers to parse the file in parallel (default 1).|int64
-
-**Required permissions:** `FILESYSTEM_READ`
-
 ### Description
 
 Watch an EVTX file and stream events from it.

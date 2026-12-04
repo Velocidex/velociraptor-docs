@@ -12,7 +12,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/splitparser.go#L223" source_label="vql/parsers/splitparser.go:223" >}}
+
+**Required permissions:** `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -24,9 +26,6 @@ first_row_is_headers|A bool indicating if we should get column names from the fi
 count|Only split into this many columns if possible.|int
 record_regex|A regex to split data into records (default |string
 buffer_size|Maximum size of line buffer (default 64kb).|int
-
-**Required permissions:** `FILESYSTEM_READ`
-
 ### Description
 
 Parses files by splitting lines into records.

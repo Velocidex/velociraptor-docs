@@ -25,7 +25,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/common/yara.go#L579" source_label="vql/common/yara.go:579" >}}
+
+**Required permissions:** `MACHINE_STATE`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -36,9 +38,6 @@ key|If set use this key to cache the  yara rules.|string
 namespace|The Yara namespace to use.|string
 vars|The Yara variables to use.|ordereddict.Dict
 number|Stop after this many hits (1).|int64
-
-**Required permissions:** `MACHINE_STATE`
-
 ### Description
 
 Scan processes using yara rules.

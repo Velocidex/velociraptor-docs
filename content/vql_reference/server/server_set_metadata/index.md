@@ -24,14 +24,13 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/clients/metadata.go#L260" source_label="vql/server/clients/metadata.go:260" >}}
+
+**Required permissions:** `SERVER_ADMIN`
 
 Arg | Description | Type
 ----|-------------|-----
 metadata|A dict containing metadata. If not specified we use kwargs.|ordereddict.Dict
-
-**Required permissions:** `SERVER_ADMIN`
-
 ### Description
 
 Sets server metadata. Server metadata is a set of free form

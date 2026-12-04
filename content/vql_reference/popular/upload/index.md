@@ -48,7 +48,9 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/networking/upload.go#L134" source_label="vql/networking/upload.go:134" >}}
+
+**Required permissions:** `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -59,9 +61,6 @@ mtime|Modified time to record|Any
 atime|Access time to record|Any
 ctime|Change time to record|Any
 btime|Birth time to record|Any
-
-**Required permissions:** `FILESYSTEM_READ`
-
 ### Description
 
 Upload a file to the upload service. For a Velociraptor client this

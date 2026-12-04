@@ -32,7 +32,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="linux|Linux (x86_64, Sumo);windows|Windows (x86_64)" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/common/yarax.go#L636" source_label="vql/common/yarax.go:636" >}}
+
+**Required permissions:** `FILESYSTEM_READ`, `EXECVE`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -49,9 +51,6 @@ namespace|The Yara namespace to use.|string
 vars|The Yara variables to use.|ordereddict.Dict
 dll_path|Function to resolve path to the yarax DLL|Lambda (required)
 force_buffers|Force buffer scan in all cases.|bool
-
-**Required permissions:** `FILESYSTEM_READ`, `EXECVE`
-
 ### Description
 
 Scan files using yara rules (Using the new yarax engine).

@@ -46,7 +46,6 @@ not yet been categorized.
 |[eval](eval)|Function|Evaluate a vql lambda function on the current scope|
 |[favorites_list](favorites_list)|Plugin|List all user's favorites|
 |[filesystems](filesystems)|Plugin|Enumerates mounted filesystems|
-|[for](for)|Plugin|Iterate over a list|
 |[gcs_pubsub_publish](gcs_pubsub_publish)|Function|Publish a message to Google PubSub|
 |[generate](generate)|Function|Create a named generator that receives rows from the query|
 |[geoip](geoip)|Function|Lookup an IP Address using the MaxMind GeoIP database|
@@ -58,6 +57,8 @@ not yet been categorized.
 |[index_search](index_search)|Plugin|Search a previously created index|
 |[info](info)|Function|Get information about the running host|
 |[ip](ip)|Function|Format an IP address|
+|[kafka_consume](kafka_consume)|Plugin|Read records from Kafka topics as rows|
+|[kafka_upload](kafka_upload)|Plugin|Upload rows to a Kafka topic|
 |[lazy_dict](lazy_dict)|Function|Construct a dict from arbitrary keyword args - does not materialize args so it is suitable for building args via `**` expansion|
 |[logscale_upload](logscale_upload)|Plugin|Upload rows to LogScale ingestion server|
 |[lru](lru)|Function|Creates an LRU object|

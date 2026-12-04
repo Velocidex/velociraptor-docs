@@ -40,14 +40,13 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/clients/clients.go#L198" source_label="vql/server/clients/clients.go:198" >}}
+
+**Required permissions:** `READ_RESULTS`
 
 Arg | Description | Type
 ----|-------------|-----
 client_id||string (required)
-
-**Required permissions:** `READ_RESULTS`
-
 ### Description
 
 Returns client info (like the fqdn) for a specific client from the

@@ -22,14 +22,13 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/clients/metadata.go#L89" source_label="vql/server/clients/metadata.go:89" >}}
+
+**Required permissions:** `READ_RESULTS`, `SERVER_ADMIN`
 
 Arg | Description | Type
 ----|-------------|-----
 client_id||string (required)
-
-**Required permissions:** `READ_RESULTS`, `SERVER_ADMIN`
-
 ### Description
 
 Returns client metadata from the datastore.

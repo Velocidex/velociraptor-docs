@@ -54,7 +54,9 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/collector/import.go#L688" source_label="vql/tools/collector/import.go:688" >}}
+
+**Required permissions:** `COLLECT_SERVER`, `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -63,9 +65,6 @@ hostname|When creating a new client, set this as the hostname.|string
 filename|Path on server to the collector zip.|string (required)
 accessor|The accessor to use.|string
 import_type|Whether the import is an offline_collector or hunt.|string
-
-**Required permissions:** `COLLECT_SERVER`, `FILESYSTEM_READ`
-
 ### Description
 
 Imports a collection zip file .

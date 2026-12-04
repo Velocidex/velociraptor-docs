@@ -100,7 +100,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/common/yara.go#L555" source_label="vql/common/yara.go:555" >}}
+
+**Required permissions:** `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -116,9 +118,6 @@ key|If set use this key to cache the  yara rules.|string
 namespace|The Yara namespace to use.|string
 vars|The Yara variables to use.|ordereddict.Dict
 force_buffers|Force buffer scan in all cases.|bool
-
-**Required permissions:** `FILESYSTEM_READ`
-
 ### Description
 
 Scan files using yara rules.

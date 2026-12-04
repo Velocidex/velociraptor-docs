@@ -43,7 +43,9 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/hunts/create.go#L319" source_label="vql/server/hunts/create.go:319" >}}
+
+**Required permissions:** `START_HUNT`, `ORG_ADMIN`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -63,9 +65,6 @@ include_labels|If specified only include these labels|list of string
 exclude_labels|If specified exclude these labels|list of string
 os|If specified target this OS|string
 org_id|If set the collection will be started in the specified orgs.|list of string
-
-**Required permissions:** `START_HUNT`, `ORG_ADMIN`
-
 ### Description
 
 Create and launch a hunt.

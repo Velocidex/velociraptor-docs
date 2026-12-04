@@ -184,7 +184,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/networking/http_client.go#L637" source_label="vql/networking/http_client.go:637" >}}
+
+**Required permissions:** `NETWORK`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -203,9 +205,7 @@ cookie_jar|A cookie jar to use if provided. This is a dict of cookie structures.
 user_agent|If specified, set a HTTP User-Agent.|string
 secret|If specified, use this managed secret. The secret should be of type 'HTTP Secrets'. Alternatively specify the Url as secret://name|string
 files|If specified, upload these files using multipart form upload. For example [dict(file="My filename.txt", path=OSPath, accessor="auto"),]|list of ordereddict.Dict
-
-**Required permissions:** `NETWORK`
-
+disable_redirects|If set, do not follow redirects: return the first response (e.g. a 302 with its Location header).|bool
 ### Description
 
 Make a http request.
