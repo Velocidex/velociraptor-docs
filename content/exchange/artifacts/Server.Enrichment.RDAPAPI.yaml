@@ -1,0 +1,136 @@
+name: Server.Enrichment.RDAPAPI
+author: Nicolas Boutet, RDAP API
+description: |
+  Look up the registration of a domain with RDAP API: registrar and its
+  abuse contact, creation, update and expiry dates, EPP status,
+  nameservers, DNSSEC and, where published, the registrant's organization
+  and country. RDAP is the successor to WHOIS; RDAP API returns one
+  normalized shape for over 1,300 TLDs. For a TLD whose registry runs no
+  working RDAP server, the answer is read from its WHOIS server and
+  returned in the same shape, and Source says which protocol answered.
+
+  AgeDays separates a domain registered last week from one registered
+  decades ago, and AbuseEmail is where a takedown request goes. A host
+  name such as `login.example.co.uk` is looked up as `example.co.uk`, and
+  LookedUp shows the name that was queried. Found = false means the
+  registry holds no record: the name may be free, deleted or never
+  registered. On any other error Found is empty. Fields a registry does
+  not publish are empty, never guessed.
+
+  Follow, on by default, also asks the registrar's own RDAP server. Thin
+  registries such as `.com` and `.net` publish no contacts themselves, so
+  the registrant's organization and country come from the registrar.
+
+  Before running, create a managed secret of type HTTP Secrets named
+  `rdapapi` (or set SecretName). Leave url empty, set url_regex to
+  `^https://rdapapi\.io/api/v1/domain/` and extra_headers to:
+
+      Authorization: Bearer <API key>
+
+  API keys come with a paid plan, which starts with a 7-day trial:
+  https://rdapapi.io/pricing. Grant the secret only to the analysts who
+  run this artifact.
+
+  Run from a server notebook, for example:
+
+      SELECT * FROM Artifact.Server.Enrichment.RDAPAPI(
+        Domain="example.com")
+
+  To enrich hunt results, deduplicate first and pace the lookups:
+
+      SELECT * FROM foreach(
+        row={SELECT Domain FROM source() GROUP BY Domain},
+        query={SELECT * FROM Artifact.Server.Enrichment.RDAPAPI(
+          Domain=Domain) WHERE sleep(time=2)})
+
+  Each domain counts as one lookup against the monthly quota of your
+  plan, with or without Follow. The smallest plan allows 30 lookups per
+  minute. HTTP errors, including a 429, are returned in Error and are not
+  retried.
+
+reference:
+  - https://rdapapi.io/docs
+
+type: SERVER
+
+parameters:
+  - name: Domain
+    type: string
+    description: Domain, host name or URL to look up.
+  - name: Follow
+    type: bool
+    default: Y
+    description: Also ask the registrar's RDAP server for its contacts.
+  - name: SecretName
+    type: string
+    default: rdapapi
+    description: HTTP Secrets credential that holds the API key.
+
+sources:
+  - query: |
+      LET UA <= "rdapapi-velociraptor/1.0"
+
+      LET Value <= strip(string=Domain)
+      LET Name <= if(condition=Value =~ "://",
+          then=url(parse=Value).Hostname, else=Value)
+
+      LET Lookup(Target) = SELECT Target AS LookedUp, Response,
+          parse_json(data=Content) AS Body
+        FROM http_client(
+          url=url(scheme="https", host="rdapapi.io",
+                  path="/api/v1/domain/" + Target).String,
+          secret=SecretName,
+          params=dict(
+            follow=if(condition=Follow, then="true", else="false")),
+          user_agent=UA)
+
+      LET First <= SELECT * FROM if(condition=Name, then={
+          SELECT * FROM Lookup(Target=Name)
+        })
+
+      LET Parent <= First[0].Body.error = "not_registrable"
+          AND First[0].Body.registrable_domain
+
+      LET Second <= SELECT * FROM if(condition=Parent, then={
+          SELECT * FROM Lookup(Target=First[0].Body.registrable_domain)
+        })
+
+      LET Result <= if(condition=Parent, then=Second[0], else=First[0])
+      LET Body <= Result.Body
+      LET Created <= if(condition=Body.dates.registered,
+          then=timestamp(string=Body.dates.registered))
+
+      LET Message <= if(condition=Body.message, then=Body.message,
+          else="no JSON error message")
+      LET Failed <= Result.Response != 200 AND Body.error != "not_found"
+      LET Error <= if(condition=NOT Name, then="Domain is empty.",
+        else=if(condition=NOT Result.Response,
+          then="No response: check SecretName and the collection log.",
+          else=if(condition=Failed,
+            then=format(format="RDAP API returned HTTP %v: %v",
+                        args=[Result.Response, Message]))))
+
+      SELECT Domain,
+          Result.LookedUp AS LookedUp,
+          if(condition=Result.Response = 200, then=TRUE,
+             else=if(condition=Body.error = "not_found",
+                     then=FALSE)) AS Found,
+          Created,
+          if(condition=Created,
+             then=int(int=(now() - Created.Unix) / 86400)) AS AgeDays,
+          Body.dates.expires AS Expires,
+          Body.dates.updated AS Updated,
+          Body.registrar.name AS Registrar,
+          Body.registrar.iana_id AS RegistrarIANAID,
+          Body.registrar.abuse_email AS AbuseEmail,
+          Body.registrar.abuse_phone AS AbusePhone,
+          Body.status AS Status,
+          Body.nameservers AS Nameservers,
+          Body.dnssec AS DNSSEC,
+          Body.entities.registrant.organization AS RegistrantOrganization,
+          Body.entities.registrant.country_code AS RegistrantCountry,
+          Body.meta.source AS Source,
+          Result.Response AS HTTPStatus,
+          Error,
+          Body AS Report
+      FROM scope()
