@@ -62,12 +62,12 @@ description: |
     redirects, and those rules will not match. `FollowRedirects=Y` forces the
     old behavior.
   - **Favicons.** The icon comes from the page's first
-    `<link rel="icon">` on the same service, or `/favicon.ico`, as Athar's
+    `<link rel="icon">` on the same service, or `/favicon.ico`, as the Athar
     scanner does: one extra request per service that answered. Turn it off
     with `FaviconHashes=N`. Icons inlined as non-base64 `data:` URIs are
     fetched from `/favicon.ico` instead.
   - **Custom probes.** Some rules need responses to extra requests, such as
-    `GET /login` or `GET /version`. Like Athar's `-probes`, they are only
+    `GET /login` or `GET /version`. Like `athar scan -probes`, they are only
     sent with `CustomProbes=Y`, which sends each distinct request (about 30)
     once to every service that answered HTTP. Without it those rules never
     match.
@@ -137,7 +137,7 @@ parameters:
     description: |
       Also send the extra requests some rules declare (GET of paths such as
       /login or /version), each once per service that answered HTTP. Off by
-      default, as in Athar's scanner; rules that need them never match without.
+      default, as in the Athar scanner; rules that need them never match without.
     type: bool
   - name: UserAgent
     default: athar
@@ -4922,7 +4922,7 @@ sources:
       LET BaseOf(U) = regex_replace(source=U, re="^(https?://[^/]+).*$", replace="$1")
 
       -- ----------------------------------------------------------- Favicons
-      -- As Athar's scanner: the first <link> whose rel has the token "icon",
+      -- As the Athar scanner does: the first <link> whose rel has the token "icon",
       -- if it points at this service; otherwise /favicon.ico.
       LET Attr(Tag, Name) = parse_string_with_regex(string=Tag,
           regex='''(?is)\b''' + Name + '''\s*=\s*(?:"(?P<A>[^"]*)"|'(?P<B>[^']*)'|(?P<C>[^\s>]+))''')
