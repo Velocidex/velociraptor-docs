@@ -32,10 +32,10 @@ description: |
 
   - 35 rules that fingerprint non-HTTP services (raw banners)
   - 25 rules that use TLS certificate or handshake details
-  - 23 rules that use mmh3 favicon hashes
-  - 1 rule that uses an mmh3 body hash
+  - 23 rules that use `mmh3` favicon hashes
+  - 1 rule that uses an `mmh3` body hash
 
-  Work on more is under way: raw banners can use netcat(); TLS certificate details and mmh3 hashes need new Velociraptor capabilities.
+  Work on more is under way: raw banners can use netcat(); TLS certificate details and `mmh3` hashes need new Velociraptor capabilities.
 
   No match means that no *supported* rule matched, not that the service is unknown to Athar. Use `AlsoUnmatched=Y` to review every service that answered.
 
@@ -111,15 +111,15 @@ parameters:
     default: ^(22|53|88|135|137|138|139|389|445|636|3389|5353)$
   - name: SkipWindowsRpc
     description: |
-      On Windows, do not probe listeners that only speak RPC: lsass, wininit,
-      services, spoolsv and mqsvc, and svchost on the dynamic RPC ports
+      On Windows, do not probe listeners that only speak RPC: `lsass`,
+      `wininit`, `services`, `spoolsv` and `mqsvc`, and `svchost` on the dynamic RPC ports
       (49152-65535). They accept a connection and never answer, so each probe
       would wait for the full connection timeout. Web services on Windows run
       through HTTP.sys and show up as System, so they are still probed.
     type: bool
     default: Y
   - name: ExcludeProcessRegex
-    description: Never probe listeners owned by processes whose name matches this regex (e.g. "(?i)^sqlservr\.exe$").
+    description: "Never probe listeners owned by processes whose name matches this regex, for example `(?i)^sqlservr\\.exe$`."
     type: regex
     default: ""
   - name: ProbeHTTPS
@@ -169,7 +169,7 @@ parameters:
       /run/user/*/docker.sock
       /run/podman/podman.sock
   - name: SelfTest
-    description: "Run the rules' Athar test cases through sigma(). This build does not include them; use the full build from athar2vr."
+    description: "Run the rules' Athar test cases through sigma(). This build does not include them; use the full build from `athar2vr`."
     type: bool
   - name: Debug
     type: bool
@@ -4872,6 +4872,9 @@ sources:
       LET NoRedirects <= NOT FollowRedirects AND HasPlugin(Name="http_client")
                          AND version(plugin="http_client") >= 4
 
+      -- disable_redirects is only passed where http_client() has it (see
+      -- NoRedirects), so releases without it may flag the call:
+      // linter: invalid_arg:"disable_redirects"
       LET Get(U) = SELECT * FROM if(condition=NoRedirects,
         then={
           SELECT Url, Response, Headers, Content
