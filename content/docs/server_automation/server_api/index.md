@@ -393,6 +393,58 @@ not change from call to call). The content of the rules file is also
 expanded into the `YaraRule` env variable which can be accessed in the
 query.
 
+## Checking a query before running it
+
+Besides `Query`, the API has an `LSP` method that serves the VQL
+language server. Its `ValidateOp` operation checks a query without
+running it, using the same checks the server applies to artifacts. It
+reports:
+
+* syntax errors, with their line and column
+* unknown plugins, functions and artifacts
+* unknown arguments, and required arguments that are missing
+
+This is useful for programs that write VQL, such as AI agents, which
+can fix a query before sending it to `Query` instead of waiting for it
+to fail. The call needs the `READ_RESULTS` permission, which the
+`reader` role has, and the server keeps nothing between calls.
+
+Send an `LSPRequest` with `operation` set to `ValidateOp` and `json`
+set to a JSON object with the query in `text`:
+
+```json
+{"text": "SELECT * FROM info()"}
+```
+
+The `json` field of the response holds a list of
+[LSP diagnostics](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#diagnostic).
+A valid query, like the one above, returns an empty list:
+
+```json
+[]
+```
+
+A query with mistakes returns one diagnostic for each. For example,
+this query uses `glob=` where the `glob()` plugin expects `globs=`:
+
+```json
+{"text": "SELECT OSPath FROM glob(glob='/etc/*')"}
+```
+
+It returns two errors, an unknown argument and a missing required one:
+
+| `range.start` | `severity` | `message` |
+|---|---|---|
+| line 0, character 24 | 1 | `(1,25) invalid_arg: Invalid arg glob for plugin glob()` |
+| line 0, character 19 | 1 | `(1,20) required_arg_missing: While calling plugin glob(), required arg globs is not provided` |
+
+In `range`, lines and characters count from zero; the position at the
+start of the message counts from one. A `severity` of 1 is an error.
+
+The Python bindings (pyvelociraptor) only include the `Query`,
+`VFSGetBuffer` and `PushEvents` methods, so they can't call `LSP`
+yet. Programs built against Velociraptor's full `api.proto` can.
+
 
 ## Schedule an artifact collection
 
