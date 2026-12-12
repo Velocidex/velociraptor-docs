@@ -35,9 +35,9 @@ description: |
   inside it; plain command names found on `PATH` (e.g. `git-lfs`) are not.
 
   Severity:
-  - `HIGH`: a filter or fsmonitor command inside the repository; for a
-    filter, also assigned to files by `.git/info/attributes` or the
-    worktree's `.gitattributes`. This is the lure described above.
+  - `HIGH`: a filter or `core.fsmonitor` command inside the repository;
+    for a filter, also assigned to files by `.git/info/attributes` or by
+    `.gitattributes` in the working tree. This is the lure described above.
   - `MEDIUM`: any other entry that points inside the repository (e.g. a
     repository-relative `core.hooksPath`), or a filter inside the repository
     that no attributes file assigns yet.
