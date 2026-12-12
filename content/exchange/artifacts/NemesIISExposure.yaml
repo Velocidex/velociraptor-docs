@@ -69,7 +69,7 @@ parameters:
   - name: HttpSys
     default: '%SystemRoot%\System32\drivers\http.sys'
   - name: SearchAllDrives
-    description: Also search \inetpub on every fixed drive for web.config files.
+    description: Also search `\inetpub` on every fixed drive for web.config files.
     type: bool
     default: Y
   - name: ExtraWebConfigGlobs
@@ -97,7 +97,7 @@ parameters:
       26300,Client,10251,KB5143579 (hotpatch KB5143587: check update history if below)
       28000,Client,3782,KB5143578
   - name: FixedBuilds
-    description: December 2026 update UBR per OS build (hotpatch build used where lower). Listed = N means Microsoft does not list the OS as affected, so the fix is unconfirmed.
+    description: December 2026 update UBR per OS build (the hot patch build where that is lower). Listed = N means Microsoft does not list the OS as affected, so the fix is unconfirmed.
     type: csv
     default: |
       Build,Edition,FixedUBR,KB,Listed

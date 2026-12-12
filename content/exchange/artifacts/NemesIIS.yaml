@@ -24,7 +24,7 @@ description: |
   | 4 | Hands-on | Output beyond canned recon or written over 10+ minutes, tooling, folder probing, app pool -> SYSTEM, app pool PowerShell with download / key / encoded content, machine key theft, file write, download or in-memory load through the exploit (IIS log, 200 / 500) |
   | 5 | Active or persistent | Webshell on disk, new unsigned IIS module, persistence, live w3wp descendants or High live processes, C2 connections |
 
-  - Canned recon (a PID, whoami, hostname, systeminfo, set /a) is what
+  - Canned recon (a PID, `whoami`, `hostname`, `systeminfo`, `set /a`) is what
     scanners and PoCs run automatically: it proves code ran, not that an
     operator was involved.
   - Patch and reboot time is a hard boundary: exploit requests after it
@@ -55,13 +55,13 @@ description: |
     (`Sub R(__ctrl) #Const P=1 #EndIf`), WinSxSCarrier (traversal to the
     aspnet_webadmin default.aspx), PoCMarker (NEMESIIS / __NEM_),
     LoaderReadback (GET of o_xxxxxx.txt), EncodedQuote (%u0022, %u201C/D,
-    %E2%80%9C, U+2028 and similar in the request), Cookieless (`/(X(A))/`),
+    %E2%80%9C, U+2028 and similar in the request), `Cookieless` (`/(X(A))/`),
     LongPath (stem >= 250 chars, only with IncludeLowFidelity).
     Confidence: High = any of the first five, except a WinSxSCarrier
     request that got a 404 / 400 and names a carrier folder this host does
     not have (a failed attempt: Medium). CarrierOnHost shows whether the
     requested carrier exists here. Medium = LoaderReadback or EncodedQuote,
-    Low = Cookieless / LongPath only.
+    Low = `Cookieless` / `LongPath` only.
     CarrierFolder is the WinSxS folder name the request guessed: scanners
     cycle through names and only the one matching this host (see the
     exposure artifact Carrier source) reaches the compiler. Not404 flags
@@ -91,8 +91,8 @@ description: |
     for example a web shell deleted after use. CompiledAfterDate (Low) is a timeline row:
     the December .NET update can cause many legitimate recompiles.
   - WebShells: YARA sweep of server side scripts and configs in every IIS
-    site root and \inetpub on every fixed drive (not date limited, so
-    timestomped files are still scanned) and reported web shell names
+    site root and `\inetpub` on every fixed drive (not date limited, so
+    files with altered timestamps are still scanned) and reported web shell names
     (High / Medium). Also lists scripts, bin DLLs and App_Code sources
     created or modified after DateAfter (RecentFileRegex). Configs are not
     listed on date alone: installers and admins change them, and a config
@@ -106,24 +106,24 @@ description: |
     BulkChangeWindowSec, e.g. a deployment) collapse into one BulkChange
     row. Detections include NTFS $SI times and are uploaded. For $SI vs $FN
     comparison collect Windows.NTFS.MFT for the same paths.
-  - TempFiles: command output (o_xxxxxx.txt, extensionless %TEMP%\o and
-    %TEMP%\e, nmx_ / nem_ files), zz_probe.txt, KB*.tmp and dropped tooling
+  - TempFiles: command output (o_xxxxxx.txt, `%TEMP%\o` and `%TEMP%\e` with no
+    extension, nmx_ / nem_ files), zz_probe.txt, KB*.tmp and dropped tooling
     in Windows\Temp and the profile TEMP folders app pools write to. Head
     holds the first 4 KB; MarkerInContent flags NEMESIIS end markers or IOCs.
-    An extensionless o / e is High when both exist (OEPair) or the content is
+    An `o` / `e` file with no extension is High when both exist (OEPair) or the content is
     base64 or PowerShell CLIXML output (EncodedOrPsOutput).
   - ProcessEvents: Sysmon 1 / Security 4688 (ProcessEventLogs). Reports:
     any child of w3wp.exe; any process running as an app pool account at any
     depth (IIS APPPOOL\* or S-1-5-82-*, and custom processModel accounts:
-    descendants inherit the account, so w3wp > cmd > whoami is covered
+    descendants inherit the account, so `w3wp > cmd > whoami` is covered
     without walking the tree); an IOC in the command line or the parent's
-    command line (ties a grandchild to the exploit's cmd /c ... > %TEMP%\o
-    loader); an app pool account starting a SYSTEM process (any potato,
+    command line (ties a grandchild to the `cmd /c ... > %TEMP%\o` loader
+    that the exploit runs); an app pool account starting a SYSTEM process (any potato,
     renamed or not); and compiler command lines with injection characters.
-    PrecedingCompile is the last w3wp vbc / csc start within
+    PrecedingCompile is the last w3wp `vbc` / `csc` start within
     CompileWindowSec: a process right after a compile is High. Normal helpers
-    (BenignChildRegex) are skipped but their children are not. w3wp -> vbc is
-    kept as Low. Security 4663 carrier reads (needs SACLs). Exchange app
+    (BenignChildRegex) are skipped but their children are not. `w3wp -> vbc`
+    is kept as Low. Security 4663 carrier reads (needs SACLs). Exchange app
     pools run as SYSTEM, so for Exchange only direct children and IOC
     matches apply.
   - LiveProcesses: running processes up to four levels below w3wp.exe,
@@ -147,7 +147,7 @@ description: |
     (.vb / compiler files). The $J often only covers hours to weeks.
   - AspNetErrors: ASP.NET 1309 / 1310 events with NemesIIS traces in the
     exception (WinSxS carrier, \...\ traversal or "leading .. to exit above
-    the top directory", injected VB, PoC markers, encoded quotes). Encoded
+    the top directory", injected VB, proof-of-concept markers, encoded quotes). Encoded
     quotes in the request followed by these errors are a strong signal.
     IncludeAllAspNetErrors returns every 1309 / 1310.
   - AccountsAndPersistence: account creation and group membership changes
@@ -170,8 +170,8 @@ description: |
     non-Microsoft signer. Managed types outside DefaultManagedTypeRegex are
     Medium when the registering config changed after DateAfter (find the
     assembly in the site bin folder). IncludeAllModules lists everything.
-  - Crashes: bugcheck 0x3B / 0x12E (IIS2Bleed can crash HTTP.sys). Other
-    bugchecks, unexpected shutdowns and dump files need IncludeLowFidelity.
+  - Crashes: bug check 0x3B / 0x12E (IIS2Bleed can crash HTTP.sys). Other
+    bug checks, unexpected shutdowns and dump files need IncludeLowFidelity.
   - AuthBypassLogs: CVE-2026-105519 (IIS path equivalence access bypass)
     heuristic. Reads deny rules (users="?" or "*") from every web.config in
     each IIS application, then lists successful (200) requests with no
@@ -191,7 +191,7 @@ description: |
   - IIS logs are discovered on all drives: applicationHost.config, the
     HTTP.sys ErrorLoggingDir registry value and a search of fixed drives.
   - Log fields come from each file's #Fields header, so custom W3C field sets parse correctly.
-  - w3wp.exe -> vbc.exe alone is normal dynamic compilation (Low).
+  - `w3wp.exe -> vbc.exe` alone is normal dynamic compilation (Low).
   - YARA rules: Huntress gist rules, the Nextron signature-base temp file
     rule by Florian Roth and X__Junior (DRL 1.1), and local additions.
 
@@ -296,7 +296,7 @@ parameters:
       s-reason,Reason
       X-Forwarded-For,XForwardedFor
   - name: HttpErrFieldRegex
-    description: HTTP.sys error log (HTTPERR) fields. streamid is only logged by Server 2016 and later. cs-uri includes the query.
+    description: HTTP.sys error log (HTTPERR) fields. `streamid` is only logged by Server 2016 and later. `cs-uri` includes the query.
     type: regex
     default: '^(?P<Date>\d{4}-\d\d-\d\d) (?P<Time>\d\d:\d\d:\d\d) (?P<ClientIP>\S+) (?P<ClientPort>\S+) (?P<ServerIP>\S+) (?P<Port>\S+) (?P<Version>\S+) (?P<Method>\S+) (?P<UriStem>\S+) (?:(?P<StreamId>\S+) )?(?P<Status>\d{3}|-) (?P<SiteId>\S+) (?P<Reason>\S+) (?P<Queue>\S+)\s*$'
   - name: HttpErrReachedAppRegex
@@ -408,7 +408,7 @@ parameters:
     type: regex
     default: 'WinSxS|aspnet_webadmin|Shared.{1,8}Sub.{1,8}New|HttpContext\.Current|R\(__ctrl\)|#Const|\x{201C}|\x{201D}|\x{2028}|&#x(201c|201d|2028);'
   - name: WebShellExtraGlobs
-    description: Comma separated extra globs to sweep for web shells (site roots and \inetpub on every fixed drive are always included).
+    description: Comma separated extra globs to sweep for web shells (site roots and `\inetpub` on every fixed drive are always included).
     default: ""
   - name: WebShellFileRegex
     description: Server side script and config file names YARA scanned for web shells (any date).
@@ -484,7 +484,7 @@ parameters:
       WritableProbe,"zz_probe|GetDirectories|WriteAllText"
       AccountChange,"New-LocalUser|Add-LocalGroupMember|net1?(\.exe)?\s+(user|localgroup)\s.*/add|svc_iis"
   - name: PayloadRules
-    description: What an exploit request's code does. NemesIISLogs reports every matching Action; a request with none is a plain vulnerability check. Matched on the raw log line (spaces are + or %20).
+    description: What the code in an exploit request does. NemesIISLogs reports every matching Action; a request with none is a plain vulnerability check. Matched on the raw log line (spaces are + or %20).
     type: csv
     default: |
       Action,Regex
