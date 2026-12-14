@@ -24,7 +24,7 @@ description: |
   | 4 | Hands-on | Output beyond canned recon or written over 10+ minutes, tooling, folder probing, app pool -> SYSTEM, app pool PowerShell with download / key / encoded content, machine key theft, file write, download or in-memory load through the exploit (IIS log, 200 / 500 / 888) |
   | 5 | Active or persistent | Webshell on disk, new unsigned IIS module, persistence, live w3wp descendants or High live processes, C2 connections |
 
-  - Canned recon (a PID, whoami, hostname, systeminfo, set /a) is what
+  - Canned recon (a `PID`, `whoami`, `hostname`, `systeminfo`, `set /a`) is what
     scanners and PoCs run automatically: it proves code ran, not that an
     operator was involved.
   - Patch and reboot time is a hard boundary: exploit requests after it
@@ -123,16 +123,16 @@ description: |
   - ProcessEvents: Sysmon 1 / Security 4688 (ProcessEventLogs). Reports:
     any child of w3wp.exe; any process running as an app pool account at any
     depth (IIS APPPOOL\* or S-1-5-82-*, and custom processModel accounts:
-    descendants inherit the account, so w3wp > cmd > whoami is covered
+    descendants inherit the account, so `w3wp > cmd > whoami` is covered
     without walking the tree); an IOC in the command line or the parent's
-    command line (ties a grandchild to the exploit's cmd /c ... > %TEMP%\o
-    loader); an app pool account starting a SYSTEM process (any potato,
+    command line (ties a grandchild to the exploit's `cmd /c ... > %TEMP%\o
+    loader`); an app pool account starting a SYSTEM process (any potato,
     renamed or not); a w3wp child or app pool process running from
     DropPathRegex (High, e.g. a side-loaded signed EXE in ProgramData); and
     compiler command lines with injection characters.
-    PrecedingCompile is the last w3wp vbc / csc start within
+    PrecedingCompile is the last w3wp `vbc / csc` start within
     CompileWindowSec: a process right after a compile is High. Normal helpers
-    (BenignChildRegex) are skipped but their children are not. w3wp -> vbc is
+    (BenignChildRegex) are skipped but their children are not. `w3wp -> vbc` is
     kept as Low. Security 4663 carrier reads (needs SACLs). Exchange app
     pools run as SYSTEM, so for Exchange only direct children and IOC
     matches apply.
@@ -203,7 +203,7 @@ description: |
   - IIS logs are discovered on all drives: applicationHost.config, the
     HTTP.sys ErrorLoggingDir registry value and a search of fixed drives.
   - Log fields come from each file's #Fields header, so custom W3C field sets parse correctly.
-  - w3wp.exe -> vbc.exe alone is normal dynamic compilation (Low).
+  - `w3wp.exe -> vbc.exe` alone is normal dynamic compilation (Low).
   - YARA rules: Huntress gist rules, the Nextron signature-base temp file
     rule by Florian Roth and X__Junior (DRL 1.1), and local additions.
 
