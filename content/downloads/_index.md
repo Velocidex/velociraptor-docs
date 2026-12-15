@@ -70,14 +70,14 @@ arches:
     base_release: 0.77.1
 
   - desc: Windows AMD64 (64 bits) Executable For Windows 7 Only
-    name: windows-amd64-legacy.exe
+    name: windows-amd64-legacy.exe.gz
     hash: 7b699a6670e0caaf8ce951225dff479c141580a9fe8d9d0a1a7c5e83d32e1698
     platform: windows
     release: 0.77.3
     base_release: 0.77.3
 
   - desc: Windows 32 bits Executable For Windows 7 Only
-    name: windows-386-legacy.exe
+    name: windows-386-legacy.exe.gz
     hash: 89034042c0b956ce071cc5c23c0409702a2a3a463c7fd935c888ff7f3f26fb4f
     platform: windows
     release: 0.77.3
