@@ -9,10 +9,10 @@ description: |
   reproducible single-file `starshield.pyz` (`v0.4.1`, zero third-party
   dependencies, `Python >= 3.10` standard library only).
 
-  ### How this complements built-in `parse_leveldb` and `SQLiteHunter`
+  ### How this complements built-in `leveldb()` and `SQLiteHunter`
 
   - **Zero-write crash and tombstone recovery**: Never acquires `LOCK` or
-    replays write-ahead logs. Enforces masked Castagnoli `CRC32C` verification
+    replays write-ahead logs. Enforces masked `Castagnoli` `CRC32C` verification
     across 32 KiB `.log` frames and pure-Python Snappy (`0x01`) `.ldb` blocks,
     reconciling `LIVE_ACTIVE`, `UI_SOFT_DELETED`, `LIVENESS_INDETERMINATE`
     (when `CURRENT` is missing after an unclean shutdown), and
@@ -79,7 +79,7 @@ parameters:
       - inspect-image
     description: |
       `precheck` emits a zero-PII `GO`/`PARTIAL`/`NO_GO` storage feasibility
-      manifest; `parse-leveldb-store` carves live and tombstoned `.log`/`.ldb`
+      manifest; `parse-leveldb-store` carves live and deleted (tombstone) `.log`/`.ldb`
       records; `inspect-pdf` and `inspect-image` inspect container structure.
   - name: SchemaMode
     type: choices
