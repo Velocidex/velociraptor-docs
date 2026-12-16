@@ -14,8 +14,14 @@ description: |
 
   Sources:
 
-  - Summary: one row per host with a NemesIIS exposure verdict, last boot
-    time and whether a reboot is pending.
+  - Summary: one row per host with a NemesIIS exposure verdict, the patch
+    state of each vulnerability with its fix KB and fixed build
+    (NemesIISPatch from the System.Web.dll versions, IIS2BleedPatch,
+    CVE_2026_105519_Patch), the OS build, HTTP.sys and System.Web.dll
+    versions, last boot time and whether a reboot is pending.
+    NemesIISFixedVersion is the fixed System.Web.dll build for each installed
+    4.x branch (the .NET fix KB depends on the OS and .NET version: see
+    Hotfixes). The 3.5 runtime has no single fixed build: check Framework.
   - AppPools / Sites: managed pools, identities, bindings, physical paths.
   - Framework: .NET Framework release keys and System.Web.dll versions,
     compared to the fixed builds for CVE-2026-142748. FileBuildTime is the
@@ -247,6 +253,133 @@ export: |
         then="Fix KB not in installed updates (a later cumulative update can include it)",
         else="")))))))
 
+  -- Patch state, shared by Summary, Framework, IISPatch and HttpSysPatch.
+  -- Each stage only uses columns of the stage before: an alias is not in
+  -- scope inside the SELECT that defines it.
+
+  -- System.Web.dll copies and their CVE-2026-142748 (NemesIIS) state. Fixed
+  -- builds (8 December 2026 updates): 4.8 = 4.8.4813.0, 4.8.1 = 4.8.9366.0,
+  -- 4.6.2 to 4.7.2 = 4.7.4152.0
+  LET SystemWebRaw = SELECT OSPath, Mtime,
+      parse_pe(file=OSPath).VersionInformation.FileVersion AS FileVersion
+    FROM glob(globs=expand(path=SystemWebGlob))
+
+  LET SystemWebVer = SELECT OSPath, Mtime, FileVersion,
+      parse_string_with_regex(string=FileVersion,
+          regex="^(?P<Major>[0-9]+)\\.(?P<Minor>[0-9]+)\\.(?P<Build>[0-9]+)") AS V
+    FROM SystemWebRaw
+
+  LET SystemWebRows = SELECT OSPath AS Source,
+      "" AS Version, "" AS Release,
+      FileVersion,
+      Mtime AS FileBuildTime,
+      if(condition=V.Major = "4" AND V.Minor = "8" AND int(int=V.Build) >= 9000,
+         then=if(condition=int(int=V.Build) >= 9366,
+                 then="Patched (4.8.1 fixed build 4.8.9366.0)",
+                 else="VULNERABLE: below 4.8.9366.0"),
+      else=if(condition=V.Major = "4" AND V.Minor = "8",
+         then=if(condition=int(int=V.Build) >= 4813,
+                 then="Patched (4.8 fixed build 4.8.4813.0)",
+                 else="VULNERABLE: below 4.8.4813.0"),
+      else=if(condition=V.Major = "4" AND V.Minor = "7",
+         then=if(condition=int(int=V.Build) >= 4152,
+                 then="Patched (4.6.2 to 4.7.2 fixed build 4.7.4152.0)",
+                 else="VULNERABLE: below 4.7.4152.0"),
+      else=if(condition=V.Major = "2",
+         then="3.5 runtime: fixed build varies by OS (reported 2.0.50727.8990 on Server 2016, .9192 on newer). Compare to the advisory",
+         else="Unknown branch: compare to the advisory")))) AS NemesIISPatchState
+    FROM SystemWebVer
+
+  -- OS build, reboot markers and last boot
+  LET HostVersion = SELECT ProductName, InstallationType,
+      CurrentBuildNumber AS OSBuild,
+      int(int=UBR) AS OSUBR,
+      len(list=RebootMarkers) > 0 AS Pending,
+      LastBootTime[0].T AS Boot
+    FROM read_reg_key(globs='''HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion''')
+
+  LET OOBFixFor(B, T) = SELECT FixedUBR, KB
+    FROM OOBFixedBuilds
+    WHERE str(str=Build) = str(str=B) AND T =~ Edition
+    LIMIT 1
+
+  LET CUFixFor(B, T) = SELECT FixedUBR, KB, Listed
+    FROM FixedBuilds
+    WHERE str(str=Build) = str(str=B) AND T =~ Edition
+    LIMIT 1
+
+  -- CVE-2026-105519: the 10 December out-of-band build
+  LET OOBFix = SELECT *, OOBFixFor(B=OSBuild, T=InstallationType)[0] AS Fix
+    FROM HostVersion
+
+  LET OOBKB = SELECT *, KBsIn(K=Fix.KB || "")[0] AS FixKB
+    FROM OOBFix
+
+  LET OOBState = SELECT *,
+      if(condition=NOT Fix,
+         then="Unknown: build not in the out-of-band table",
+      else=if(condition=OSUBR >= int(int=Fix.FixedUBR),
+         then="Patched",
+         else="VULNERABLE: below the 10 December out-of-band build")) AS BuildState,
+      NeedsReboot(Pending=Pending, Boot=Boot, KB=FixKB) AS RebootNeeded
+    FROM OOBKB
+
+  LET IISPatchRows = SELECT ProductName, InstallationType, OSBuild, OSUBR,
+      Fix.FixedUBR AS FixedUBR,
+      Fix.KB AS KB,
+      if(condition=RebootNeeded AND BuildState = "Patched",
+         then="Patched on disk, NOT ACTIVE: reboot needed",
+      else=if(condition=RebootNeeded AND FixKB.HotFixID,
+         then="Fix installed, NOT ACTIVE: reboot needed",
+         else=BuildState)) AS PatchState,
+      RebootNeeded,
+      RebootText(Pending=Pending, Boot=Boot, KB=FixKB,
+                 Fixed=BuildState = "Patched") AS RebootState,
+      Pending AS RebootPending,
+      Boot AS LastBoot,
+      FixKB.HotFixID AS FixKBInstalled,
+      FixKB.InstalledOn AS FixInstalledOn
+    FROM OOBState
+
+  -- CVE-2026-145705 (IIS2Bleed): the December 2026 cumulative update.
+  -- HTTP.sys is a kernel driver: the running copy is the one loaded at boot.
+  LET CUFix = SELECT *, CUFixFor(B=OSBuild, T=InstallationType)[0] AS Fix
+    FROM HostVersion
+
+  LET CUKB = SELECT *, KBsIn(K=Fix.KB || "")[0] AS FixKB
+    FROM CUFix
+
+  LET CUState = SELECT *,
+      if(condition=NOT Fix,
+         then="Unknown: build not in the fixed build table",
+      else=if(condition=Fix.Listed = "N",
+         then=if(condition=OSUBR >= int(int=Fix.FixedUBR),
+                 then="Unconfirmed: December 2026 update installed, but this OS is not in Microsoft's affected list",
+                 else="Unconfirmed: below the December 2026 update, and this OS is not in Microsoft's affected list"),
+      else=if(condition=OSUBR >= int(int=Fix.FixedUBR),
+         then="Patched",
+         else="VULNERABLE: below fixed build"))) AS BuildState,
+      NeedsReboot(Pending=Pending, Boot=Boot, KB=FixKB) AS RebootNeeded
+    FROM CUKB
+
+  LET HttpSysRows = SELECT ProductName, InstallationType, OSBuild, OSUBR,
+      Fix.FixedUBR AS FixedUBR,
+      Fix.KB AS KB,
+      parse_pe(file=expand(path=HttpSys)).VersionInformation.FileVersion AS HttpSysVersion,
+      if(condition=RebootNeeded AND BuildState = "Patched",
+         then="Patched on disk, NOT ACTIVE: reboot needed (the old HTTP.sys is still loaded)",
+      else=if(condition=RebootNeeded AND FixKB.HotFixID AND Fix.Listed != "N",
+         then="Fix installed, NOT ACTIVE: reboot needed (the old HTTP.sys is still loaded)",
+         else=BuildState)) AS PatchState,
+      RebootNeeded,
+      RebootText(Pending=Pending, Boot=Boot, KB=FixKB,
+                 Fixed=BuildState = "Patched") AS RebootState,
+      Pending AS RebootPending,
+      Boot AS LastBoot,
+      FixKB.HotFixID AS FixKBInstalled,
+      FixKB.InstalledOn AS FixInstalledOn
+    FROM CUState
+
 sources:
   - name: Summary
     query: |
@@ -261,8 +394,28 @@ sources:
         FROM Managed
         WHERE IdentityType =~ PrivilegedIdentityRegex
 
-      LET Pending <= len(list=RebootMarkers) > 0
+      LET WebDlls <= SELECT * FROM SystemWebRows
 
+      LET WebStates <= WebDlls.NemesIISPatchState
+
+      LET OOB <= SELECT * FROM IISPatchRows
+
+      LET CU <= SELECT * FROM HttpSysRows
+
+      -- Distinct System.Web.dll versions, without the "built by" suffix
+      LET WebVersions <= SELECT regex_replace(source=FileVersion, re='''\s.*$''', replace="") AS V
+        FROM WebDlls
+        GROUP BY V
+
+      -- Fixed System.Web.dll build for each installed 4.x branch
+      LET WebFixedRaw <= SELECT parse_string_with_regex(string=NemesIISPatchState,
+             regex='''(?:fixed build|below) (?P<F>[0-9][0-9.]*[0-9])''').F AS F
+        FROM WebDlls
+
+      LET WebFixed <= SELECT F FROM WebFixedRaw WHERE F GROUP BY F
+
+      -- FixedUBR comes from a CSV parameter as a number: str() it before
+      -- joining it to a string (string + number is NULL)
       LET Info <= SELECT
           len(list=W3SVC) > 0 AS IISInstalled,
           W3SVC[0].State AS W3SVCState,
@@ -274,8 +427,30 @@ sources:
           { SELECT Site, AppPath, PhysicalPath FROM Apps
             WHERE PhysicalPath =~ ProductRegex OR Site =~ ProductRegex } AS KnownProducts,
           SiteB.Bindings AS Bindings,
-          LastBootTime[0].T AS LastBoot,
-          Pending AS RebootPending
+          OOB[0].OSBuild + "." + str(str=OOB[0].OSUBR) AS OSBuild,
+          -- NemesIIS from the 4.x System.Web.dll copies: the 3.5 runtime has
+          -- no single fixed build (see Framework)
+          if(condition=filter(list=WebStates, regex="^VULNERABLE"),
+             then="VULNERABLE: System.Web.dll below the fixed build",
+          else=if(condition=filter(list=WebStates, regex="^Patched"),
+             then="Patched" + if(condition=filter(list=WebStates, regex="^3\\.5 runtime"),
+                                  then=" (3.5 runtime also present: check Framework)", else=""),
+          else=if(condition=WebStates,
+             then="Review: no 4.x System.Web.dll with a known fixed build (see Framework)",
+             else="Unknown: no System.Web.dll found"))) AS NemesIISPatch,
+          join(sep=", ", array=WebVersions.V) AS SystemWebVersions,
+          join(sep=", ", array=WebFixed.F) AS NemesIISFixedVersion,
+          CU[0].PatchState AS IIS2BleedPatch,
+          CU[0].KB AS IIS2BleedFixKB,
+          if(condition=CU[0].KB,
+             then=CU[0].OSBuild + "." + str(str=CU[0].FixedUBR)) AS IIS2BleedFixedBuild,
+          CU[0].HttpSysVersion AS HttpSysVersion,
+          OOB[0].PatchState AS CVE_2026_105519_Patch,
+          OOB[0].KB AS CVE_2026_105519_FixKB,
+          if(condition=OOB[0].KB,
+             then=OOB[0].OSBuild + "." + str(str=OOB[0].FixedUBR)) AS CVE_2026_105519_FixedBuild,
+          OOB[0].LastBoot AS LastBoot,
+          OOB[0].RebootPending AS RebootPending
         FROM scope()
 
       SELECT *,
@@ -284,9 +459,15 @@ sources:
                   then="Low: IIS present, no application mapped to a managed (.NET CLR) pool",
           else=if(condition=W3SVCState != "Running",
                   then="Low: classic ASP.NET configured but W3SVC not running",
+          else=if(condition=NemesIISPatch =~ "^VULNERABLE",
+                  then="EXPOSED: classic ASP.NET served and System.Web.dll below the fixed build",
+          else=if(condition=NemesIISPatch =~ "^Patched" AND RebootPending,
+                  then="Patched on disk, reboot pending: classic ASP.NET served",
+          else=if(condition=NemesIISPatch =~ "^Patched",
+                  then="Patched: classic ASP.NET served, System.Web.dll at the fixed build",
           else=if(condition=CarrierPresent,
                   then="Exposed unless patched: classic ASP.NET served and WinSxS carrier present. Verify patch state (Framework / Hotfixes)",
-                  else="Review: classic ASP.NET served, WinSxS carrier not found. Verify patch state")))) AS Exposure,
+                  else="Review: classic ASP.NET served, WinSxS carrier not found. Verify patch state"))))))) AS Exposure,
           if(condition=RebootPending,
              then="Reboot pending: installed updates (.NET Framework, IIS, HTTP.sys) are not active until restart",
              else="") AS RebootNote
@@ -319,39 +500,7 @@ sources:
           '''HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full''',
           '''HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\NET Framework Setup\NDP\v3.5'''])
 
-      LET DllRaw = SELECT OSPath, Mtime,
-             parse_pe(file=OSPath).VersionInformation.FileVersion AS FileVersion
-        FROM glob(globs=expand(path=SystemWebGlob))
-
-      LET DllVer = SELECT OSPath, Mtime, FileVersion,
-             parse_string_with_regex(string=FileVersion,
-                 regex="^(?P<Major>[0-9]+)\\.(?P<Minor>[0-9]+)\\.(?P<Build>[0-9]+)") AS V
-        FROM DllRaw
-
-      -- Fixed System.Web.dll builds for CVE-2026-142748 (8 December 2026 updates):
-      -- 4.8 = 4.8.4813.0, 4.8.1 = 4.8.9366.0, 4.6.2 to 4.7.2 = 4.7.4152.0
-      LET Dll = SELECT OSPath AS Source,
-             "" AS Version, "" AS Release,
-             FileVersion,
-             Mtime AS FileBuildTime,
-             if(condition=V.Major = "4" AND V.Minor = "8" AND int(int=V.Build) >= 9000,
-                then=if(condition=int(int=V.Build) >= 9366,
-                        then="Patched (4.8.1 fixed build 4.8.9366.0)",
-                        else="VULNERABLE: below 4.8.9366.0"),
-             else=if(condition=V.Major = "4" AND V.Minor = "8",
-                then=if(condition=int(int=V.Build) >= 4813,
-                        then="Patched (4.8 fixed build 4.8.4813.0)",
-                        else="VULNERABLE: below 4.8.4813.0"),
-             else=if(condition=V.Major = "4" AND V.Minor = "7",
-                then=if(condition=int(int=V.Build) >= 4152,
-                        then="Patched (4.6.2 to 4.7.2 fixed build 4.7.4152.0)",
-                        else="VULNERABLE: below 4.7.4152.0"),
-             else=if(condition=V.Major = "2",
-                then="3.5 runtime: fixed build varies by OS (reported 2.0.50727.8990 on Server 2016, .9192 on newer). Compare to the advisory",
-                else="Unknown branch: compare to the advisory")))) AS NemesIISPatchState
-        FROM DllVer
-
-      SELECT * FROM chain(a=Reg, b=Dll)
+      SELECT * FROM chain(a=Reg, b=SystemWebRows)
 
   - name: Carrier
     query: |
@@ -430,105 +579,11 @@ sources:
 
   - name: IISPatch
     query: |
-      LET FixFor(B, T) = SELECT FixedUBR, KB
-        FROM OOBFixedBuilds
-        WHERE str(str=Build) = str(str=B) AND T =~ Edition
-        LIMIT 1
-
-      LET Pending <= len(list=RebootMarkers) > 0
-
-      LET Boot <= LastBootTime[0].T
-
-      LET Host = SELECT ProductName, InstallationType,
-             CurrentBuildNumber AS OSBuild,
-             int(int=UBR) AS OSUBR,
-             FixFor(B=CurrentBuildNumber, T=InstallationType)[0] AS Fix
-        FROM read_reg_key(globs='''HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion''')
-
-      -- Each stage only uses columns of the stage before: an alias is not
-      -- in scope inside the SELECT that defines it
-      LET WithKB = SELECT *, KBsIn(K=Fix.KB || "")[0] AS FixKB
-        FROM Host
-
-      LET Checked = SELECT *,
-             if(condition=NOT Fix,
-                then="Unknown: build not in the out-of-band table",
-             else=if(condition=OSUBR >= int(int=Fix.FixedUBR),
-                then="Patched",
-                else="VULNERABLE: below the 10 December out-of-band build")) AS BuildState,
-             NeedsReboot(Pending=Pending, Boot=Boot, KB=FixKB) AS RebootNeeded
-        FROM WithKB
-
-      SELECT ProductName, InstallationType, OSBuild, OSUBR,
-             Fix.FixedUBR AS FixedUBR,
-             Fix.KB AS KB,
-             if(condition=RebootNeeded AND BuildState = "Patched",
-                then="Patched on disk, NOT ACTIVE: reboot needed",
-             else=if(condition=RebootNeeded AND FixKB.HotFixID,
-                then="Fix installed, NOT ACTIVE: reboot needed",
-                else=BuildState)) AS PatchState,
-             RebootNeeded,
-             RebootText(Pending=Pending, Boot=Boot, KB=FixKB,
-                        Fixed=BuildState = "Patched") AS RebootState,
-             Pending AS RebootPending,
-             Boot AS LastBoot,
-             FixKB.HotFixID AS FixKBInstalled,
-             FixKB.InstalledOn AS FixInstalledOn
-      FROM Checked
+      SELECT * FROM IISPatchRows
 
   - name: HttpSysPatch
     query: |
-      LET FixFor(B, T) = SELECT FixedUBR, KB, Listed
-        FROM FixedBuilds
-        WHERE str(str=Build) = str(str=B) AND T =~ Edition
-        LIMIT 1
-
-      LET Pending <= len(list=RebootMarkers) > 0
-
-      LET Boot <= LastBootTime[0].T
-
-      LET Host = SELECT ProductName, InstallationType,
-             CurrentBuildNumber AS OSBuild,
-             int(int=UBR) AS OSUBR,
-             FixFor(B=CurrentBuildNumber, T=InstallationType)[0] AS Fix
-        FROM read_reg_key(globs='''HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion''')
-
-      -- Each stage only uses columns of the stage before: an alias is not
-      -- in scope inside the SELECT that defines it
-      LET WithKB = SELECT *, KBsIn(K=Fix.KB || "")[0] AS FixKB
-        FROM Host
-
-      LET Checked = SELECT *,
-             if(condition=NOT Fix,
-                then="Unknown: build not in the fixed build table",
-             else=if(condition=Fix.Listed = "N",
-                then=if(condition=OSUBR >= int(int=Fix.FixedUBR),
-                        then="Unconfirmed: December 2026 update installed, but this OS is not in Microsoft's affected list",
-                        else="Unconfirmed: below the December 2026 update, and this OS is not in Microsoft's affected list"),
-             else=if(condition=OSUBR >= int(int=Fix.FixedUBR),
-                     then="Patched",
-                     else="VULNERABLE: below fixed build"))) AS BuildState,
-             NeedsReboot(Pending=Pending, Boot=Boot, KB=FixKB) AS RebootNeeded
-        FROM WithKB
-
-      -- HTTP.sys is a kernel driver: the running copy is the one loaded at boot
-      SELECT ProductName, InstallationType, OSBuild, OSUBR,
-             Fix.FixedUBR AS FixedUBR,
-             Fix.KB AS KB,
-             parse_pe(file=expand(path=HttpSys)).VersionInformation.FileVersion AS HttpSysVersion,
-             if(condition=RebootNeeded AND BuildState = "Patched",
-                then="Patched on disk, NOT ACTIVE: reboot needed (the old HTTP.sys is still loaded)",
-             else=if(condition=RebootNeeded AND FixKB.HotFixID AND Fix.Listed != "N",
-                then="Fix installed, NOT ACTIVE: reboot needed (the old HTTP.sys is still loaded)",
-                else=BuildState)) AS PatchState,
-             RebootNeeded,
-             RebootText(Pending=Pending, Boot=Boot, KB=FixKB,
-                        Fixed=BuildState = "Patched") AS RebootState,
-             Pending AS RebootPending,
-             Boot AS LastBoot,
-             FixKB.HotFixID AS FixKBInstalled,
-             FixKB.InstalledOn AS FixInstalledOn
-      FROM Checked
+      SELECT * FROM HttpSysRows
 
   - name: HttpProtocols
     query: |
