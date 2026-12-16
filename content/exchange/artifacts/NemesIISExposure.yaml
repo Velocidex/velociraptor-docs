@@ -14,7 +14,8 @@ description: |
 
   Sources:
 
-  - Summary: one row per host with a NemesIIS exposure verdict.
+  - Summary: one row per host with a NemesIIS exposure verdict, last boot
+    time and whether a reboot is pending.
   - AppPools / Sites: managed pools, identities, bindings, physical paths.
   - Framework: .NET Framework release keys and System.Web.dll versions,
     compared to the fixed builds for CVE-2026-142748. FileBuildTime is the
@@ -29,11 +30,18 @@ description: |
   - Hotfixes: installed updates.
   - IISPatch: CVE-2026-105519 (IIS path equivalence access bypass, fixed by
     the 10 December 2026 out-of-band update). OS build / UBR against the
-    out-of-band builds, pending reboot and last boot time. Hosts on the
-    8 December update are still vulnerable to this one.
+    out-of-band builds. Hosts on the 8 December update are still
+    vulnerable to this one.
   - HttpSysPatch: OS build / UBR against the published IIS2Bleed fixed
     builds. Windows Server 2016 is not in Microsoft's affected list:
     reported as Unconfirmed against the December 2026 update (14393.9782).
+  - IISPatch and HttpSysPatch also check the reboot: a fix is not active
+    until the host restarts (HTTP.sys is a kernel driver). RebootState
+    compares the last boot with the install date of the fix KB from the
+    installed updates, and the servicing pending reboot markers.
+    PatchState says NOT ACTIVE when the build or KB is fixed but a reboot is
+    still needed. Hot patch KBs need no restart. The install date has no
+    time of day: a boot on that day is reported as Check.
   - HttpProtocols: HTTP/2 and HTTP/3 registry state (mitigation = all 0).
   - ShortNames: per web.config, whether the file actually has an 8.3 short
     name (WEB~1.CON to WEB~4.CON are tested) and whether it holds an explicit
@@ -189,6 +197,56 @@ export: |
   LET Carriers = SELECT OSPath, Size, Mtime, Btime
     FROM glob(globs=expand(path=CarrierGlob))
 
+  -- Reboot state. An installed fix is only active after the restart that
+  -- completes it: HTTP.sys is a kernel driver, and IIS and ASP.NET load the
+  -- new binaries when they start. Hot patch KBs need no restart.
+  LET RebootMarkers = SELECT OSPath FROM glob(accessor="registry", globs=[
+      '''HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending''',
+      '''HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired'''])
+
+  LET LastBootTime = SELECT timestamp(epoch=BootTime) AS T FROM info()
+
+  -- Installed updates. InstalledOn is a local date with no time of day.
+  LET InstalledKBs = SELECT HotFixID, InstalledOn,
+      timestamp(string=InstalledOn) AS InstalledDay
+    FROM wmi(query="SELECT HotFixID, InstalledOn FROM Win32_QuickFixEngineering")
+    WHERE HotFixID =~ "^KB[0-9]+$"
+
+  -- Installed KBs named in a fixed build table KB cell, newest first
+  LET KBsIn(K) = SELECT HotFixID, InstalledOn, InstalledDay,
+      K =~ ("hotpatch\\s+" + HotFixID + "\\b") AS Hotpatch
+    FROM InstalledKBs
+    WHERE K =~ ("\\b" + HotFixID + "\\b")
+    ORDER BY InstalledDay DESC
+
+  -- The install date is a local calendar day (UTC-12 to UTC+14), parsed as
+  -- midnight UTC. A boot more than 14 hours before that midnight is before
+  -- the install day; one more than 36 hours after it is after the install day.
+  LET BootBeforeInstall(Boot, KB) = KB.InstalledDay
+      AND Boot.Unix < KB.InstalledDay.Unix - 50400
+
+  LET BootAfterInstall(Boot, KB) = KB.InstalledDay
+      AND Boot.Unix >= KB.InstalledDay.Unix + 129600
+
+  LET NeedsReboot(Pending, Boot, KB) = Pending
+      OR (NOT KB.Hotpatch AND BootBeforeInstall(Boot=Boot, KB=KB))
+
+  LET RebootText(Pending, Boot, KB, Fixed) = if(condition=Pending,
+        then="Reboot pending: installed updates are not active until restart",
+      else=if(condition=KB.Hotpatch,
+        then="Hot patch " + KB.HotFixID + " installed " + KB.InstalledOn + ": no restart needed",
+      else=if(condition=BootBeforeInstall(Boot=Boot, KB=KB),
+        then="Not rebooted since " + KB.HotFixID + " was installed (" + KB.InstalledOn + ")",
+      else=if(condition=BootAfterInstall(Boot=Boot, KB=KB),
+        then="Rebooted since " + KB.HotFixID + " was installed (" + KB.InstalledOn + ")",
+      else=if(condition=KB.InstalledDay,
+        then="Check: last boot is on the day " + KB.HotFixID + " was installed (" + KB.InstalledOn + ")",
+      else=if(condition=KB.HotFixID,
+        then=KB.HotFixID + " installed, no install date recorded",
+      else=if(condition=Fixed,
+        then="Fix KB not in installed updates (a later cumulative update can include it)",
+        else="")))))))
+
 sources:
   - name: Summary
     query: |
@@ -203,6 +261,8 @@ sources:
         FROM Managed
         WHERE IdentityType =~ PrivilegedIdentityRegex
 
+      LET Pending <= len(list=RebootMarkers) > 0
+
       LET Info <= SELECT
           len(list=W3SVC) > 0 AS IISInstalled,
           W3SVC[0].State AS W3SVCState,
@@ -213,7 +273,9 @@ sources:
           Privileged.Pool AS PrivilegedPools,
           { SELECT Site, AppPath, PhysicalPath FROM Apps
             WHERE PhysicalPath =~ ProductRegex OR Site =~ ProductRegex } AS KnownProducts,
-          SiteB.Bindings AS Bindings
+          SiteB.Bindings AS Bindings,
+          LastBootTime[0].T AS LastBoot,
+          Pending AS RebootPending
         FROM scope()
 
       SELECT *,
@@ -224,7 +286,10 @@ sources:
                   then="Low: classic ASP.NET configured but W3SVC not running",
           else=if(condition=CarrierPresent,
                   then="Exposed unless patched: classic ASP.NET served and WinSxS carrier present. Verify patch state (Framework / Hotfixes)",
-                  else="Review: classic ASP.NET served, WinSxS carrier not found. Verify patch state")))) AS Exposure
+                  else="Review: classic ASP.NET served, WinSxS carrier not found. Verify patch state")))) AS Exposure,
+          if(condition=RebootPending,
+             then="Reboot pending: installed updates (.NET Framework, IIS, HTTP.sys) are not active until restart",
+             else="") AS RebootNote
       FROM Info
 
   - name: AppPools
@@ -370,12 +435,9 @@ sources:
         WHERE str(str=Build) = str(str=B) AND T =~ Edition
         LIMIT 1
 
-      LET RebootKeys <= SELECT OSPath FROM glob(accessor="registry", globs=[
-          '''HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending''',
-          '''HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired'''])
+      LET Pending <= len(list=RebootMarkers) > 0
 
-      LET Boot <= SELECT LastBootUpTime
-        FROM wmi(query="SELECT LastBootUpTime FROM Win32_OperatingSystem")
+      LET Boot <= LastBootTime[0].T
 
       LET Host = SELECT ProductName, InstallationType,
              CurrentBuildNumber AS OSBuild,
@@ -383,17 +445,36 @@ sources:
              FixFor(B=CurrentBuildNumber, T=InstallationType)[0] AS Fix
         FROM read_reg_key(globs='''HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion''')
 
-      SELECT ProductName, InstallationType, OSBuild, OSUBR,
-             Fix.FixedUBR AS FixedUBR,
-             Fix.KB AS KB,
+      -- Each stage only uses columns of the stage before: an alias is not
+      -- in scope inside the SELECT that defines it
+      LET WithKB = SELECT *, KBsIn(K=Fix.KB || "")[0] AS FixKB
+        FROM Host
+
+      LET Checked = SELECT *,
              if(condition=NOT Fix,
                 then="Unknown: build not in the out-of-band table",
              else=if(condition=OSUBR >= int(int=Fix.FixedUBR),
                 then="Patched",
-                else="VULNERABLE: below the 10 December out-of-band build")) AS PatchState,
-             if(condition=RebootKeys, then=TRUE, else=FALSE) AS RebootPending,
-             Boot[0].LastBootUpTime AS LastBoot
-      FROM Host
+                else="VULNERABLE: below the 10 December out-of-band build")) AS BuildState,
+             NeedsReboot(Pending=Pending, Boot=Boot, KB=FixKB) AS RebootNeeded
+        FROM WithKB
+
+      SELECT ProductName, InstallationType, OSBuild, OSUBR,
+             Fix.FixedUBR AS FixedUBR,
+             Fix.KB AS KB,
+             if(condition=RebootNeeded AND BuildState = "Patched",
+                then="Patched on disk, NOT ACTIVE: reboot needed",
+             else=if(condition=RebootNeeded AND FixKB.HotFixID,
+                then="Fix installed, NOT ACTIVE: reboot needed",
+                else=BuildState)) AS PatchState,
+             RebootNeeded,
+             RebootText(Pending=Pending, Boot=Boot, KB=FixKB,
+                        Fixed=BuildState = "Patched") AS RebootState,
+             Pending AS RebootPending,
+             Boot AS LastBoot,
+             FixKB.HotFixID AS FixKBInstalled,
+             FixKB.InstalledOn AS FixInstalledOn
+      FROM Checked
 
   - name: HttpSysPatch
     query: |
@@ -402,16 +483,22 @@ sources:
         WHERE str(str=Build) = str(str=B) AND T =~ Edition
         LIMIT 1
 
+      LET Pending <= len(list=RebootMarkers) > 0
+
+      LET Boot <= LastBootTime[0].T
+
       LET Host = SELECT ProductName, InstallationType,
              CurrentBuildNumber AS OSBuild,
              int(int=UBR) AS OSUBR,
              FixFor(B=CurrentBuildNumber, T=InstallationType)[0] AS Fix
         FROM read_reg_key(globs='''HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion''')
 
-      SELECT ProductName, InstallationType, OSBuild, OSUBR,
-             Fix.FixedUBR AS FixedUBR,
-             Fix.KB AS KB,
-             parse_pe(file=expand(path=HttpSys)).VersionInformation.FileVersion AS HttpSysVersion,
+      -- Each stage only uses columns of the stage before: an alias is not
+      -- in scope inside the SELECT that defines it
+      LET WithKB = SELECT *, KBsIn(K=Fix.KB || "")[0] AS FixKB
+        FROM Host
+
+      LET Checked = SELECT *,
              if(condition=NOT Fix,
                 then="Unknown: build not in the fixed build table",
              else=if(condition=Fix.Listed = "N",
@@ -420,8 +507,28 @@ sources:
                         else="Unconfirmed: below the December 2026 update, and this OS is not in Microsoft's affected list"),
              else=if(condition=OSUBR >= int(int=Fix.FixedUBR),
                      then="Patched",
-                     else="VULNERABLE: below fixed build"))) AS PatchState
-      FROM Host
+                     else="VULNERABLE: below fixed build"))) AS BuildState,
+             NeedsReboot(Pending=Pending, Boot=Boot, KB=FixKB) AS RebootNeeded
+        FROM WithKB
+
+      -- HTTP.sys is a kernel driver: the running copy is the one loaded at boot
+      SELECT ProductName, InstallationType, OSBuild, OSUBR,
+             Fix.FixedUBR AS FixedUBR,
+             Fix.KB AS KB,
+             parse_pe(file=expand(path=HttpSys)).VersionInformation.FileVersion AS HttpSysVersion,
+             if(condition=RebootNeeded AND BuildState = "Patched",
+                then="Patched on disk, NOT ACTIVE: reboot needed (the old HTTP.sys is still loaded)",
+             else=if(condition=RebootNeeded AND FixKB.HotFixID AND Fix.Listed != "N",
+                then="Fix installed, NOT ACTIVE: reboot needed (the old HTTP.sys is still loaded)",
+                else=BuildState)) AS PatchState,
+             RebootNeeded,
+             RebootText(Pending=Pending, Boot=Boot, KB=FixKB,
+                        Fixed=BuildState = "Patched") AS RebootState,
+             Pending AS RebootPending,
+             Boot AS LastBoot,
+             FixKB.HotFixID AS FixKBInstalled,
+             FixKB.InstalledOn AS FixInstalledOn
+      FROM Checked
 
   - name: HttpProtocols
     query: |
