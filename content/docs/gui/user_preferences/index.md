@@ -30,12 +30,14 @@ button next to the user name at the top-right corner of the screen.
   themes, light mode themes and some fun themes too. Find the look that fits you
   best!
 
-- **Downloads Password**: In a number of places in the interface, Velociraptor
-  offers the user the opportunity to download collected data. However, in many
-  cases this data might contain malware or other unwanted software that
-  typically triggers Antivirus or other security software. This setting allows
-  you to define a password to encrypt the zip files with to avoid triggering
-  such software.
+- **Downloads Password**: In a number of places in the interface,
+  Velociraptor offers the user the opportunity to download collected
+  data. However, in many cases this data might contain malware or
+  other unwanted software that typically triggers Antivirus or other
+  security software. This setting allows you to define a password to
+  encrypt the zip files with to avoid triggering such software.  NOTE:
+  We do not consider these passwords secrets - every user's download
+  password is visible by other users using the `gui_users()` plugin.
 
 - **Language**: Velociraptor's interface can be switched to a number of
   languages. If your favorite language is not there, consider
@@ -57,4 +59,3 @@ users using the
 The `user_options` function is typically used together with the
 [gui_users](/vql_reference/server/gui_users/) plugin, to enumerate
 the user accounts and then update their preferences.
-

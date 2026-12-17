@@ -34,8 +34,28 @@ description: |
   FROM scope()
   ```
 
-  3. Hunt conditions are not additive! A hunt can only be targeted
-     to an operating system, or label but not both.
+  3. Hunt conditions are combined. A client must match every
+     condition that is set: the `os`, one of the `include_labels`,
+     the `hostname_regex` and each key in `metadata`. It must also
+     have none of the `exclude_labels`. The regular expressions are
+     case insensitive and are not anchored. A client that does not
+     have a metadata key is matched as if the value was empty.
+
+  4. Only the metadata keys listed in `Defaults.indexed_client_metadata`
+     in the server config can be used in `metadata`. These are kept in
+     memory with the client record, so checking them does not read the
+     datastore.
+
+  ```vql
+  SELECT hunt(
+      description="Finance domain controllers",
+      artifacts='Generic.Client.Info',
+      os='windows',
+      include_labels='Servers',
+      hostname_regex='^dc[0-9]+',
+      metadata=dict(department='^finance$'))
+  FROM scope()
+  ```
 
 build:
   list: never
@@ -43,7 +63,7 @@ build:
 
 
 
-{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/hunts/create.go#L319" source_label="vql/server/hunts/create.go:319" >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/hunts/create.go#L316" source_label="vql/server/hunts/create.go:316" >}}
 
 **Required permissions:** `START_HUNT`, `ORG_ADMIN`
 
@@ -64,6 +84,8 @@ pause|If specified the new hunt will be in the paused state|bool
 include_labels|If specified only include these labels|list of string
 exclude_labels|If specified exclude these labels|list of string
 os|If specified target this OS|string
+hostname_regex|If specified only include clients with a hostname or FQDN that matches this regex|string
+metadata|If specified only include clients with matching metadata. A dict of metadata key to a regex for the value. The keys must be listed in Defaults.indexed_client_metadata.|ordereddict.Dict
 org_id|If set the collection will be started in the specified orgs.|list of string
 ### Description
 
@@ -96,7 +118,27 @@ SELECT hunt(
 FROM scope()
 ```
 
-3. Hunt conditions are not additive! A hunt can only be targeted
-   to an operating system, or label but not both.
+3. Hunt conditions are combined. A client must match every
+   condition that is set: the `os`, one of the `include_labels`,
+   the `hostname_regex` and each key in `metadata`. It must also
+   have none of the `exclude_labels`. The regular expressions are
+   case insensitive and are not anchored. A client that does not
+   have a metadata key is matched as if the value was empty.
+
+4. Only the metadata keys listed in `Defaults.indexed_client_metadata`
+   in the server config can be used in `metadata`. These are kept in
+   memory with the client record, so checking them does not read the
+   datastore.
+
+```vql
+SELECT hunt(
+    description="Finance domain controllers",
+    artifacts='Generic.Client.Info',
+    os='windows',
+    include_labels='Servers',
+    hostname_regex='^dc[0-9]+',
+    metadata=dict(department='^finance$'))
+FROM scope()
+```
 
 

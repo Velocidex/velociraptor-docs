@@ -47,7 +47,7 @@ Arg | Description | Type
 ----|-------------|-----
 filename|Binary file to open.|OSPath (required)
 accessor|The accessor to use|string
-profile|Profile to use (see [vfilter](https://github.com/Velocidex/vtypes)).|string
+profile|Profile to use (see [Profile Description](https://docs.velociraptor.app/docs/forensic/binary/#profile-description)).|string
 struct|Name of the struct in the profile to instantiate.|string (required)
 offset|Start parsing from this offset|int64
 env|Additional environment variables to make available to the profile|ordereddict.Dict

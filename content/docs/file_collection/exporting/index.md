@@ -83,6 +83,12 @@ applied to the zip. This GUI indicates this with a "lock" icon button in the
 Password-protected exports have the `_locked` suffix added to the download file
 name.
 
+> [!NOTE] Download Passwords are not secrets.  We do not consider
+> these password a secret. To facilitate collaboration with other
+> users, users can view any other user's download password using the
+> `gui_users()` plugin. We recommend setting something like `infected`
+> or something standard.
+
 To unset the password protection behavior, clear the download password in your
 user preferences. However, for a particular download you can toggle the "lock"
 icon button to not apply password protection.
