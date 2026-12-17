@@ -206,6 +206,7 @@ user_agent|If specified, set a HTTP User-Agent.|string
 secret|If specified, use this managed secret. The secret should be of type 'HTTP Secrets'. Alternatively specify the Url as secret://name|string
 files|If specified, upload these files using multipart form upload. For example [dict(file="My filename.txt", path=OSPath, accessor="auto"),]|list of ordereddict.Dict
 disable_redirects|If set, do not follow redirects: return the first response (e.g. a 302 with its Location header).|bool
+timeout|If set, give up on each request after this many seconds, including reading the response. By default only the client's connection timeout applies.|float64
 ### Description
 
 Make a http request.

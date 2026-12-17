@@ -53,6 +53,9 @@ parameters:
   type: bool
   description: If selected we also upload the Session Storage directory.
 
+implied_permissions:
+- FILESYSTEM_WRITE
+
 sources:
 - query: |
     LET _ <= log(message="Glob %v", args= [SessionGlobs.Glob, ])
@@ -76,7 +79,8 @@ sources:
 
        -- Load the whole thing into memory since we need to make
        -- several passes on it.
-       SELECT Key AS _key, Value  AS _value FROM leveldb(file=OSPath, accessor= Accessor)
+       SELECT Key AS _key, Value  AS _value FROM leveldb(
+             file=OSPath, accessor= Accessor)
     }) AS Data
     FROM glob(globs= SessionGlobs.Glob, accessor= Accessor)
 
