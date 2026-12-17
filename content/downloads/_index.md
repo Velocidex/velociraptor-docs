@@ -9,57 +9,57 @@ date: 2021-06-23T08:29:57Z
 draft: false
 weight: 25
 no_children: true
-release: 0.77.4
-base_release: 0.77.4
+release: 0.77.5
+base_release: 0.77.5
 arches:
   - desc: Windows AMD64 (64-bit) Executable
     name: windows-amd64.exe.gz
-    hash: 4570025c080537ae2d5eb6780e84a4439e05bae42811d9891761f54da117a36a
+    hash: b76d12a9a7302b8942944f3e51f3ab74d0b5f8e73bff6497c60644f24f2eda6f
     platform: windows
 
   - desc: Windows AMD64 (64-bit) MSI
     name: windows-amd64.msi
-    hash: c8d5705157a752c9b9ed8bf08769a30030e30766b998cedb7436a2be2b5bf76f
+    hash: e59fbd100406d9dcc1568532b6584c6281a2855cbe0bd0b3fe03ce8228b9d833
     platform: windows
 
   - desc: Windows ARM64 Executable
     name: windows-arm64.exe.gz
-    hash: c4dd78efa1b91417a35ed74dafa1289d9f834617dcc3e1a073577e609d1f1907
+    hash: c36bca6415e8f0676a63dbca23fb01fccdf2d825c8b2aaede7fcf4eff646dd3d
     platform: windows
 
   - desc: Windows ARM64 MSI
     name: windows-arm64.msi
-    hash: ba2c34b1bb5eb1c65c7be8337b3c34b8e505590936ea661dc58c4702cbb3c976
+    hash: ad6f9df4af36e4dbaade06b70a3c808d84af871f93188951fe48e9feb58b624c
     platform: windows
 
   - desc: Linux Ubuntu 26.04 AMD64 and later. Recommended for servers.
     name: linux-amd64.gz
-    hash: 38adab21db7cd5850770ad9123061bd94375e1af85fbe826837ceb831e2ce01a
+    hash: 3d0edab15b31bfb89f8354d0452e3732cbc1df004adc1bc975f2c9acbdc5396e
     platform: linux
 
   - desc: Linux Ubuntu 26.04 ARM and later. Recommended for servers or containers.
     name: linux-arm64.gz
-    hash: 365e70d020f76afcecb1ccb0302157fbeac6ae5bdf9f777077a9e17e9844fb70
+    hash: 0f0f355b5bafe66b6ffa8de6d02810d086303ad1a3c4919c15dc19e45079c4d7
     platform: linux
 
   - desc: Linux Static Build (Older Releases, e.g. RHEL, Centos) Recommended for clients.
     name: linux-amd64-musl.gz
-    hash: 3d467bf0432ecee8626d50657bab0de43a057f7fe4e2e39f553e5519f12f0f9c
+    hash: aee2c5f2a5199ef96bd6180b1319abf7522772ea3b224588bcf934c84728db54
     platform: linux
 
   - desc: Linux Sumo build. Recommended for servers.
     name: linux-amd64-sumo-musl.gz
-    hash: 19eb67b295bc89258cad46dd027985927e43173a8f2dd67c248c8bd02b7ead47
+    hash: fccf519c12d4556d3e49b7576928318f3bb358ca91d7d8664929919c20a1b498
     platform: linux
 
   - desc: MacOS AMD64
     name: darwin-amd64.gz
-    hash: 8327c35f6719c4c80962c556c3f435206d68cab9d98b334739896f4bee10de91
+    hash: 948545aee76f664652cb96bc937d3d155d34ebf93ef1e235ada73ddeba553c27
     platform: apple
 
   - desc: MacOS ARM (M1, M2 chipsets)
     name: darwin-arm64.gz
-    hash: d8d18949aa7cbd46af6bd564dd47a45efce05f96a9391225e7e114b6640791a4
+    hash: 4af3c35db4305e7523003b2889db8adf6aeddccdfc7ccc8ed6778b88a0e32004
     platform: apple
 
   - desc: FreeBSD AMD64
@@ -70,18 +70,18 @@ arches:
     base_release: 0.77.1
 
   - desc: Windows AMD64 (64 bits) Executable For Windows 7 Only
-    name: windows-amd64-legacy.exe
-    hash: 7b699a6670e0caaf8ce951225dff479c141580a9fe8d9d0a1a7c5e83d32e1698
+    name: windows-amd64-legacy.exe.gz
+    hash: 4385043c3811f6c0fe4ec7e375e434d92510e75f57950fba4dfb684b1547a353
     platform: windows
-    release: 0.77.3
-    base_release: 0.77.3
+    release: 0.77.5
+    base_release: 0.77.5
 
   - desc: Windows 32 bits Executable For Windows 7 Only
-    name: windows-386-legacy.exe
-    hash: 89034042c0b956ce071cc5c23c0409702a2a3a463c7fd935c888ff7f3f26fb4f
+    name: windows-386-legacy.exe.gz
+    hash: e1b41f18c26bff2a726bff0ee2eab3a1534415f435987409e7457d18a7d65fff
     platform: windows
-    release: 0.77.3
-    base_release: 0.77.3
+    release: 0.77.5
+    base_release: 0.77.5
 
 description: |
   Velociraptor is open source software and is free for anyone to use under the
@@ -91,7 +91,7 @@ description: |
 Velociraptor is open source software and is free for anyone to use under the
 [AGPL License](https://github.com/Velocidex/velociraptor?tab=License-1-ov-file#readme).
 
-This page is for the current release. [The previous Release is 0.76.7](/downloads/previous_downloads/).
+This page is for the current release. [The previous Release is 0.77.4](/downloads/previous_downloads/).
 
 {{< release_download >}}
 
