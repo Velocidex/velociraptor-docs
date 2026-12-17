@@ -16,6 +16,20 @@ The Velociraptor project was lucky to receive a number of security
 advisories recently. A number of talented and experienced security
 researchers shared their findings and thorough reviews with our team.
 
+## Fixed in release 0.77.5
+
+### Permission check issues
+
+* [CVE-2026-142704](CVE-2026-142704) `collect_client(org_id)` leaks another org's ACL policy into the caller's org, allowing cross-tenant privilege escalation)
+* [CVE-2026-142705](CVE-2026-142705) Read-only API client can write and delete filestore files via FSWriteBuffer and FSDelete)
+* [CVE-2026-147838](CVE-2026-147838) Mis-cased paths bypass the fs accessor deny list, exposing other orgs’ filestores and password hashes)
+* [CVE-2026-148623](CVE-2026-148623) http_client() copies a secret’s headers, params and cookies into the caller’s variables, revealing values the user may only use)
+* [CVE-2026-149145](CVE-2026-149145) Child-org administrator can impersonate an org admin and take over the root org)
+
+### Stability issues
+
+* [CVE-2026-148113](CVE-2026-148113) Any reader can crash the whole server process through SearchFile)
+
 ## Fixed in release 0.77.4
 
 ### Permission check issues
