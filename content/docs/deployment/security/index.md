@@ -855,6 +855,12 @@ do on the endpoint after it is scheduled.
 > Any user that can log into the org (that is, they have the
 > `READ_RESULTS` permission) can read any notebook within the org.
 >
+> The same applies to [user preferences](/docs/gui/user_preferences/):
+> any user who can log in can read any other user's preferences,
+> including their download password. Download passwords are shared
+> secrets used to protect exports from antivirus quarantine, not
+> private credentials.
+>
 > This reflects Velociraptor's collaborative model: all users
 > assigned to the org are considered trusted. Velociraptor's threat
 > model does not assume untrusted or rogue users. You should always

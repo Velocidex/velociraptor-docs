@@ -117,6 +117,6 @@ available on clients!
 |[user_create](user_create)|Function|Creates a new user from the server, or updates their permissions or reset their password|
 |[user_delete](user_delete)|Function|Deletes a user from the server|
 |[user_grant](user_grant)|Function|Grants the user the specified roles|
-|[user_options](user_options)|Function|Update and read the user GUI options|
+|[user_options](user_options)|Function|Read and update the GUI options for a user|
 |[vfs_ls](vfs_ls)|Plugin|List directory and build a VFS object|
 |[whoami](whoami)|Function|Returns the username that is running the query|
