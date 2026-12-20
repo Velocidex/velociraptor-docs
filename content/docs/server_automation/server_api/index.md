@@ -450,10 +450,16 @@ It returns two errors, an unknown argument and a missing required one:
 In `range`, lines and characters count from zero; the position at the
 start of the message counts from one. A `severity` of 1 is an error.
 
-The Python bindings (pyvelociraptor) only include the `Query`,
-`VFSGetBuffer` and `PushEvents` methods, so they can't call `LSP`.
-Programs built against Velociraptor's full `api.proto` can, but `LSP`
-is not one of the supported methods and can change between releases.
+The `LSP` gRPC method is private: the `velociraptor lsp` command uses
+it to reach the server, and it can change between releases. The
+supported way to use the language server is to run that command with
+an API client config. It speaks the standard Language Server Protocol
+on stdin and stdout (or on a TCP port with `--port`) and forwards each
+request to the server:
+
+```text
+editor --(LSP)--> velociraptor --api_config api_client.yaml lsp --(gRPC LSP)--> server
+```
 
 
 ## Schedule an artifact collection
