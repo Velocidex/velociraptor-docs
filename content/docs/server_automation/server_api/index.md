@@ -64,6 +64,15 @@ The Velociraptor API itself is very simple, yet extremely powerful! It
 simply exposes a method called `Query`. Callers are able to run
 arbitrary VQL queries and stream the results over the single API call.
 
+Only the methods in the `API` service of
+[pyvelociraptor's `api.proto`](https://github.com/Velocidex/pyvelociraptor/blob/master/pyvelociraptor/api.proto)
+are supported for external programs: `Query`, `VFSGetBuffer` and
+`PushEvents`. The server's other gRPC methods, including `LSP` (see
+[Checking a query before running it](#checking-a-query-before-running-it)),
+are used by the GUI and can change between releases. To work in
+another org, set `org_id` in the request (`VQLCollectorArgs` for
+`Query`).
+
 Since VQL allows for many tasks, from server administration, post
 processing of collection results and scheduling of new collections,
 the API is extremely flexible and powerful.
@@ -441,9 +450,16 @@ It returns two errors, an unknown argument and a missing required one:
 In `range`, lines and characters count from zero; the position at the
 start of the message counts from one. A `severity` of 1 is an error.
 
-The Python bindings (pyvelociraptor) only include the `Query`,
-`VFSGetBuffer` and `PushEvents` methods, so they can't call `LSP`
-yet. Programs built against Velociraptor's full `api.proto` can.
+The `LSP` gRPC method is private: the `velociraptor lsp` command uses
+it to reach the server, and it can change between releases. The
+supported way to use the language server is to run that command with
+an API client config. It speaks the standard Language Server Protocol
+on stdin and stdout (or on a TCP port with `--port`) and forwards each
+request to the server:
+
+```text
+editor --(LSP)--> velociraptor --api_config api_client.yaml lsp --(gRPC LSP)--> server
+```
 
 
 ## Schedule an artifact collection
