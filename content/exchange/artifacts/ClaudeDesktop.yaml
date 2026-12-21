@@ -1,0 +1,146 @@
+name: Custom.Windows.Applications.ClaudeDesktop
+author: Patryk Machowiak
+description: |
+   Collect Claude Desktop (Anthropic, Electron/Chromium) artefacts: cached conversations, cookies, local storage, Cowork partitions, plugins, scheduled tasks, logs and optional HTTP caches.
+
+   Keywords for GUI search: claude, claude desktop, anthropic, cowork, electron, chromium, indexeddb, leveldb, cookies, MCP, kape, triage
+
+   ### Notes
+   Converted from the KAPE target `ClaudeDesktop.tkape` (original author: Omar Abdelaziz, KAPE target version 1.0).
+   Each row of `TargetSpec` is one KAPE target: `Target` is the KAPE target name, `Glob` is the
+   KAPE Path + FileMask (with `%user%` replaced by `*`, and `**` for `Recursive: true`),
+   and `Group` is `Core` or `HttpCache`.
+   Files are read with the `auto` accessor so locked files fall back to raw NTFS access, and are uploaded
+   into the collection. Only files are uploaded (directories are skipped); the original path is preserved.
+   Covers both profile locations: `%APPDATA%\Claude` and `%LOCALAPPDATA%\Claude-Data\claude_pzs8sxrjxfjjc` (MSIX builds), plus logs and third-party inference config.
+   The `%APPDATA%\Claude` embedded Claude Code sessions, Cowork sessions and `claude_desktop_config.json` are in the companion `Custom.Windows.Applications.ClaudeCode` artefact.
+   Deliberately not collected: `buddy-tokens.json`, `spaces-present`, `vm_bundles`, `claude-code`, `claude-code-vm`, `Code Cache`, `GPUCache`, `Shared Dictionary`.
+   Decrypting cookies offline needs `Local State` plus the user's DPAPI master keys (`AppData/Roaming/Microsoft/Protect`), which are not collected here.
+   Deviation from KAPE: HTTP caches (rows in group `HttpCache`) are off by default, set `IncludeHttpCache` to collect them.
+
+   Not validated against a live Velociraptor build, see the hand-over notes.
+
+reference:
+  - https://github.com/EricZimmerman/KapeFiles/blob/master/Targets/Apps/ClaudeDesktop.tkape
+  - https://github.com/anthropics/claude-code/issues/26073
+
+type: CLIENT
+
+required_permissions:
+  - FILESYSTEM_READ
+
+parameters:
+  - name: TargetSpec
+    friendly_name: Targets (CSV)
+    description: One row per KAPE target. Edit or remove rows to narrow the collection.
+    type: csv
+    default: |
+        "Target","Glob","Group"
+        "Claude Desktop IndexedDB","C:/Users/*/AppData/Roaming/Claude/IndexedDB/**","Core"
+        "Claude Desktop Local Storage","C:/Users/*/AppData/Roaming/Claude/Local Storage/**","Core"
+        "Claude Desktop Session Storage","C:/Users/*/AppData/Roaming/Claude/Session Storage/**","Core"
+        "Claude Desktop WebStorage","C:/Users/*/AppData/Roaming/Claude/WebStorage/**","Core"
+        "Claude Desktop File System","C:/Users/*/AppData/Roaming/Claude/File System/**","Core"
+        "Claude Desktop Cookies","C:/Users/*/AppData/Roaming/Claude/Network/Cookies*","Core"
+        "Claude Desktop Local State","C:/Users/*/AppData/Roaming/Claude/Local State","Core"
+        "Claude Desktop Preferences","C:/Users/*/AppData/Roaming/Claude/*Preferences","Core"
+        "Claude Desktop DIPS","C:/Users/*/AppData/Roaming/Claude/DIPS*","Core"
+        "Claude Desktop App Configuration","C:/Users/*/AppData/Roaming/Claude/config.json","Core"
+        "Claude Desktop Git Worktrees","C:/Users/*/AppData/Roaming/Claude/git-worktrees.json","Core"
+        "Claude Desktop Remote and Window State","C:/Users/*/AppData/Roaming/Claude/*-state.json","Core"
+        "Claude Desktop Remote File Downloads","C:/Users/*/AppData/Roaming/Claude/remote-*.json","Core"
+        "Claude Desktop MCP Tool Toggles","C:/Users/*/AppData/Roaming/Claude/mcp-*.json","Core"
+        "Claude Desktop Code Session Settings","C:/Users/*/AppData/Roaming/Claude/ccd-*.json","Core"
+        "Claude Desktop Cowork Settings","C:/Users/*/AppData/Roaming/Claude/cowork-*.json","Core"
+        "Claude Desktop Usage History","C:/Users/*/AppData/Roaming/Claude/plan-usage-history.json","Core"
+        "Claude Desktop Launch Markers","C:/Users/*/AppData/Roaming/Claude/last-*.json","Core"
+        "Claude Desktop Device Identifiers","C:/Users/*/AppData/Roaming/Claude/ant-d*","Core"
+        "Claude Desktop Installed Artifact Apps","C:/Users/*/AppData/Roaming/Claude/artifact-apps-*.json","Core"
+        "Claude Desktop Scheduled Task Grants","C:/Users/*/AppData/Roaming/Claude/scheduled-task-grants/**","Core"
+        "Claude Desktop Plugin List","C:/Users/*/AppData/Roaming/Claude/plugin-list/**","Core"
+        "Claude Desktop Plugin Bundles","C:/Users/*/AppData/Roaming/Claude/rpm/**","Core"
+        "Claude Desktop Git Shadow","C:/Users/*/AppData/Roaming/Claude/git-shadow/**","Core"
+        "Claude Desktop Extensions Manifests","C:/Users/*/AppData/Roaming/Claude/Claude Extensions/**/manifest.json","Core"
+        "Claude Desktop Extensions Settings","C:/Users/*/AppData/Roaming/Claude/Claude Extensions Settings/**","Core"
+        "Claude Desktop Partition IndexedDB","C:/Users/*/AppData/Roaming/Claude/Partitions/*/IndexedDB/**","Core"
+        "Claude Desktop Partition Local Storage","C:/Users/*/AppData/Roaming/Claude/Partitions/*/Local Storage/**","Core"
+        "Claude Desktop Partition Session Storage","C:/Users/*/AppData/Roaming/Claude/Partitions/*/Session Storage/**","Core"
+        "Claude Desktop Partition WebStorage","C:/Users/*/AppData/Roaming/Claude/Partitions/*/WebStorage/**","Core"
+        "Claude Desktop Partition Cookies","C:/Users/*/AppData/Roaming/Claude/Partitions/*/Network/Cookies*","Core"
+        "Claude Desktop Partition DIPS","C:/Users/*/AppData/Roaming/Claude/Partitions/*/DIPS*","Core"
+        "Claude Desktop Partition Preferences","C:/Users/*/AppData/Roaming/Claude/Partitions/*/Preferences","Core"
+        "Claude Desktop Logs","C:/Users/*/AppData/Roaming/Claude/logs/**","Core"
+        "Claude Desktop IndexedDB (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/IndexedDB/**","Core"
+        "Claude Desktop Local Storage (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/Local Storage/**","Core"
+        "Claude Desktop Session Storage (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/Session Storage/**","Core"
+        "Claude Desktop WebStorage (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/WebStorage/**","Core"
+        "Claude Desktop File System (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/File System/**","Core"
+        "Claude Desktop Cookies (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/Network/Cookies*","Core"
+        "Claude Desktop Local State (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/Local State","Core"
+        "Claude Desktop Preferences (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/*Preferences","Core"
+        "Claude Desktop DIPS (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/DIPS*","Core"
+        "Claude Desktop App Configuration (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/config.json","Core"
+        "Claude Desktop Git Worktrees (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/git-worktrees.json","Core"
+        "Claude Desktop Remote and Window State (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/*-state.json","Core"
+        "Claude Desktop Remote File Downloads (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/remote-*.json","Core"
+        "Claude Desktop MCP Tool Toggles (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/mcp-*.json","Core"
+        "Claude Desktop Code Session Settings (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/ccd-*.json","Core"
+        "Claude Desktop Cowork Settings (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/cowork-*.json","Core"
+        "Claude Desktop Usage History (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/plan-usage-history.json","Core"
+        "Claude Desktop Launch Markers (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/last-*.json","Core"
+        "Claude Desktop Device Identifiers (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/ant-d*","Core"
+        "Claude Desktop Installed Artifact Apps (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/artifact-apps-*.json","Core"
+        "Claude Desktop Scheduled Task Grants (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scheduled-task-grants/**","Core"
+        "Claude Desktop Plugin List (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/plugin-list/**","Core"
+        "Claude Desktop Plugin Bundles (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/rpm/**","Core"
+        "Claude Desktop Git Shadow (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/git-shadow/**","Core"
+        "Claude Desktop Extensions Manifests (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/Claude Extensions/**/manifest.json","Core"
+        "Claude Desktop Extensions Settings (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/Claude Extensions Settings/**","Core"
+        "Claude Desktop Partition IndexedDB (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/Partitions/*/IndexedDB/**","Core"
+        "Claude Desktop Partition Local Storage (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/Partitions/*/Local Storage/**","Core"
+        "Claude Desktop Partition Session Storage (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/Partitions/*/Session Storage/**","Core"
+        "Claude Desktop Partition WebStorage (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/Partitions/*/WebStorage/**","Core"
+        "Claude Desktop Partition Cookies (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/Partitions/*/Network/Cookies*","Core"
+        "Claude Desktop Partition DIPS (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/Partitions/*/DIPS*","Core"
+        "Claude Desktop Partition Preferences (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/Partitions/*/Preferences","Core"
+        "Claude Desktop Logs (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/logs/**","Core"
+        "Claude Desktop Logs (LocalAppData)","C:/Users/*/AppData/Local/Claude/logs/**","Core"
+        "Claude Desktop Third-Party Inference Config","C:/Users/*/AppData/Roaming/Claude-3p/claude_desktop_config.json","Core"
+        "Claude Desktop Third-Party Inference Config (LocalAppData)","C:/Users/*/AppData/Local/Claude-3p/claude_desktop_config.json","Core"
+        "Claude Desktop Settings (MSIX)","C:/Users/*/AppData/Local/Packages/Claude_pzs8sxrjxfjjc/Settings/settings.dat","Core"
+        "Claude Desktop Embedded Claude Code Sessions (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/claude-code-sessions/**","Core"
+        "Claude Desktop Cowork Agent Sessions (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/local-agent-mode-sessions/**","Core"
+        "Claude Desktop MCP Configuration (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/claude_desktop_config.json","Core"
+        "Claude Desktop Data Migration Marker (MSIX)","C:/Users/*/AppData/Local/Packages/Claude_pzs8sxrjxfjjc/LocalCache/Roaming/Claude/.user-data-left.*","Core"
+        "Claude Desktop HTTP Cache","C:/Users/*/AppData/Roaming/Claude/Cache/**","HttpCache"
+        "Claude Desktop Partition HTTP Cache","C:/Users/*/AppData/Roaming/Claude/Partitions/*/Cache/**","HttpCache"
+        "Claude Desktop HTTP Cache (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/Cache/**","HttpCache"
+        "Claude Desktop Partition HTTP Cache (Claude-Data)","C:/Users/*/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/Partitions/*/Cache/**","HttpCache"
+  - name: TargetRegex
+    friendly_name: Target name filter
+    description: Only collect targets whose name matches this regex.
+    type: regex
+    default: .
+  - name: IncludeHttpCache
+    friendly_name: Include HTTP caches
+    description: Collect the Chromium HTTP caches (can be hundreds of MB each; one partition cache reached about 780 MB). KAPE collects them by default.
+    type: bool
+    default: "N"
+
+precondition: SELECT OS FROM info() WHERE OS = 'windows'
+
+sources:
+  - name: Files
+    query: |
+      -- Select the target rows requested by the parameters.
+      LET Specs = SELECT * FROM TargetSpec
+        WHERE Target =~ TargetRegex
+          AND ( Group =~ "^Core$" OR IncludeHttpCache )
+
+      -- For each target, glob the files and upload them to the collection.
+      SELECT * FROM foreach(row=Specs, query={
+          SELECT Target, OSPath, Size, Mtime, Btime,
+                 upload(file=OSPath, accessor="auto") AS Upload
+          FROM glob(globs=Glob, accessor="auto")
+          WHERE NOT IsDir
+        })
