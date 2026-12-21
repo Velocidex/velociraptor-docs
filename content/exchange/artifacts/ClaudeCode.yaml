@@ -1,0 +1,101 @@
+name: Custom.Windows.Applications.ClaudeCode
+author: Patryk Machowiak
+description: |
+   Collect Claude Code (Anthropic agentic coding CLI) artefacts: session transcripts, prompt history, settings, hooks, skills, IDE extension storage and Claude Desktop embedded sessions.
+
+   Keywords for GUI search: claude, claude code, anthropic, AI agent, transcripts, prompt history, hooks, MCP, kape, triage
+
+   ### Notes
+   Converted from the KAPE target `ClaudeCode.tkape` (original author: Eric Capuano, KAPE target version 1.0).
+   Each row of `TargetSpec` is one KAPE target: `Target` is the KAPE target name, `Glob` is the
+   KAPE Path + FileMask (with `%user%` replaced by `*`, and `**` for `Recursive: true`),
+   and `Group` is `Core` or `HttpCache`.
+   Files are read with the `auto` accessor so locked files fall back to raw NTFS access, and are uploaded
+   into the collection. Only files are uploaded (directories are skipped); the original path is preserved.
+   The per-user `.claude` folder moves if the `CLAUDE_CONFIG_DIR` environment variable is set, which this artefact does not handle.
+   `.claude/.credentials.json`, `sessions/*.key` and plugin source trees (`plugins/cache`, `plugins/repos`) are deliberately not collected.
+   `.claude.json` can hold MCP server config and `claude_desktop_config.json` can hold API keys in env blocks; `ide/*.lock` holds a local IDE bridge auth token. Treat the collection as sensitive.
+   Repository-level `CLAUDE.md`, `.claude/settings*.json` and `.mcp.json` are not collected (arbitrary locations); use the project list in `.claude.json`.
+   `Claude_pzs8sxrjxfjjc` is the MSIX package family name of Claude Desktop.
+
+   Not validated against a live Velociraptor build, see the hand-over notes.
+
+reference:
+  - https://github.com/EricZimmerman/KapeFiles/blob/master/Targets/Apps/ClaudeCode.tkape
+  - https://code.claude.com/docs/en/claude-directory
+  - https://code.claude.com/docs/en/settings
+  - https://code.claude.com/docs/en/hooks
+
+type: CLIENT
+
+required_permissions:
+  - FILESYSTEM_READ
+
+parameters:
+  - name: TargetSpec
+    friendly_name: Targets (CSV)
+    description: One row per KAPE target. Edit or remove rows to narrow the collection.
+    type: csv
+    default: |
+        "Target","Glob","Group"
+        "Claude Code Global State","C:/Users/*/.claude.json*","Core"
+        "Claude Code Session Transcripts","C:/Users/*/.claude/projects/**","Core"
+        "Claude Code Prompt History","C:/Users/*/.claude/history.jsonl","Core"
+        "Claude Code User Settings","C:/Users/*/.claude/settings*.json","Core"
+        "Claude Code User Instructions","C:/Users/*/.claude/CLAUDE.md","Core"
+        "Claude Code Keybindings","C:/Users/*/.claude/keybindings.json","Core"
+        "Claude Code Stats Cache","C:/Users/*/.claude/stats-cache.json","Core"
+        "Claude Code Hooks","C:/Users/*/.claude/hooks/**","Core"
+        "Claude Code Commands","C:/Users/*/.claude/commands/**","Core"
+        "Claude Code Skills","C:/Users/*/.claude/skills/**","Core"
+        "Claude Code Agents","C:/Users/*/.claude/agents/**","Core"
+        "Claude Code Rules","C:/Users/*/.claude/rules/**","Core"
+        "Claude Code Workflows","C:/Users/*/.claude/workflows/**","Core"
+        "Claude Code Plugin Configuration","C:/Users/*/.claude/plugins/*.json","Core"
+        "Claude Code Shell Snapshots","C:/Users/*/.claude/shell-snapshots/**","Core"
+        "Claude Code File History","C:/Users/*/.claude/file-history/**","Core"
+        "Claude Code Todos","C:/Users/*/.claude/todos/**","Core"
+        "Claude Code Tasks","C:/Users/*/.claude/tasks/**","Core"
+        "Claude Code Plans","C:/Users/*/.claude/plans/**","Core"
+        "Claude Code Sessions","C:/Users/*/.claude/sessions/*.json","Core"
+        "Claude Code IDE Locks","C:/Users/*/.claude/ide/*.lock","Core"
+        "Claude Code Debug Logs","C:/Users/*/.claude/debug/**","Core"
+        "Claude Code Paste Cache","C:/Users/*/.claude/paste-cache/**","Core"
+        "Claude Code Session Environment","C:/Users/*/.claude/session-env/**","Core"
+        "Claude Code Settings Backups","C:/Users/*/.claude/backups/**","Core"
+        "Claude Code Telemetry Cache","C:/Users/*/.claude/statsig/**","Core"
+        "Claude Code VS Code Extension Storage","C:/Users/*/AppData/Roaming/Code/User/globalStorage/anthropic.claude-code/**","Core"
+        "Claude Code Cursor Extension Storage","C:/Users/*/AppData/Roaming/Cursor/User/globalStorage/anthropic.claude-code/**","Core"
+        "Claude Desktop Embedded Claude Code Sessions","C:/Users/*/AppData/Roaming/Claude/claude-code-sessions/**","Core"
+        "Claude Desktop Cowork Agent Sessions","C:/Users/*/AppData/Roaming/Claude/local-agent-mode-sessions/**","Core"
+        "Claude Desktop MCP Configuration","C:/Users/*/AppData/Roaming/Claude/claude_desktop_config.json","Core"
+        "Claude Desktop Embedded Claude Code Sessions (MSIX)","C:/Users/*/AppData/Local/Packages/Claude_pzs8sxrjxfjjc/LocalCache/Roaming/Claude/claude-code-sessions/**","Core"
+        "Claude Desktop Cowork Agent Sessions (MSIX)","C:/Users/*/AppData/Local/Packages/Claude_pzs8sxrjxfjjc/LocalCache/Roaming/Claude/local-agent-mode-sessions/**","Core"
+        "Claude Desktop MCP Configuration (MSIX)","C:/Users/*/AppData/Local/Packages/Claude_pzs8sxrjxfjjc/LocalCache/Roaming/Claude/claude_desktop_config.json","Core"
+  - name: TargetRegex
+    friendly_name: Target name filter
+    description: Only collect targets whose name matches this regex.
+    type: regex
+    default: .
+  - name: IncludeHttpCache
+    description: Unused, kept so the shared query works. This target has no HTTP cache rows.
+    type: bool
+    default: "Y"
+
+precondition: SELECT OS FROM info() WHERE OS = 'windows'
+
+sources:
+  - name: Files
+    query: |
+      -- Select the target rows requested by the parameters.
+      LET Specs = SELECT * FROM TargetSpec
+        WHERE Target =~ TargetRegex
+          AND ( Group =~ "^Core$" OR IncludeHttpCache )
+
+      -- For each target, glob the files and upload them to the collection.
+      SELECT * FROM foreach(row=Specs, query={
+          SELECT Target, OSPath, Size, Mtime, Btime,
+                 upload(file=OSPath, accessor="auto") AS Upload
+          FROM glob(globs=Glob, accessor="auto")
+          WHERE NOT IsDir
+        })
