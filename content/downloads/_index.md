@@ -91,7 +91,8 @@ description: |
 Velociraptor is open source software and is free for anyone to use under the
 [AGPL License](https://github.com/Velocidex/velociraptor?tab=License-1-ov-file#readme).
 
-This page is for the current release. [The previous Release is 0.77.5](/downloads/previous_downloads/).
+This page is for the current release. Previous releases can be found on the
+[Releases page at GitHub](https://github.com/Velocidex/velociraptor/releases).
 
 {{< release_download >}}
 
