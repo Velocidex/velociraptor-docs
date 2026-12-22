@@ -134,4 +134,4 @@ harden Velociraptor
 To fix these issues and others, we recommend users upgrade to the
 latest [0.77.2 release](/downloads/). If you would rather not upgrade
 to the latest release, you can update to the latest build from the
-[previous 0.76.7 release](/downloads/previous_downloads/).
+[previous 0.76.7 release](https://github.com/Velocidex/velociraptor/releases).
