@@ -319,9 +319,9 @@ enableRobotsTXT = true
     message = "Please update to 0.77.3 or later to address [multiple CVEs](/announcements/advisories/v0-77-2/)."
 
   [[params.banners]]
-    key = "banner-closed-release-0.77.5"
+    key = "banner-closed-release-0.77.6"
     variant = "release"
-    message = "Velociraptor [0.77.5](/downloads/) is now available!"
+    message = "Velociraptor [0.77.6](/downloads/) is now available!"
 
   [params.toc]
     displayTags = false

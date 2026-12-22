@@ -9,57 +9,57 @@ date: 2021-06-23T08:29:57Z
 draft: false
 weight: 25
 no_children: true
-release: 0.77.5
-base_release: 0.77.5
+release: 0.77.6
+base_release: 0.77.6
 arches:
   - desc: Windows AMD64 (64-bit) Executable
     name: windows-amd64.exe.gz
-    hash: b76d12a9a7302b8942944f3e51f3ab74d0b5f8e73bff6497c60644f24f2eda6f
+    hash: 7b7e345f920fdb5cce6929f65be94e581d292d6f9d834d9c65b9cacbad732863
     platform: windows
 
   - desc: Windows AMD64 (64-bit) MSI
     name: windows-amd64.msi
-    hash: e59fbd100406d9dcc1568532b6584c6281a2855cbe0bd0b3fe03ce8228b9d833
+    hash: 7487b94a488d4a193e170de19f7cba3a12ade3255319eb5c187abf0a04166e75
     platform: windows
 
   - desc: Windows ARM64 Executable
     name: windows-arm64.exe.gz
-    hash: c36bca6415e8f0676a63dbca23fb01fccdf2d825c8b2aaede7fcf4eff646dd3d
+    hash: 1d625d8c9abf0785caf790a94e17c39515601c1561b8a62940a41b3f06b0b476
     platform: windows
 
   - desc: Windows ARM64 MSI
     name: windows-arm64.msi
-    hash: ad6f9df4af36e4dbaade06b70a3c808d84af871f93188951fe48e9feb58b624c
+    hash: 9b6795f4cd15175259f02d22d4ea68dcfc17fe0ae7b211b57040fd19337a699e
     platform: windows
 
   - desc: Linux Ubuntu 26.04 AMD64 and later. Recommended for servers.
     name: linux-amd64.gz
-    hash: 3d0edab15b31bfb89f8354d0452e3732cbc1df004adc1bc975f2c9acbdc5396e
+    hash: da1fe7d93def55dbf390f09667abbab94c47f1070bdc6e65199518166271e314
     platform: linux
 
   - desc: Linux Ubuntu 26.04 ARM and later. Recommended for servers or containers.
     name: linux-arm64.gz
-    hash: 0f0f355b5bafe66b6ffa8de6d02810d086303ad1a3c4919c15dc19e45079c4d7
+    hash: e428d95738429023b0d43045ef8700a13127f9d3f95abfae26fbc816746e6348
     platform: linux
 
   - desc: Linux Static Build (Older Releases, e.g. RHEL, Centos) Recommended for clients.
     name: linux-amd64-musl.gz
-    hash: aee2c5f2a5199ef96bd6180b1319abf7522772ea3b224588bcf934c84728db54
+    hash: ebe1cb211a04037bd232c1f6e4931b5b57caf55506c653e4c8d2a515e062b29d
     platform: linux
 
   - desc: Linux Sumo build. Recommended for servers.
     name: linux-amd64-sumo-musl.gz
-    hash: fccf519c12d4556d3e49b7576928318f3bb358ca91d7d8664929919c20a1b498
+    hash: 4716759b64724a078e1f58ca5017deab8f44c4ad5d3d00f04ef39247dafb30f4
     platform: linux
 
   - desc: MacOS AMD64
     name: darwin-amd64.gz
-    hash: 948545aee76f664652cb96bc937d3d155d34ebf93ef1e235ada73ddeba553c27
+    hash: e4e3bec9b91f717847155ef06371b6d08d681b0a095f623af5c5731ed85cc8f3
     platform: apple
 
   - desc: MacOS ARM (M1, M2 chipsets)
     name: darwin-arm64.gz
-    hash: 4af3c35db4305e7523003b2889db8adf6aeddccdfc7ccc8ed6778b88a0e32004
+    hash: a9cf975c825df11881392b05ccf0795d3d56a8185a341dc4e674d121281f7199
     platform: apple
 
   - desc: FreeBSD AMD64
@@ -71,17 +71,17 @@ arches:
 
   - desc: Windows AMD64 (64 bits) Executable For Windows 7 Only
     name: windows-amd64-legacy.exe.gz
-    hash: 4385043c3811f6c0fe4ec7e375e434d92510e75f57950fba4dfb684b1547a353
+    hash: fd4ec151d0b53228cf6bb96dedcb044b267bf08591b54d12b67f692f239bcec8
     platform: windows
-    release: 0.77.5
-    base_release: 0.77.5
+    release: 0.77.6
+    base_release: 0.77.6
 
   - desc: Windows 32 bits Executable For Windows 7 Only
     name: windows-386-legacy.exe.gz
-    hash: e1b41f18c26bff2a726bff0ee2eab3a1534415f435987409e7457d18a7d65fff
+    hash: e9ff69118b8ba9f076232f256231add2484b704eba187cfcbb21ec0d1460adfc
     platform: windows
-    release: 0.77.5
-    base_release: 0.77.5
+    release: 0.77.6
+    base_release: 0.77.6
 
 description: |
   Velociraptor is open source software and is free for anyone to use under the
@@ -91,7 +91,7 @@ description: |
 Velociraptor is open source software and is free for anyone to use under the
 [AGPL License](https://github.com/Velocidex/velociraptor?tab=License-1-ov-file#readme).
 
-This page is for the current release. [The previous Release is 0.77.4](/downloads/previous_downloads/).
+This page is for the current release. [The previous Release is 0.77.5](/downloads/previous_downloads/).
 
 {{< release_download >}}
 
