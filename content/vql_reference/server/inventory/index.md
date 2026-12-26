@@ -20,7 +20,7 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/inventory.go#L262" source_label="vql/server/inventory.go:262" >}}
 
 ### Description
 

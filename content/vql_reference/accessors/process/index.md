@@ -31,8 +31,7 @@ build:
 
 
 
-{{< badge >}}Accessor{{< /badge >}}
-
+{{< vql-meta type="Accessor" platforms="apple|macOS (Intel);linux|Linux (x86_64);windows|Windows (x86_64)" source_url="https://github.com/Velocidex/velociraptor/blob/master/accessors/process/process_address_space.go#L181" source_label="accessors/process/process_address_space.go:181" >}}
 
 **Required permissions:** `MACHINE_STATE`
 

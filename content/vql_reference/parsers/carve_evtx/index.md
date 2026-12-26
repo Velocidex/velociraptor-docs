@@ -78,7 +78,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/event_logs/carve_evtx.go#L200" source_label="vql/parsers/event_logs/carve_evtx.go:200" >}}
+
+**Required permissions:** `FILESYSTEM_READ`, `FILESYSTEM_WRITE`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -88,9 +90,6 @@ messagedb|A Message database from https://github.com/Velocidex/evtx-data.|string
 start_offset|Start carving at this offset (default 0).|int64
 end_offset|Stop carving at this offset (default end of file).|int64
 output|If set, also write the recovered chunks to a new EVTX file at this path so they can be opened with Event Viewer. Each chunk is written once.|string
-
-**Required permissions:** `FILESYSTEM_READ`, `FILESYSTEM_WRITE`
-
 ### Description
 
 Carve EVTX chunks from a file or device and parse their event records.

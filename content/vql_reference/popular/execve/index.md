@@ -61,7 +61,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/shell/execve.go#L395" source_label="vql/tools/shell/execve.go:395" >}}
+
+**Required permissions:** `EXECVE`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -71,9 +73,6 @@ length|Size of buffer to capture output per row.|int64
 env|Environment variables to launch with.|ordereddict.Dict
 cwd|If specified we change to this working directory first.|string
 secret|The name of a secret to use.|string
-
-**Required permissions:** `EXECVE`
-
 ### Description
 
 This plugin launches an external command and captures its STDERR,

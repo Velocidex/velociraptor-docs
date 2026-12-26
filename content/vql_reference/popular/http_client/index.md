@@ -107,13 +107,86 @@ description: |
    SELECT * FROM HTTP_CLIENT(URLs=["http://www.google.com", "http://www.microsoft.com"])
    ```
 
+  ### URL schemes
+
+  The `url` parameter accepts the following URL schemes:
+
+  | Scheme | Example | Notes |
+  |--------|---------|-------|
+  | `http` | `http://www.example.com/` | Standard HTTP. |
+  | `https` | `https://www.example.com/` | Standard HTTPS. |
+  | `file` | `file:///etc/hostname` | Reads a local file. GET only. |
+  | `smb` | `smb://user:password@host/Share/file.exe` | Reads a file from an SMB share. GET only. |
+  | `unix` | `/var/run/docker.sock:unix/v1/version` | Sends the request over a Unix domain socket. |
+  | `secret` | `secret://MyHTTPSecret` | Uses a server HTTP secret to supply the request. Server only. |
+
+  The `file` scheme reads a file from the local disk using the same
+  `file` accessor that other plugins use. Access is subject to the
+  accessor security settings such as
+  `security.allowed_file_accessor_prefix` and
+  `security.denied_file_accessor_prefix`.
+
+  The `smb` scheme downloads a file directly from an SMB share
+  without mapping a drive. The URL must contain a username and
+  password, and the path must contain the share name followed by
+  the file path:
+
+  ```
+  smb://user:password@192.168.1.1/Tools/tool.exe
+  ```
+
+  This is useful when tools or other files are kept on a file
+  share, for example in a network without internet access. This
+  query downloads the file and writes it to a temporary file:
+
+  ```vql
+  SELECT *
+  FROM http_client(
+      url='smb://user:password@192.168.1.1/Tools/tool.exe',
+      tempfile_extension='.exe')
+  ```
+
+  The `file` and `smb` schemes only support the GET method. As with
+  any request made by this plugin, the user needs the `NETWORK`
+  permission.
+
+  The `secret` form is special: instead of making a request to a
+  server, it looks up a [server HTTP
+  secret](/docs/gui/#server-secrets) which supplies the URL,
+  method, headers and parameters. Secrets are only available on the
+  server, not on endpoints.
+
+  The `unix` scheme sends an HTTP request over a local Unix domain
+  socket. It is written as `/path/to/socket:unix/path` and is mainly
+  useful for communicating with local daemons such as Docker:
+
+  ```vql
+  SELECT *
+  FROM http_client(url='/var/run/docker.sock:unix/v1/version')
+  ```
+
+  {{% notice warning %}}
+
+  Credentials in an `smb` URL are part of the URL itself. The
+  credentials are stored wherever the URL is stored (for example in
+  a tool definition) and may be written to logs. Use a dedicated
+  read-only account that can only access the share you need.
+
+  {{% /notice %}}
+
+  See
+  [hardening the http_client() plugin](/docs/deployment/security/#accessing-files-from-vql)
+  for the security implications of the `file` and `unix` schemes.
+
 build:
   list: never
 ---
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/networking/http_client.go#L637" source_label="vql/networking/http_client.go:637" >}}
+
+**Required permissions:** `NETWORK`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -132,9 +205,8 @@ cookie_jar|A cookie jar to use if provided. This is a dict of cookie structures.
 user_agent|If specified, set a HTTP User-Agent.|string
 secret|If specified, use this managed secret. The secret should be of type 'HTTP Secrets'. Alternatively specify the Url as secret://name|string
 files|If specified, upload these files using multipart form upload. For example [dict(file="My filename.txt", path=OSPath, accessor="auto"),]|list of ordereddict.Dict
-
-**Required permissions:** `NETWORK`
-
+disable_redirects|If set, do not follow redirects: return the first response (e.g. a 302 with its Location header).|bool
+timeout|If set, give up on each request after this many seconds, including reading the response. By default only the client's connection timeout applies.|float64
 ### Description
 
 Make a http request.
@@ -238,5 +310,76 @@ LET HTTP_CLIENT(URLs) = SELECT * FROM if(
 
  SELECT * FROM HTTP_CLIENT(URLs=["http://www.google.com", "http://www.microsoft.com"])
  ```
+
+### URL schemes
+
+The `url` parameter accepts the following URL schemes:
+
+| Scheme | Example | Notes |
+|--------|---------|-------|
+| `http` | `http://www.example.com/` | Standard HTTP. |
+| `https` | `https://www.example.com/` | Standard HTTPS. |
+| `file` | `file:///etc/hostname` | Reads a local file. GET only. |
+| `smb` | `smb://user:password@host/Share/file.exe` | Reads a file from an SMB share. GET only. |
+| `unix` | `/var/run/docker.sock:unix/v1/version` | Sends the request over a Unix domain socket. |
+| `secret` | `secret://MyHTTPSecret` | Uses a server HTTP secret to supply the request. Server only. |
+
+The `file` scheme reads a file from the local disk using the same
+`file` accessor that other plugins use. Access is subject to the
+accessor security settings such as
+`security.allowed_file_accessor_prefix` and
+`security.denied_file_accessor_prefix`.
+
+The `smb` scheme downloads a file directly from an SMB share
+without mapping a drive. The URL must contain a username and
+password, and the path must contain the share name followed by
+the file path:
+
+```
+smb://user:password@192.168.1.1/Tools/tool.exe
+```
+
+This is useful when tools or other files are kept on a file
+share, for example in a network without internet access. This
+query downloads the file and writes it to a temporary file:
+
+```vql
+SELECT *
+FROM http_client(
+    url='smb://user:password@192.168.1.1/Tools/tool.exe',
+    tempfile_extension='.exe')
+```
+
+The `file` and `smb` schemes only support the GET method. As with
+any request made by this plugin, the user needs the `NETWORK`
+permission.
+
+The `secret` form is special: instead of making a request to a
+server, it looks up a [server HTTP
+secret](/docs/gui/#server-secrets) which supplies the URL,
+method, headers and parameters. Secrets are only available on the
+server, not on endpoints.
+
+The `unix` scheme sends an HTTP request over a local Unix domain
+socket. It is written as `/path/to/socket:unix/path` and is mainly
+useful for communicating with local daemons such as Docker:
+
+```vql
+SELECT *
+FROM http_client(url='/var/run/docker.sock:unix/v1/version')
+```
+
+{{% notice warning %}}
+
+Credentials in an `smb` URL are part of the URL itself. The
+credentials are stored wherever the URL is stored (for example in
+a tool definition) and may be written to logs. Use a dedicated
+read-only account that can only access the share you need.
+
+{{% /notice %}}
+
+See
+[hardening the http_client() plugin](/docs/deployment/security/#accessing-files-from-vql)
+for the security implications of the `file` and `unix` schemes.
 
 

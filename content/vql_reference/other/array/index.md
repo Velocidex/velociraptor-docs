@@ -58,7 +58,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/functions/lists.go#L79" source_label="vql/functions/lists.go:79" >}}
 
 ### Description
 

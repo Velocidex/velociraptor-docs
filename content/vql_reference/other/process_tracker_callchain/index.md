@@ -12,7 +12,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/process/callchain.go#L48" source_label="vql/tools/process/callchain.go:48" >}}
 
 Arg | Description | Type
 ----|-------------|-----

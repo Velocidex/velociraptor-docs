@@ -20,14 +20,13 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="windows|Windows (32-bit, x86_64)" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/windows/process/dump.go#L139" source_label="vql/windows/process/dump.go:139" >}}
+
+**Required permissions:** `MACHINE_STATE`
 
 Arg | Description | Type
 ----|-------------|-----
 pid|The PID to dump out.|int64 (required)
-
-**Required permissions:** `MACHINE_STATE`
-
 ### Description
 
 Dumps process memory.

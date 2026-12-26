@@ -21,7 +21,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/elastic.go#L463" source_label="vql/server/elastic.go:463" >}}
+
+**Required permissions:** `NETWORK`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -43,9 +45,6 @@ root_ca|As a better alternative to disable_ssl_security, allows root ca certs to
 max_memory_buffer|How large we allow the memory buffer to grow to while we are trying to contact the Elastic server (default 100mb).|uint64
 action|Either index or create. For data streams this must be create.|string
 secret|Alternatively use a secret from the secrets service. Secret must be of type 'AWS S3 Creds'|string
-
-**Required permissions:** `NETWORK`
-
 ### Description
 
 Upload rows to elastic.

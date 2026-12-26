@@ -12,15 +12,14 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/logging.go#L165" source_label="vql/server/logging.go:165" >}}
+
+**Required permissions:** `SERVER_ADMIN`
 
 Arg | Description | Type
 ----|-------------|-----
 component||list of string
 prelog||bool
-
-**Required permissions:** `SERVER_ADMIN`
-
 ### Description
 
 Watch the logs emitted by the server.

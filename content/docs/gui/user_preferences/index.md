@@ -30,12 +30,20 @@ button next to the user name at the top-right corner of the screen.
   themes, light mode themes and some fun themes too. Find the look that fits you
   best!
 
-- **Downloads Password**: In a number of places in the interface, Velociraptor
-  offers the user the opportunity to download collected data. However, in many
-  cases this data might contain malware or other unwanted software that
-  typically triggers Antivirus or other security software. This setting allows
-  you to define a password to encrypt the zip files with to avoid triggering
-  such software.
+- **Downloads Password**: In a number of places in the interface,
+  Velociraptor offers the user the opportunity to download collected
+  data. However, in many cases this data might contain malware or
+  other unwanted software that typically triggers Antivirus or other
+  security software. This setting allows you to define a password to
+  encrypt the zip files with to avoid triggering such software.
+
+  The download password is a **shared secret**, not a private one.
+  It is not encrypted or hidden from other users: any user who can
+  log in to the GUI can read it (see [Managing user preferences via
+  VQL](#managing-user-preferences-via-vql) below). This lets your
+  colleagues open exports you prepared for them. Choose a standard
+  value that everyone on your team recognizes, such as `infected`, and
+  never use a real password here.
 
 - **Language**: Velociraptor's interface can be switched to a number of
   languages. If your favorite language is not there, consider
@@ -50,11 +58,21 @@ button next to the user name at the top-right corner of the screen.
 
 ### Managing user preferences via VQL
 
-Server administrators can also view and customize the preferences for other
-users using the
-[user_options](/vql_reference/server/user_options/) VQL function.
+The [user_options](/vql_reference/server/user_options/) VQL function
+reads and updates the GUI preferences for a user. The `user` argument
+is required whether you are reading or updating.
 
-The `user_options` function is typically used together with the
-[gui_users](/vql_reference/server/gui_users/) plugin, to enumerate
-the user accounts and then update their preferences.
+Any user who can log in to the GUI can read the preferences of any
+other user, including their download password. No special permission
+is needed. To read a user's preferences without changing anything,
+call the function with only the `user` argument:
 
+```vql
+SELECT user_options(user="alice") FROM scope()
+```
+
+Updating another user's preferences requires the `SERVER_ADMIN`
+permission. Users can always update their own preferences. Server
+administrators typically combine `user_options` with the
+[gui_users](/vql_reference/server/gui_users/) plugin to enumerate the
+user accounts and then update their preferences.

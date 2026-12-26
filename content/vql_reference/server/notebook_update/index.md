@@ -12,7 +12,9 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/notebooks/update.go#L299" source_label="vql/server/notebooks/update.go:299" >}}
+
+**Required permissions:** `COLLECT_SERVER`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -22,9 +24,6 @@ collaborators|A list of users to share the notebook with.|list of string
 public|If set the notebook will be public.|bool
 attachment|Raw data of an attachment to be added to the notebook|string
 attachment_filename|The name of the attachment|string
-
-**Required permissions:** `COLLECT_SERVER`
-
 ### Description
 
 Update a notebook metadata.

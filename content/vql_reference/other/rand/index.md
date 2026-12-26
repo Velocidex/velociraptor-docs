@@ -12,7 +12,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/functions/sleep.go#L90" source_label="vql/functions/sleep.go:90" >}}
 
 Arg | Description | Type
 ----|-------------|-----

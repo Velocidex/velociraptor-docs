@@ -30,15 +30,15 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
-
-Arg | Description | Type
-----|-------------|-----
-path|A path to compress|string (required)
-output|A path to write the output - default is the path with a .gz extension|string (required)
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/compress.go#L99" source_label="vql/server/compress.go:99" >}}
 
 **Required permissions:** `FILESYSTEM_WRITE`, `FILESYSTEM_READ`
 
+Arg | Description | Type
+----|-------------|-----
+path|A path to compress|OSPath (required)
+accessor|Accessor (e.g. ntfs,file)|string
+output|A path to write the output - default is the path with a .gz extension|string (required)
 ### Description
 
 Compress a file using GZip.

@@ -45,7 +45,7 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/common/sequence.go#L162" source_label="vql/common/sequence.go:162" >}}
 
 Arg | Description | Type
 ----|-------------|-----

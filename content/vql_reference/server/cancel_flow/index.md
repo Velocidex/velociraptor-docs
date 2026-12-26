@@ -17,15 +17,14 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/flows/flows.go#L210" source_label="vql/server/flows/flows.go:210" >}}
+
+**Required permissions:** `COLLECT_SERVER`, `COLLECT_CLIENT`
 
 Arg | Description | Type
 ----|-------------|-----
 client_id||string (required)
 flow_id||string
-
-**Required permissions:** `COLLECT_SERVER`, `COLLECT_CLIENT`
-
 ### Description
 
 Cancels the flow.

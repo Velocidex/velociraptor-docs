@@ -83,7 +83,7 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/common/diff.go#L221" source_label="vql/common/diff.go:221" >}}
 
 Arg | Description | Type
 ----|-------------|-----

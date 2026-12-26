@@ -19,14 +19,13 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/hunts/info.go#L79" source_label="vql/server/hunts/info.go:79" >}}
+
+**Required permissions:** `READ_RESULTS`
 
 Arg | Description | Type
 ----|-------------|-----
 hunt_id|Hunt Id to look up or a flow id created by that hunt (e.g. F.CRUU3KIE5D73G.H ).|string
-
-**Required permissions:** `READ_RESULTS`
-
 ### Description
 
 Retrieve the hunt information.

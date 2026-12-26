@@ -9,57 +9,57 @@ date: 2021-06-23T08:29:57Z
 draft: false
 weight: 25
 no_children: true
-release: 0.77.3
-base_release: 0.77.3
+release: 0.77.6
+base_release: 0.77.6
 arches:
   - desc: Windows AMD64 (64-bit) Executable
     name: windows-amd64.exe.gz
-    hash: 3d20a5a2d272e3eb2bccae4a80ebe469fc1a6f63eb4a8f8a586dbae356437d32
+    hash: 7b7e345f920fdb5cce6929f65be94e581d292d6f9d834d9c65b9cacbad732863
     platform: windows
 
   - desc: Windows AMD64 (64-bit) MSI
     name: windows-amd64.msi
-    hash: 097dbfa7b0c15d90c051b4f58852cfbe427130d5a8387210833ccaaf86652ddc
+    hash: 7487b94a488d4a193e170de19f7cba3a12ade3255319eb5c187abf0a04166e75
     platform: windows
 
   - desc: Windows ARM64 Executable
     name: windows-arm64.exe.gz
-    hash: 278987e47e4016e8895a1eecd467f52bf3ab657178cb5bbf01310ba39cbd50bf
+    hash: 1d625d8c9abf0785caf790a94e17c39515601c1561b8a62940a41b3f06b0b476
     platform: windows
 
   - desc: Windows ARM64 MSI
     name: windows-arm64.msi
-    hash: 0e8e64276b2da06f4baf001b52daf2ef3df4f5eed890785112009d639e5fc72e
+    hash: 9b6795f4cd15175259f02d22d4ea68dcfc17fe0ae7b211b57040fd19337a699e
     platform: windows
 
   - desc: Linux Ubuntu 26.04 AMD64 and later. Recommended for servers.
     name: linux-amd64.gz
-    hash: c216b7be6f104da551c302d707a7e5a7126e97db33d3f1fc9d2c3b76cfa00093
+    hash: da1fe7d93def55dbf390f09667abbab94c47f1070bdc6e65199518166271e314
     platform: linux
 
   - desc: Linux Ubuntu 26.04 ARM and later. Recommended for servers or containers.
     name: linux-arm64.gz
-    hash: 4190869e5a25e0ff6f73751a08e9de113a347a006276659e453e67b408e8df84
+    hash: e428d95738429023b0d43045ef8700a13127f9d3f95abfae26fbc816746e6348
     platform: linux
 
   - desc: Linux Static Build (Older Releases, e.g. RHEL, Centos) Recommended for clients.
     name: linux-amd64-musl.gz
-    hash: 93171158fa081c07e3dd6b2cfc194f1a1db3eb30861639ad16eae6092afa42f7
+    hash: ebe1cb211a04037bd232c1f6e4931b5b57caf55506c653e4c8d2a515e062b29d
     platform: linux
 
   - desc: Linux Sumo build. Recommended for servers.
     name: linux-amd64-sumo-musl.gz
-    hash: f5909e2510c3b70427e34295a79a486478aa29924f844855633021cea2f2c090
+    hash: 4716759b64724a078e1f58ca5017deab8f44c4ad5d3d00f04ef39247dafb30f4
     platform: linux
 
   - desc: MacOS AMD64
     name: darwin-amd64.gz
-    hash: a6ba220c291706bf88237bb0d194e9edede01d0933fe7995e9ce7a20bf484b0e
+    hash: e4e3bec9b91f717847155ef06371b6d08d681b0a095f623af5c5731ed85cc8f3
     platform: apple
 
   - desc: MacOS ARM (M1, M2 chipsets)
     name: darwin-arm64.gz
-    hash: 258ea35a3a718e2e6d40371fffd27ba434a2758191df795fd678aa10a5e30a18
+    hash: a9cf975c825df11881392b05ccf0795d3d56a8185a341dc4e674d121281f7199
     platform: apple
 
   - desc: FreeBSD AMD64
@@ -70,18 +70,18 @@ arches:
     base_release: 0.77.1
 
   - desc: Windows AMD64 (64 bits) Executable For Windows 7 Only
-    name: windows-amd64-legacy.exe
-    hash: 7b699a6670e0caaf8ce951225dff479c141580a9fe8d9d0a1a7c5e83d32e1698
+    name: windows-amd64-legacy.exe.gz
+    hash: fd4ec151d0b53228cf6bb96dedcb044b267bf08591b54d12b67f692f239bcec8
     platform: windows
-    release: 0.77.3
-    base_release: 0.77.3
+    release: 0.77.6
+    base_release: 0.77.6
 
   - desc: Windows 32 bits Executable For Windows 7 Only
-    name: windows-386-legacy.exe
-    hash: 89034042c0b956ce071cc5c23c0409702a2a3a463c7fd935c888ff7f3f26fb4f
+    name: windows-386-legacy.exe.gz
+    hash: e9ff69118b8ba9f076232f256231add2484b704eba187cfcbb21ec0d1460adfc
     platform: windows
-    release: 0.77.3
-    base_release: 0.77.3
+    release: 0.77.6
+    base_release: 0.77.6
 
 description: |
   Velociraptor is open source software and is free for anyone to use under the
@@ -91,7 +91,8 @@ description: |
 Velociraptor is open source software and is free for anyone to use under the
 [AGPL License](https://github.com/Velocidex/velociraptor?tab=License-1-ov-file#readme).
 
-This page is for the current release. [The previous Release is 0.76.7](/downloads/previous_downloads/).
+This page is for the current release. Previous releases can be found on the
+[Releases page at GitHub](https://github.com/Velocidex/velociraptor/releases).
 
 {{< release_download >}}
 

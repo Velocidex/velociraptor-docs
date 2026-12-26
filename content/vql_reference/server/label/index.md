@@ -24,16 +24,15 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/labels.go#L132" source_label="vql/server/labels.go:132" >}}
+
+**Required permissions:** `LABEL_CLIENT`
 
 Arg | Description | Type
 ----|-------------|-----
 client_id|Client ID to label.|string (required)
 labels|A list of labels to apply|list of string (required)
 op|An operation on the labels (set, check, remove)|string
-
-**Required permissions:** `LABEL_CLIENT`
-
 ### Description
 
 Add the labels to the client. If op is 'remove' then remove these labels.

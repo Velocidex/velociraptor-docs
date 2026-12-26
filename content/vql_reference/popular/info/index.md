@@ -72,8 +72,7 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
-
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/info.go#L163" source_label="vql/tools/info.go:163" >}}
 
 **Required permissions:** `MACHINE_STATE`
 

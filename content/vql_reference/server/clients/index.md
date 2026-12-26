@@ -28,15 +28,14 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/clients/clients.go#L136" source_label="vql/server/clients/clients.go:136" >}}
+
+**Required permissions:** `READ_RESULTS`
 
 Arg | Description | Type
 ----|-------------|-----
 search|Client search string. Can have the following prefixes: 'label:', 'host:'|string
 client_id||string
-
-**Required permissions:** `READ_RESULTS`
-
 ### Description
 
 Returns client info for one or more clients from the datastore.

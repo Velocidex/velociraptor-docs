@@ -25,7 +25,7 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/common/batch.go#L121" source_label="vql/common/batch.go:121" >}}
 
 Arg | Description | Type
 ----|-------------|-----

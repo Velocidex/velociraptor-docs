@@ -20,7 +20,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/flows/results.go#L589" source_label="vql/server/flows/results.go:589" >}}
+
+**Required permissions:** `READ_RESULTS`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -28,9 +30,6 @@ artifact|The artifact to retrieve|string
 source|An optional source within the artifact.|string
 flow_id|The hunt id to read.|string (required)
 client_id|The client id to extract|string (required)
-
-**Required permissions:** `READ_RESULTS`
-
 ### Description
 
 Retrieve the results of a flow.

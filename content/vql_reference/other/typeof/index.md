@@ -51,7 +51,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/golang/typeof.go#L30" source_label="vql/golang/typeof.go:30" >}}
 
 ### Description
 

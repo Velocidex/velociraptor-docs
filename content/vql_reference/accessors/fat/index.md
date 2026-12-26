@@ -32,7 +32,7 @@ build:
 
 
 
-{{< badge >}}Accessor{{< /badge >}}
+{{< vql-meta type="Accessor" platforms="apple|macOS (Intel);linux|Linux (x86_64);windows|Windows (32-bit, x86_64)" source_url="https://github.com/Velocidex/velociraptor/blob/master/accessors/fat/fat_accessor.go#L118" source_label="accessors/fat/fat_accessor.go:118" >}}
 
 ### Description
 

@@ -1,5 +1,29 @@
 [
     {
+        "title": "How do I investigate Kerberoasting with Velociraptor?",
+        "link": "/knowledge_base/tips/kerberoasting",
+        "tags": [
+            "active",
+            "kerberos",
+            "threat",
+            "windows",
+            "vql"
+        ],
+        "author": "hack-ita",
+        "author_link": "https://github.com/hack-ita",
+        "author_avatar": "https://avatars.githubusercontent.com/u/250974171?v=4",
+        "date": "2026-11-24"
+    },
+    {
+        "title": "Remote Orgs",
+        "link": "/knowledge_base/tips/remote_orgs",
+        "tags": [],
+        "author": "scudette",
+        "author_link": "https://github.com/scudette",
+        "author_avatar": "https://avatars.githubusercontent.com/u/3856546?v=4",
+        "date": "2026-11-24"
+    },
+    {
         "title": "GRPC error, received message larger than max",
         "link": "/knowledge_base/tips/grpc_errors",
         "tags": [

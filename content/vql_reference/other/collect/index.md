@@ -17,11 +17,13 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/collector/collector.go#L191" source_label="vql/tools/collector/collector.go:191" >}}
+
+**Required permissions:** `FILESYSTEM_WRITE`
 
 Arg | Description | Type
 ----|-------------|-----
-artifacts|A list of artifacts to collect.|list of string (required)
+artifacts|A list of artifacts to collect.|list of string
 output|A path to write the output file on.|string
 report|A path to write the report on (deprecated and ignored).|string
 args|Optional parameters.|Any
@@ -38,9 +40,6 @@ timeout|Total amount of time in seconds, this collection will take. Collection i
 metadata|Metadata to store in the zip archive. Outputs to metadata.json in top level of zip file.|StoredQuery
 concurrency|Number of concurrent collections.|int64
 remapping|A Valid remapping configuration in YAML or JSON format.|string
-
-**Required permissions:** `FILESYSTEM_WRITE`
-
 ### Description
 
 Collect artifacts into a local file.

@@ -18,7 +18,9 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="linux|Linux (Sumo)" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/gcs_upload.go#L222" source_label="vql/tools/gcs_upload.go:222" >}}
+
+**Required permissions:** `FILESYSTEM_READ`, `NETWORK`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -28,9 +30,6 @@ accessor|The accessor to use|string
 bucket|The bucket to upload to|string (required)
 project|The project to upload to|string (required)
 credentials|The credentials to use|string
-
-**Required permissions:** `FILESYSTEM_READ`
-
 ### Description
 
 Upload files to GCS.

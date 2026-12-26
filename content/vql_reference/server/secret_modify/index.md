@@ -49,7 +49,9 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/secrets/grant.go#L90" source_label="vql/server/secrets/grant.go:90" >}}
+
+**Required permissions:** `SERVER_ADMIN`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -61,9 +63,6 @@ remove_users|A list of users to remove from the secret|list of string
 visible_to_all_orgs|If set we make the secret visible to all orgs|bool
 add_orgs|A list of orgs to add to the secret|list of string
 remove_orgs|A list of orgs to remove from the secret|list of string
-
-**Required permissions:** `SERVER_ADMIN`
-
 ### Description
 
 Modify the secret

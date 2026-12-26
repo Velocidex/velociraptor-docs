@@ -12,16 +12,15 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/notebooks/export.go#L122" source_label="vql/server/notebooks/export.go:122" >}}
+
+**Required permissions:** `PREPARE_RESULTS`
 
 Arg | Description | Type
 ----|-------------|-----
 notebook_id|The id of the notebook to export|string (required)
 filename|The name of the export. If not set this will be named according to the notebook id and timestamp|string
 type|Set the type of the export (html or zip).|string
-
-**Required permissions:** `PREPARE_RESULTS`
-
 ### Description
 
 Exports a notebook to a zip file or HTML.

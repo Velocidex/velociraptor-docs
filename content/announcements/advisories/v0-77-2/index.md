@@ -1,9 +1,9 @@
 ---
-title: "Security Advisories fixed in release 0.77.3"
+title: "Security Advisories fixed in release 0.77"
 summary: |
-   Velociraptor 0.77.3 release fixed a number of CVEs.
+   Velociraptor 0.77 CVE analysis.
 description: |
-   Velociraptor 0.77.3 release fixed a number of CVEs.
+   Velociraptor 0.77 CVE analysis.
 weight: 10
 date: 2026-08-09T00:00:00Z
 no_edit: true
@@ -15,6 +15,39 @@ no_menu: true
 The Velociraptor project was lucky to receive a number of security
 advisories recently. A number of talented and experienced security
 researchers shared their findings and thorough reviews with our team.
+
+## Fixed in release 0.77.5
+
+### Permission check issues
+
+* [CVE-2026-142704](CVE-2026-142704) `collect_client(org_id)` leaks another org's ACL policy into the caller's org, allowing cross-tenant privilege escalation)
+* [CVE-2026-142705](CVE-2026-142705) Read-only API client can write and delete filestore files via FSWriteBuffer and FSDelete)
+* [CVE-2026-147838](CVE-2026-147838) Mis-cased paths bypass the fs accessor deny list, exposing other orgs’ filestores and password hashes)
+* [CVE-2026-148623](CVE-2026-148623) http_client() copies a secret’s headers, params and cookies into the caller’s variables, revealing values the user may only use)
+* [CVE-2026-149145](CVE-2026-149145) Child-org administrator can impersonate an org admin and take over the root org)
+
+### Stability issues
+
+* [CVE-2026-148113](CVE-2026-148113) Any reader can crash the whole server process through SearchFile)
+
+## Fixed in release 0.77.4
+
+### Permission check issues
+
+* [CVE-2026-129973](CVE-2026-129973) Velociraptor path traversal bypass of the native file-accessor sandbox
+* [CVE-2026-132797](CVE-2026-132797) Velociraptor Child orgs can use secrets in root org unconditionally
+* [CVE-2026-130319](CVE-2026-130319) Velociraptor multiple VQL plugins missing permission enforcement
+* [CVE-2026-129965](CVE-2026-129965) Velociraptor query plugin allows cross-tenant information leak
+
+### Web security
+
+* [CVE-2026-123449](CVE-2026-123449) Velociraptor Reflected XSS in the artifact report error view
+
+
+### Stability issues
+
+* [CVE-2026-129964](CVE-2026-129964) Authenticated Velociraptor client can crash the frontend through malformed VQLResponse metadata
+* [CVE-2026-129966](CVE-2026-129966) Velociraptor Server panic (DoS) via smb:// tool URL with a short password
 
 ## Fixed in release 0.77.3
 
@@ -101,4 +134,4 @@ harden Velociraptor
 To fix these issues and others, we recommend users upgrade to the
 latest [0.77.2 release](/downloads/). If you would rather not upgrade
 to the latest release, you can update to the latest build from the
-[previous 0.76.7 release](/downloads/previous_downloads/).
+[previous 0.76.7 release](https://github.com/Velocidex/velociraptor/releases).

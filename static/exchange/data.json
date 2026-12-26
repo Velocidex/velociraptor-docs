@@ -1,5 +1,150 @@
 [
     {
+        "title": "Windows.Detection.NemesIIS",
+        "author": "mgreen27",
+        "description": "Detection for the December 2026 IIS vulnerabilities:",
+        "link": "/exchange/artifacts/pages/nemesiis",
+        "tags": [
+            "const",
+            "endif",
+            "fields",
+            "fields"
+        ],
+        "author_link": "https://github.com/mgreen27",
+        "author_avatar": "https://avatars.githubusercontent.com/u/13081800?v=4",
+        "date": "2026-12-12"
+    },
+    {
+        "title": "Windows.Applications.NemesIISExposure",
+        "author": "mgreen27",
+        "description": "Scopes exposure to the December 2026 IIS vulnerabilities. Run as a hunt\nacross servers to find the in scope population and its patch state.",
+        "link": "/exchange/artifacts/pages/nemesiisexposure",
+        "tags": [],
+        "author_link": "https://github.com/mgreen27",
+        "author_avatar": "https://avatars.githubusercontent.com/u/13081800?v=4",
+        "date": "2026-12-12"
+    },
+    {
+        "title": "Generic.Detection.Athar.Listeners",
+        "author": "weslambert",
+        "description": "Fingerprints the TCP services listening on this endpoint with\n[Athar](https://github.com/Athar-HQ/Athar) service-fingerprint rules, and\nsays which process (and container) serves each one.",
+        "link": "/exchange/artifacts/pages/generic.detection.athar.listeners",
+        "tags": [],
+        "author_link": "https://github.com/weslambert",
+        "author_avatar": "https://avatars.githubusercontent.com/u/16829864?v=4",
+        "date": "2026-12-09"
+    },
+    {
+        "title": "Windows.Sysinternals.Autoruns.Filtered",
+        "author": "mgreen27",
+        "description": "Collects Windows autostart entries with Sysinternals Autoruns.\nBy default, it scans all categories and verifies digital signatures.",
+        "link": "/exchange/artifacts/pages/autoruns.filtered",
+        "tags": [],
+        "author_link": "https://github.com/mgreen27",
+        "author_avatar": "https://avatars.githubusercontent.com/u/13081800?v=4",
+        "date": "2026-12-02"
+    },
+    {
+        "title": "Windows.Detection.HttpSysListeners",
+        "author": "mgreen27",
+        "description": "Lists HTTP.sys request queues with their registered URLs and owning\nprocesses: easy to triage version of\n`netsh http show servicestate view=requestq verbose=yes`.",
+        "link": "/exchange/artifacts/pages/httpsyslisteners",
+        "tags": [],
+        "author_link": "https://github.com/mgreen27",
+        "author_avatar": "https://avatars.githubusercontent.com/u/13081800?v=4",
+        "date": "2026-11-12"
+    },
+    {
+        "title": "Server.Analysis.Windows.EventLogs.HayabusaEngine",
+        "author": "ecapuano",
+        "description": "Run the Hayabusa executable on previously uploaded Windows EVTX files,\nentirely on a Linux amd64 server. No analysis binary runs on the endpoint.\nSupply the ClientId and FlowId of a completed raw EVTX collection.",
+        "link": "/exchange/artifacts/pages/server.analysis.windows.eventlogs.hayabusaengine",
+        "tags": [],
+        "author_link": "https://github.com/ecapuano",
+        "author_avatar": "https://avatars.githubusercontent.com/u/4219694?v=4",
+        "date": "2026-10-30"
+    },
+    {
+        "title": "Server.Monitor.Windows.EventLogs.HayabusaEngine",
+        "author": "ecapuano",
+        "description": "Opt into automatic Hayabusa executable analysis of future completed client\ncollections. Install `Server.Analysis.Windows.EventLogs.HayabusaEngine` first,\nthen add this monitor through the Server Events screen on a Linux amd64 server.\nThis does not redirect the existing native-Sigma artifact or monitor.",
+        "link": "/exchange/artifacts/pages/server.monitor.windows.eventlogs.hayabusaengine",
+        "tags": [],
+        "author_link": "https://github.com/ecapuano",
+        "author_avatar": "https://avatars.githubusercontent.com/u/4219694?v=4",
+        "date": "2026-10-30"
+    },
+    {
+        "title": "MacOS.Events.InfostealerExec",
+        "author": "liteman",
+        "description": "Streams process executions from Apple's Endpoint Security (`eslogger exec`)\nand alerts on the command-line steps of macOS infostealers (AMOS/Atomic,\nPoseidon, Banshee, Cthulhu):",
+        "link": "/exchange/artifacts/pages/macos.events.infostealerexec",
+        "tags": [],
+        "author_link": "https://github.com/liteman",
+        "author_avatar": "https://avatars.githubusercontent.com/u/6087529?v=4",
+        "date": "2026-10-27"
+    },
+    {
+        "title": "Server.Enrichment.NetAPI",
+        "author": "slavaolesik",
+        "description": "Check a domain, hostname, URL or IP address against the NetAPI\ncompromised feeds. Domains come from public threat feeds, merged into\none deduplicated list with the dates each entry was seen. IP addresses\ncome from NetAPI Nightwatch, NetAPI's own honeypot network: the IPv4\naddresses that attacked its sensors. Works without an API key: no\naccount, key or secret is needed for the default lookup.",
+        "link": "/exchange/artifacts/pages/server.enrichment.netapi",
+        "tags": [],
+        "author_link": "https://github.com/slavaolesik",
+        "author_avatar": "https://avatars.githubusercontent.com/u/8694853?v=4",
+        "date": "2026-10-27"
+    },
+    {
+        "title": "Server.Enrichment.ScanMalware",
+        "author": "jonaslejon",
+        "description": "Look up a domain, hostname, IP address or URL in the public archive of\nScanMalware, a free URL scanner that analyses links in isolated\nenvironments and keeps its public scans searchable. Returns the verdict,\nrisk score and AI classification of the newest completed scan of that\nhost or URL, with a link to the full report. No account, API key or\nsecret is needed, and nothing is submitted: the artifact only reads scans\nthat already exist.",
+        "link": "/exchange/artifacts/pages/server.enrichment.scanmalware",
+        "tags": [],
+        "author_link": "https://github.com/jonaslejon",
+        "author_avatar": "https://avatars.githubusercontent.com/u/190150?v=4",
+        "date": "2026-10-27"
+    },
+    {
+        "title": "Windows.Detection.LOLBins",
+        "author": "HaroonArshad-53",
+        "description": "Hunts for suspicious command lines of legitimate Windows binaries\ncommonly abused by adversaries (LOLBins).",
+        "link": "/exchange/artifacts/pages/windows.detection.lolbins",
+        "tags": [],
+        "author_link": "https://github.com/HaroonArshad-53",
+        "author_avatar": "https://avatars.githubusercontent.com/u/170181481?v=4",
+        "date": "2026-10-27"
+    },
+    {
+        "title": "Generic.Detection.Yara.PHP2Shell",
+        "author": "mgreen27",
+        "description": "YARA scan of web server, PHP, container, WAF and system logs for PHP2Shell\n(CVE-2026-109618 / CVE-2026-109619) exploitation. Rules are built from the\nconfirmed in-the-wild chains in the 0x4D31 honeypot report and its released\ncase logs (24 Oct 2026), the public 9bie php2shell-bypass-aslr-exp PoC and\nthe StealMyBitcoin CTF PoC.",
+        "link": "/exchange/artifacts/pages/php2shell",
+        "tags": [],
+        "author_link": "https://github.com/mgreen27",
+        "author_avatar": "https://avatars.githubusercontent.com/u/13081800?v=4",
+        "date": "2026-10-26"
+    },
+    {
+        "title": "Generic.Applications.PHPInventory",
+        "author": "mgreen27",
+        "description": "Inventory PHP installations on Windows, Linux and macOS for remediation scoping.\nCollect package versions, common binary/module paths and running PHP processes.\nEach row retains its evidence source; an unknown version is not a negative result.",
+        "link": "/exchange/artifacts/pages/phpinventory",
+        "tags": [],
+        "author_link": "https://github.com/mgreen27",
+        "author_avatar": "https://avatars.githubusercontent.com/u/13081800?v=4",
+        "date": "2026-10-21"
+    },
+    {
+        "title": "Server.Enrichment.IsMalicious",
+        "author": "hexablob",
+        "description": "Look up one IP address, domain, URL or MD5/SHA-1/SHA-256 hash with\nIsMalicious. Runs on the server and retains the raw reputation report,\nevidence verdict, risk score, confidence and provenance where available.\nThis is enrichment only: it does not block devices or apply a clean verdict\nwhen an indicator is unknown. A false malicious flag does not prove safety.",
+        "link": "/exchange/artifacts/pages/server.enrichment.ismalicious",
+        "tags": [],
+        "author_link": "https://github.com/hexablob",
+        "author_avatar": "https://avatars.githubusercontent.com/u/1511275?v=4",
+        "date": "2026-10-05"
+    },
+    {
         "title": "Linux.Detection.CVE202685706.GitLabFileRead",
         "author": "ecapuano",
         "description": "Hunts self-managed GitLab hosts for exploitation of CVE-2026-85706, an\nunauthenticated arbitrary file read in the repository upload endpoints\n(CVSS 10.0, CISA KEV 2026-09-11, flagged for forensic triage under\nBOD 26-04). Patching alone does not answer whether files were read first.\nThis artifact answers that from the host's own logs.",
@@ -22,7 +167,7 @@
     {
         "title": "Generic.Applications.ZeroTier",
         "author": "misje",
-        "description": "Collects ZeroTier installation artefacts from the client file system without\nrequiring the ZeroTier service to be running.",
+        "description": "Collects ZeroTier installation artifacts from the client file system without\nrequiring the ZeroTier service to be running.",
         "link": "/exchange/artifacts/pages/generic.applications.zerotier",
         "tags": [
             "vpn",
@@ -900,7 +1045,7 @@
     {
         "title": "Exchange.Windows.EventLogs.Hayabusa.Takajo",
         "author": "x0rPE",
-        "description": "[Takajo] (https://github.com/Yamato-Security/takajo) is a fast forensics analyzer\nfor Hayabusa results written in Nim. Takaj\u014d means \"Falconer\" in Japanese\nand was chosen as it analyzes Hayabusa's \"catches\" (results).",
+        "description": "Analyze previously uploaded Windows EVTX files with Hayabusa and Takajo\nentirely on the server. No analysis binaries are deployed to an endpoint.",
         "link": "/exchange/artifacts/pages/exchange.windows.eventlogs.hayabusa.takajo",
         "tags": [],
         "author_link": "https://github.com/x0rPE",

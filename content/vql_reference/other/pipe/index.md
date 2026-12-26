@@ -42,7 +42,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/accessors/pipe/pipe.go#L149" source_label="accessors/pipe/pipe.go:149" >}}
 
 Arg | Description | Type
 ----|-------------|-----

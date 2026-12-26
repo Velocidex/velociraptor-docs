@@ -18,7 +18,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/grok.go#L27" source_label="vql/parsers/grok.go:27" >}}
 
 Arg | Description | Type
 ----|-------------|-----

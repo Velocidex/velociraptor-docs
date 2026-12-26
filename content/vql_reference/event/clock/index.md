@@ -31,7 +31,7 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/common/clock.go#L102" source_label="vql/common/clock.go:102" >}}
 
 Arg | Description | Type
 ----|-------------|-----

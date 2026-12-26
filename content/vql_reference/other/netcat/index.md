@@ -12,7 +12,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/networking/netcat.go#L150" source_label="vql/networking/netcat.go:150" >}}
+
+**Required permissions:** `NETWORK`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -22,9 +24,6 @@ send|Data to send before reading|string
 sep|The separator that will be used to split (default - line feed)|string
 chunk_size|Read input with this chunk size (default 64kb)|int
 retry|Seconds to wait before retry - default 0 - do not retry|int
-
-**Required permissions:** `NETWORK`
-
 ### Description
 
 Make a tcp connection and read data from a socket.

@@ -12,7 +12,7 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/process/pslist.go#L18" source_label="vql/tools/process/pslist.go:18" >}}
 
 ### Description
 

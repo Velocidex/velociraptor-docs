@@ -19,7 +19,7 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/filesystem/raw_registry.go#L119" source_label="vql/filesystem/raw_registry.go:119" >}}
 
 Arg | Description | Type
 ----|-------------|-----

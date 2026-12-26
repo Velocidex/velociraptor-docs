@@ -213,7 +213,10 @@ The `user_options` function is typically used together with the
 [gui_users](/vql_reference/server/gui_users/) plugin, to enumerate
 the user accounts and then (possibly conditionally) update their preferences.
 The account used to update preferences for other users needs to be a server
-administrator.
+administrator. Reading another user's preferences, on the other hand, is
+allowed for any user who can log in to the GUI. See
+[User Preferences](/docs/gui/user_preferences/#managing-user-preferences-via-vql)
+for details.
 
 As mentioned above, user-specific links are merged with global links, including
 the default ones.

@@ -12,7 +12,7 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/plugins/flatten.go#L124" source_label="plugins/flatten.go:124" >}}
 
 Arg | Description | Type
 ----|-------------|-----

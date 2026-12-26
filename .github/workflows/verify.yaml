@@ -58,5 +58,8 @@ jobs:
           gunzip tests/velociraptor.gz
           chmod +x tests/velociraptor
 
+      # artifacts verify reads at most --max_length bytes per file
+      # (default 100000). Larger artifacts are silently truncated, so
+      # their VQL is either not checked or fails to parse.
       - name: Verify Exchange Artifacts
-        run: ./tests/velociraptor -v artifacts verify --nowall ./content/exchange/artifacts/*yaml
+        run: ./tests/velociraptor -v artifacts verify --nowall --max_length 1000000 ./content/exchange/artifacts/*yaml

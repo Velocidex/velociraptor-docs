@@ -12,7 +12,9 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/clients/new.go#L151" source_label="vql/server/clients/new.go:151" >}}
+
+**Required permissions:** `SERVER_ADMIN`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -23,9 +25,6 @@ os|What type of OS this is (default offline)|string
 hostname|The hostname of the system|string
 client_id|if set we use this client id otherwise we make a new one|string
 mac_addresses||list of string
-
-**Required permissions:** `SERVER_ADMIN`
-
 ### Description
 
 Create a new client in the data store.

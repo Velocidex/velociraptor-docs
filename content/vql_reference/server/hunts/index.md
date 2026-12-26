@@ -13,15 +13,14 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/hunts/hunts.go#L139" source_label="vql/server/hunts/hunts.go:139" >}}
+
+**Required permissions:** `READ_RESULTS`
 
 Arg | Description | Type
 ----|-------------|-----
 hunt_id|A hunt id to read, if not specified we list all of them.|string
 summary|If specified we fetch just the basic summary of the flow. This is a bit faster.|bool
-
-**Required permissions:** `READ_RESULTS`
-
 ### Description
 
 Retrieve the list of hunts.

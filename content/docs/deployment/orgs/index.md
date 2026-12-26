@@ -74,7 +74,7 @@ other orgs do not have:
    non-root org.
 
 2. Custom artifacts from the root org are automatically visible in all
-   child orgs. This supports the use case of multi-tenancy as the root
+   non-root orgs. This supports the use case of multi-tenancy as the root
    org can manage a custom set of artifacts for their tenants.
 
 ###  Switching to different orgs

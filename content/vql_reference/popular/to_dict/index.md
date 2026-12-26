@@ -46,7 +46,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/functions/dict.go#L27" source_label="vql/functions/dict.go:27" >}}
 
 Arg | Description | Type
 ----|-------------|-----

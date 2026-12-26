@@ -64,6 +64,15 @@ The Velociraptor API itself is very simple, yet extremely powerful! It
 simply exposes a method called `Query`. Callers are able to run
 arbitrary VQL queries and stream the results over the single API call.
 
+Only the methods in the `API` service of
+[pyvelociraptor's `api.proto`](https://github.com/Velocidex/pyvelociraptor/blob/master/pyvelociraptor/api.proto)
+are supported for external programs: `Query`, `VFSGetBuffer` and
+`PushEvents`. The server's other gRPC methods, including `LSP` (see
+[Checking a query before running it](#checking-a-query-before-running-it)),
+are used by the GUI and can change between releases. To work in
+another org, set `org_id` in the request (`VQLCollectorArgs` for
+`Query`).
+
 Since VQL allows for many tasks, from server administration, post
 processing of collection results and scheduling of new collections,
 the API is extremely flexible and powerful.
@@ -142,7 +151,7 @@ certificates, the CA's certificate, and connection parameters.
 ###### Example
 
 ```
-$ velociraptor --config server.config.yaml config api_client --name Mike --role administrator api.config.yaml
+$ velociraptor --config server.config.yaml config api_client --name Mike --role api api.config.yaml
 ```
 
 This command can be broken into:
@@ -158,12 +167,15 @@ This command can be broken into:
    the user does not exist then it will be created in the datastore and the
    server will need to be restarted for it to recognize the new user.
 
-4. `--role administrator`: This option will also assign a role to the new
-   identity. The role is used to test permissions of what the caller may do. If
-   `--role` is specified then the user will be created on the server if it does
-   not already exist. In the example above the user is granted the role
-   `administrator` which includes all the permissions of the minimal API role
-   `api` - see note below.
+4. `--role api`: This option also assigns a role to the new identity. The role
+   is used to test permissions of what the caller may do. If `--role` is
+   specified then the user will be created on the server if it does not already
+   exist. In the example above the user is granted the `api` role, which is
+   required for API queries and event watching. If the client also needs to
+   perform actions, add the appropriate role as a comma-separated value, such as
+   `--role investigator,api` or `--role administrator,api`. The `administrator`
+   role does not include `api`; without `api`, even an administrator is refused
+   by the API `Query` endpoint.
 
 The API connection string included in the API config is constructed from the
 values `API.hostname` and `API.bindaddress` in the server configuration, so you
@@ -185,14 +197,13 @@ avoid being impacted by the certificate expiry.
 
 ##### Granting roles
 
-For an API user to be able to connect it must have at least the `api` role. This
-is the minimum role to allow external connections to the API. In addition the
-API user will need roles granted that provide it with the permissions that you
-need it to have. The roles and permissions should be appropriate for your
-specific use case. Note that the `administrator` role is very powerful and we
-recommend that external programs NOT be given this role. Instead consider
-carefully what permission the external program requires on the server and select
-the appropriate role for it based on "least permissions" principles.
+An API user needs the `api` role to run queries or watch events. The API client
+also needs roles that grant the permissions for its actions. The roles and
+permissions should be appropriate for your specific use
+case. `administrator` alone is not enough for API queries; it does not grant
+`api`. Note that the `administrator` role is very powerful and we recommend that
+external programs NOT be given this role. Instead, determine what permission the
+external program needs and select the least-privilege role for it.
 
 
 ##### Inspecting roles
@@ -390,6 +401,65 @@ In the above example, the query is stored as a file (because it does
 not change from call to call). The content of the rules file is also
 expanded into the `YaraRule` env variable which can be accessed in the
 query.
+
+## Checking a query before running it
+
+Besides `Query`, the API has an `LSP` method that serves the VQL
+language server. Its `ValidateOp` operation checks a query without
+running it, using the same checks the server applies to artifacts. It
+reports:
+
+* syntax errors, with their line and column
+* unknown plugins, functions and artifacts
+* unknown arguments, and required arguments that are missing
+
+This is useful for programs that write VQL, such as AI agents, which
+can fix a query before sending it to `Query` instead of waiting for it
+to fail. The call needs the `READ_RESULTS` permission, which the
+`reader` role has, and the server keeps nothing between calls.
+
+Send an `LSPRequest` with `operation` set to `ValidateOp` and `json`
+set to a JSON object with the query in `text`:
+
+```json
+{"text": "SELECT * FROM info()"}
+```
+
+The `json` field of the response holds a list of
+[LSP diagnostics](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#diagnostic).
+A valid query, like the one above, returns an empty list:
+
+```json
+[]
+```
+
+A query with mistakes returns one diagnostic for each. For example,
+this query uses `glob=` where the `glob()` plugin expects `globs=`:
+
+```json
+{"text": "SELECT OSPath FROM glob(glob='/etc/*')"}
+```
+
+It returns two errors, an unknown argument and a missing required one:
+
+| `range.start` | `severity` | `message` |
+|---|---|---|
+| line 0, character 24 | 1 | `(1,25) invalid_arg: Invalid arg glob for plugin glob()` |
+| line 0, character 19 | 1 | `(1,20) required_arg_missing: While calling plugin glob(), required arg globs is not provided` |
+
+In `range`, lines and characters count from zero; the position at the
+start of the message counts from one. A `severity` of 1 is an error.
+
+The `LSP` gRPC method is private: the `velociraptor lsp` command uses
+it to reach the server, and it can change between releases. The
+supported way to use the language server is to run that command with
+an API client config. It speaks the standard Language Server Protocol
+on stdin and stdout (or on a TCP port with `--port`) and forwards each
+request to the server:
+
+```text
+editor --(LSP)--> velociraptor --api_config api_client.yaml lsp --(gRPC LSP)--> server
+```
 
 
 ## Schedule an artifact collection

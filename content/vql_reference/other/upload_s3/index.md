@@ -24,7 +24,9 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/s3_upload.go#L235" source_label="vql/tools/s3_upload.go:235" >}}
+
+**Required permissions:** `NETWORK`, `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -43,9 +45,6 @@ s3upload_root|Prefix for the S3 object|string
 skip_verify|Skip TLS Verification|bool
 path_style|Use path style URLs if set|bool
 secret|Alternatively use a secret from the secrets service. Secret must be of type 'AWS S3 Creds'|string
-
-**Required permissions:** `NETWORK`, `FILESYSTEM_READ`
-
 ### Description
 
 Upload files to S3.

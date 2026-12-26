@@ -95,11 +95,14 @@ While this technically allows you to run the server or the client on any
 platform that we have a binary for,
 _please note that the server is only fully supported on Linux_.
 This is mainly due to performance considerations inherent in other platforms
-such as Windows. However for non-production deployments - for example
-evaluation, development or testing - it might be convenient for you to run the
-server on a different platform, and you may decide to do so, but please keep in
-mind that for production deployments the server should run on Linux. Issues with
-other platforms will receive limited support.
+such as Windows. However, for non-production deployments - for example
+evaluation, development, testing, or training - it might be convenient for you
+to run the server on a different platform, and you may do so, but for
+production deployments the server should run on Linux. Issues with other
+platforms are not supported, and we do not commit to investigating or
+fixing bugs that only affect unsupported platforms. See
+[Server Platform Support](/docs/overview/support/#server-platform-support) in
+our Support Policy for the details.
 
 Binaries for the most common platforms and architectures are available on
 our [Downloads](/downloads/) page.
@@ -352,7 +355,27 @@ amounts to a sneakernet Velociraptor deployment!
 
 ### Collections Over SSH
 
-[Collections Over SSH](/docs/file_collection/ssh/)
+Velociraptor's SSH accessor lets you read files and run file-based
+collections on a remote SSH-enabled system without deploying a client
+on it. This is useful when installing the client isn't justified or
+possible, for example on routers, firewalls, and other appliances, or
+on architectures the client doesn't support, but the system still
+provides SSH access.
+
+You can use it in two ways:
+
+- **Ad-hoc queries.** Run VQL directly on the server, in a notebook or
+  server artifact, using the `ssh` accessor. Add a remapping config
+  when you want to run artifacts whose file access must be redirected
+  to the remote host.
+- **A dedicated virtual client.** This makes the remote system look and
+  behave like a regular client - selectable in the GUI, browsable in
+  the VFS, targetable by hunts. It can run anywhere it can reach both
+  the target and the server, and doesn't need to match the target's
+  platform or architecture.
+
+The [Collections and File Acquisition over SSH](/docs/file_collection/ssh/)
+page covers the full details, including worked examples.
 
 
 

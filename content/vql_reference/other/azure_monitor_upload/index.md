@@ -12,7 +12,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="linux|Linux (Sumo)" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/azure_monitor.go#L874" source_label="vql/server/azure_monitor.go:874" >}}
+
+**Required permissions:** `NETWORK`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -36,9 +38,6 @@ root_ca|As a better alternative to skip_verify, allows root ca certs to be added
 max_retries|Maximum number of retries for failed uploads (default: 3).|int64
 retry_wait|Base wait time in seconds for exponential backoff between retries (default: 2).|int64
 secret|Alternatively use a secret from the secrets service. Secret must be of type 'Azure Monitor Creds'.|string
-
-**Required permissions:** `NETWORK`
-
 ### Description
 
 Upload rows to Azure Monitor / Log Analytics via the Logs Ingestion API (Data Collection Rule).

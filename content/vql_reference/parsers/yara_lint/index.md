@@ -58,7 +58,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/common/yara_rules.go#L624" source_label="vql/common/yara_rules.go:624" >}}
 
 Arg | Description | Type
 ----|-------------|-----

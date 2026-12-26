@@ -61,7 +61,7 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/common/fifo.go#L250" source_label="vql/common/fifo.go:250" >}}
 
 Arg | Description | Type
 ----|-------------|-----

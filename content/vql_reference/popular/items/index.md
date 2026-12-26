@@ -57,7 +57,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/functions/dict.go#L74" source_label="vql/functions/dict.go:74" >}}
 
 Arg | Description | Type
 ----|-------------|-----
@@ -72,7 +72,7 @@ This can be used to filter dict items by feeding the results to
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/common/items.go#L102" source_label="vql/common/items.go:102" >}}
 
 Arg | Description | Type
 ----|-------------|-----

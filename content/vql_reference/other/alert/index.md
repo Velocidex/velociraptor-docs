@@ -19,7 +19,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/functions/alerts.go#L99" source_label="vql/functions/alerts.go:99" >}}
 
 Arg | Description | Type
 ----|-------------|-----

@@ -226,6 +226,30 @@ velociraptor hunts reconstruct --config /path/to/server.config.yaml
 
 ---
 
+### [ mcp ]
+
+```text
+mcp [<flags>]
+    Run an MCP server on stdin/stdout for an existing Velociraptor server.
+    Needs an API client config (--api_config); every tool call is made as
+    that API user.
+```
+
+Lets AI clients such as Claude Code and Claude Desktop work with a
+Velociraptor server through the Model Context Protocol. The AI client
+starts this command itself. See
+[Connecting AI clients with MCP](/docs/server_automation/mcp/) for setup
+and the full list of flags.
+
+###### Example
+
+```sh
+velociraptor --api_config mcp-alice.api.yaml mcp --enable collect \
+    --log mcp-calls.log
+```
+
+---
+
 ### [ rpm ]
 
 ```text

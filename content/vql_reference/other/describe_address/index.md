@@ -31,15 +31,14 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="windows|Windows (x86_64)" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/windows/process/describe_address.go#L71" source_label="vql/windows/process/describe_address.go:71" >}}
+
+**Required permissions:** `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
 rva|The Relative Virtual Address to describe.|int64 (required)
 module|The path of the PE file to inspect.|string (required)
-
-**Required permissions:** `FILESYSTEM_READ`
-
 ### Description
 
 Describe an address in the PE text section.

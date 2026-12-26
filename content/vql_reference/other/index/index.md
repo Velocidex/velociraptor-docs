@@ -47,7 +47,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/index/index.go#L240" source_label="vql/tools/index/index.go:240" >}}
+
+**Required permissions:** `FILESYSTEM_WRITE`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -59,9 +61,6 @@ workers|Index with this many workers (default 2)|int64
 purge|If set we delete the index to start fresh|bool
 batch|Default batch size for index (default 1000)|int64
 silent|Do not forward events (this is faster)|bool
-
-**Required permissions:** `FILESYSTEM_WRITE`
-
 ### Description
 
 Create a local index from a query.

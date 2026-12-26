@@ -12,7 +12,7 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/delay.go#L164" source_label="vql/tools/delay.go:164" >}}
 
 Arg | Description | Type
 ----|-------------|-----

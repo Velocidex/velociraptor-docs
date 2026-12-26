@@ -82,7 +82,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/regexparser.go#L186" source_label="vql/parsers/regexparser.go:186" >}}
+
+**Required permissions:** `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -90,9 +92,6 @@ file|A list of files to parse.|list of OSPath (required)
 regex|A list of regex to apply to the file data.|list of string (required)
 accessor|The accessor to use.|string
 buffer_size|Maximum size of line buffer (default 64kb).|int
-
-**Required permissions:** `FILESYSTEM_READ`
-
 ### Description
 
 Parses a file with a set of regexp and yields matches as records.  The

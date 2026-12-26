@@ -140,6 +140,16 @@
         ]
     },
     {
+        "title": "Generic.Applications.Chrome.Cache",
+        "description": "Parses the HTTP disk cache of Chromium based browsers (Chrome, Edge,\nBrave, Opera, Vivaldi, Chromium) and Electron applications.",
+        "link": "/artifact_references/pages/generic.applications.chrome.cache",
+        "type": "client",
+        "date": "2026-11-04",
+        "tags": [
+            "Client Artifact"
+        ]
+    },
+    {
         "title": "Generic.Applications.Chrome.SessionStorage",
         "description": "Extracts key-value session storage entries from Chrome, Brave, and\nEdge browsers.",
         "link": "/artifact_references/pages/generic.applications.chrome.sessionstorage",
@@ -467,6 +477,36 @@
         "date": "2025-08-03",
         "tags": [
             "Server Artifact"
+        ]
+    },
+    {
+        "title": "Kafka.Events.Consume",
+        "description": "Reads records from Kafka topics into Velociraptor as server events,\nand can start a collection on the host each record names.",
+        "link": "/artifact_references/pages/kafka.events.consume",
+        "type": "server_event",
+        "date": "2026-11-25",
+        "tags": [
+            "Server Event Artifact"
+        ]
+    },
+    {
+        "title": "Kafka.Events.Upload",
+        "description": "Streams event artifacts to Kafka as they happen, using kafka_upload().",
+        "link": "/artifact_references/pages/kafka.events.upload",
+        "type": "server_event",
+        "date": "2026-11-24",
+        "tags": [
+            "Server Event Artifact"
+        ]
+    },
+    {
+        "title": "Kafka.Flows.Upload",
+        "description": "Sends the results of completed collections to Kafka, using\nkafka_upload().",
+        "link": "/artifact_references/pages/kafka.flows.upload",
+        "type": "server_event",
+        "date": "2026-11-24",
+        "tags": [
+            "Server Event Artifact"
         ]
     },
     {
@@ -871,7 +911,7 @@
     },
     {
         "title": "Linux.Sys.LastUserLogin",
-        "description": "Parses system WTMP files. These indicate when users last logged in.\n",
+        "description": "Parses system WTMP files. These indicate when users last logged in.",
         "link": "/artifact_references/pages/linux.sys.lastuserlogin",
         "type": "client",
         "date": "2018-08-18",
@@ -945,6 +985,16 @@
         "link": "/artifact_references/pages/linux.sys.users",
         "type": "client",
         "date": "2018-08-12",
+        "tags": [
+            "Client Artifact"
+        ]
+    },
+    {
+        "title": "Linux.Sysinternals.Autoruns",
+        "description": "Installs and runs Sysinternals Autoruns for Linux to enumerate\nautostart and persistence mechanisms.",
+        "link": "/artifact_references/pages/linux.sysinternals.autoruns",
+        "type": "client",
+        "date": "2026-11-10",
         "tags": [
             "Client Artifact"
         ]
@@ -1095,6 +1145,16 @@
         "link": "/artifact_references/pages/macos.forensics.fsevents",
         "type": "client",
         "date": "2022-09-03",
+        "tags": [
+            "Client Artifact"
+        ]
+    },
+    {
+        "title": "MacOS.Logs.UnifiedLogsHunter",
+        "description": "Search through the MacOS Unified logs.\n",
+        "link": "/artifact_references/pages/macos.logs.unifiedlogshunter",
+        "type": "client",
+        "date": "2026-12-15",
         "tags": [
             "Client Artifact"
         ]
@@ -2100,6 +2160,16 @@
         ]
     },
     {
+        "title": "Server.Utils.ExportFlow",
+        "description": "Exports a flow's results to a downloadable zip archive with\nconfigurable data formatting options.",
+        "link": "/artifact_references/pages/server.utils.exportflow",
+        "type": "server",
+        "date": "2026-11-12",
+        "tags": [
+            "Server Artifact"
+        ]
+    },
+    {
         "title": "Server.Utils.ExportHunt",
         "description": "Exports an entire hunt's results to a downloadable zip archive with\nconfigurable data formatting options.",
         "link": "/artifact_references/pages/server.utils.exporthunt",
@@ -2175,6 +2245,16 @@
         "link": "/artifact_references/pages/server.utils.starthuntexample",
         "type": "server",
         "date": "2024-09-03",
+        "tags": [
+            "Server Artifact"
+        ]
+    },
+    {
+        "title": "Server.Utils.StorageAnalysis",
+        "description": "Facilitates analysis of the Velociraptor server's storage requirements.",
+        "link": "/artifact_references/pages/server.utils.storageanalysis",
+        "type": "server",
+        "date": "2026-10-22",
         "tags": [
             "Server Artifact"
         ]
@@ -2341,7 +2421,7 @@
     },
     {
         "title": "Windows.Applications.Chrome.Cookies",
-        "description": "Enumerates Chrome browser cookies including host key, name,\ntimestamps, and encrypted values.",
+        "description": "Enumerates Chrome/Edge/Brave/Vivaldi browser cookies including host\nkey, name, timestamps, and encrypted values.",
         "link": "/artifact_references/pages/windows.applications.chrome.cookies",
         "type": "client",
         "date": "2019-06-25",
@@ -2470,6 +2550,16 @@
         ]
     },
     {
+        "title": "Windows.Applications.WinGet",
+        "description": "Parses the diagnostic logs of the Windows Package Manager (WinGet).",
+        "link": "/artifact_references/pages/windows.applications.winget",
+        "type": "client",
+        "date": "2026-11-11",
+        "tags": [
+            "Client Artifact"
+        ]
+    },
+    {
         "title": "Windows.Attack.ParentProcess",
         "description": "Flags processes whose parent process does not match the expected\nparent per the ATT&CK framework mapping.",
         "link": "/artifact_references/pages/windows.attack.parentprocess",
@@ -2505,6 +2595,16 @@
         "link": "/artifact_references/pages/windows.carving.cobaltstrike",
         "type": "client",
         "date": "2021-08-02",
+        "tags": [
+            "Client Artifact"
+        ]
+    },
+    {
+        "title": "Windows.Carving.Evtx",
+        "description": "Carve EVTX chunks from a file or device and parse their event records.",
+        "link": "/artifact_references/pages/windows.carving.evtx",
+        "type": "client",
+        "date": "2026-10-07",
         "tags": [
             "Client Artifact"
         ]
@@ -3070,16 +3170,6 @@
         ]
     },
     {
-        "title": "Windows.Events.FailedLogBeforeSuccess",
-        "description": "Detects successful logons preceded by multiple failed logon attempts\nwithin a configurable time window.",
-        "link": "/artifact_references/pages/windows.events.failedlogbeforesuccess",
-        "type": "client_event",
-        "date": "2019-02-07",
-        "tags": [
-            "Client Event Artifact"
-        ]
-    },
-    {
         "title": "Windows.Events.Kerberoasting",
         "description": "Monitors Kerberos TGS ticket requests (EventID 4769) with RC4 (weak)\nencryption as indicators of Kerberoasting attacks.",
         "link": "/artifact_references/pages/windows.events.kerberoasting",
@@ -3170,6 +3260,16 @@
         ]
     },
     {
+        "title": "Windows.Forensics.BITS",
+        "description": "Parses the Background Intelligent Transfer Service (BITS) job\ndatabase `qmgr.db` used by Windows 10 and later.",
+        "link": "/artifact_references/pages/windows.forensics.bits",
+        "type": "client",
+        "date": "2026-11-10",
+        "tags": [
+            "Client Artifact"
+        ]
+    },
+    {
         "title": "Windows.Forensics.Bam",
         "description": "Parses the BAM registry key from Windows 10+ to identify program\nexecution times.",
         "link": "/artifact_references/pages/windows.forensics.bam",
@@ -3180,11 +3280,31 @@
         ]
     },
     {
+        "title": "Windows.Forensics.BitLocker",
+        "description": "Discovers, validates, and triages Microsoft BitLocker Drive Encryption\nconfiguration, volume encryption states, encryption algorithms, Group Policy\nsettings, and critical lifecycle security events.",
+        "link": "/artifact_references/pages/windows.forensics.bitlocker",
+        "type": "client",
+        "date": "2026-11-19",
+        "tags": [
+            "Client Artifact"
+        ]
+    },
+    {
         "title": "Windows.Forensics.BulkExtractor",
         "description": "Deploys the bulk_extractor binary onto the endpoint and runs it\nagainst selected drives or directories for data carving.",
         "link": "/artifact_references/pages/windows.forensics.bulkextractor",
         "type": "client",
         "date": "2020-06-08",
+        "tags": [
+            "Client Artifact"
+        ]
+    },
+    {
+        "title": "Windows.Forensics.CBS",
+        "description": "Parses the Windows servicing logs, `CBS.log` (Component Based\nServicing) and `dism.log`, to show which optional features,\ncapabilities and packages were turned on, turned off, added or\nremoved, when, and by which process.",
+        "link": "/artifact_references/pages/windows.forensics.cbs",
+        "type": "client",
+        "date": "2026-11-11",
         "tags": [
             "Client Artifact"
         ]
@@ -3240,6 +3360,16 @@
         ]
     },
     {
+        "title": "Windows.Forensics.MPLog",
+        "description": "Parses the Microsoft Defender support logs (`MPLog-*.log`, also\ncalled Microsoft Protection Logs).",
+        "link": "/artifact_references/pages/windows.forensics.mplog",
+        "type": "client",
+        "date": "2026-11-04",
+        "tags": [
+            "Client Artifact"
+        ]
+    },
+    {
         "title": "Windows.Forensics.NotepadParser",
         "description": "Parses Windows 11 Notepad TabState and WindowState files to recover\nedited file paths, timestamps, and content.",
         "link": "/artifact_references/pages/windows.forensics.notepadparser",
@@ -3285,6 +3415,16 @@
         "link": "/artifact_references/pages/windows.forensics.rdpcache",
         "type": "client",
         "date": "2023-07-25",
+        "tags": [
+            "Client Artifact"
+        ]
+    },
+    {
+        "title": "Windows.Forensics.Recall",
+        "description": "Discovers, validates, and triages Windows 11 Recall (User Knowledge\nProtocol / UKP) storage artifacts, user activity timelines, active\napplication window titles, and OCR text.",
+        "link": "/artifact_references/pages/windows.forensics.recall",
+        "type": "client",
+        "date": "2026-11-08",
         "tags": [
             "Client Artifact"
         ]
@@ -3775,6 +3915,16 @@
         "link": "/artifact_references/pages/windows.registry.sysinternals.eulacheck",
         "type": "client",
         "date": "2019-03-06",
+        "tags": [
+            "Client Artifact"
+        ]
+    },
+    {
+        "title": "Windows.Registry.TaskCache",
+        "description": "Parses the Task Scheduler TaskCache registry keys and flags tasks\nthat were tampered with to hide them.",
+        "link": "/artifact_references/pages/windows.registry.taskcache",
+        "type": "client",
+        "date": "2026-10-22",
         "tags": [
             "Client Artifact"
         ]

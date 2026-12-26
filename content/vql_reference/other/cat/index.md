@@ -14,7 +14,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/filesystem/cat.go#L125" source_label="vql/filesystem/cat.go:125" >}}
+
+**Required permissions:** `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -22,9 +24,6 @@ filename|File to open.|OSPath (required)
 accessor|An accessor to use.|string
 chunk|length of each chunk to read from the file.|int
 timeout|If specified we abort reading after this much time.|int
-
-**Required permissions:** `FILESYSTEM_READ`
-
 ### Description
 
 Read files in chunks.

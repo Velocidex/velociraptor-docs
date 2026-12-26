@@ -32,7 +32,7 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/services/repository/plugin.go#L51" source_label="vql/services/repository/plugin.go:51" >}}
 
 ### Description
 

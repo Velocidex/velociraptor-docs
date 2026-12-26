@@ -12,7 +12,7 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" >}}
 
 Arg | Description | Type
 ----|-------------|-----

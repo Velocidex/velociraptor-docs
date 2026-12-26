@@ -19,7 +19,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/hunts/hunts.go#L480" source_label="vql/server/hunts/hunts.go:480" >}}
+
+**Required permissions:** `READ_RESULTS`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -27,9 +29,6 @@ hunt_id|The hunt id to inspect.|string (required)
 start_row|The first row to show (used for paging).|int64
 limit|Number of rows to show (used for paging).|int64
 basic_info|If specified we only return basic information like flow id and client id.|bool
-
-**Required permissions:** `READ_RESULTS`
-
 ### Description
 
 Retrieve the flows launched by a hunt.

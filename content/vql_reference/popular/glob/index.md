@@ -121,7 +121,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/filesystem/filesystem.go#L157" source_label="vql/filesystem/filesystem.go:157" >}}
+
+**Required permissions:** `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -131,9 +133,6 @@ accessor|An accessor to use.|string
 nosymlink|If set we do not follow symlinks.|bool
 recursion_callback|A VQL function that determines if a directory should be recursed (e.g. "x=>NOT x.Name =~ 'proc'").|string
 one_filesystem|If set we do not follow links to other filesystems.|bool
-
-**Required permissions:** `FILESYSTEM_READ`
-
 ### Description
 
 Retrieve files based on a list of glob expressions

@@ -41,14 +41,13 @@ build:
 
 
 
-{{< badge >}}Accessor{{< /badge >}}
+{{< vql-meta type="Accessor" platforms="apple|macOS (Intel);linux|Linux (x86_64);windows|Windows (32-bit, x86_64)" source_url="https://github.com/Velocidex/velociraptor/blob/master/accessors/smb/smb.go#L46" source_label="accessors/smb/smb.go:46" >}}
+
+**Required permissions:** `NETWORK`
 
 Arg | Description | Type
 ----|-------------|-----
 hosts|A dict mapping hostname to connection strings. The connection string consists of username and password joined by colon (e.g. fred:hunter2 ).|ordereddict.Dict (required)
-
-**Required permissions:** `NETWORK`
-
 ### Description
 
 Access smb shares (e.g. Windows shares).

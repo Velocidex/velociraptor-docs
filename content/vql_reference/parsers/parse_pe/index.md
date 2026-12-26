@@ -89,16 +89,15 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/pe.go#L49" source_label="vql/parsers/pe.go:49" >}}
+
+**Required permissions:** `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
 file|The PE file to open.|OSPath (required)
 accessor|The accessor to use.|string
 base_offset|The offset in the file for the base address.|int64
-
-**Required permissions:** `FILESYSTEM_READ`
-
 ### Description
 
 Parse a PE file.

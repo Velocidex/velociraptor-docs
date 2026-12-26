@@ -62,7 +62,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/lru/memoize.go#L106" source_label="vql/tools/lru/memoize.go:106" >}}
 
 Arg | Description | Type
 ----|-------------|-----
@@ -70,7 +70,7 @@ query|Query to expand into memory|StoredQuery (required)
 key|The name of the column to use as a key.|string (required)
 period|The latest age of the cache.|int64
 name|The name of this cache.|string
-filename|Filename for a persistent cache.|string
+filename|Filename for a persistent cache.|OSPath
 ### Description
 
 Memoize a query into memory.
