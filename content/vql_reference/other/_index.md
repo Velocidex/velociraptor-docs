@@ -52,6 +52,7 @@ not yet been categorized.
 |[getpid](getpid)|Function|Returns the current pid of the Velociraptor process|
 |[help](help)|Plugin|Dump information about all VQL functions and plugins|
 |[host](host)|Function|Perform a DNS resolution|
+|[hunt_estimate](hunt_estimate)|Function|Count the clients a hunt with these conditions would schedule on|
 |[hunt_reindex](hunt_reindex)|Plugin|Reindex a hunt|
 |[index](index)|Plugin|Create a local index from a query|
 |[index_search](index_search)|Plugin|Search a previously created index|
@@ -121,7 +122,7 @@ not yet been categorized.
 |[user_message](user_message)|Function|Send the user a message which will appear in the user notification view|
 |[user_messages](user_messages)|Plugin|Emit the user's console messages|
 |[uuid](uuid)|Function|Generate a UUID|
-|[verify](verify)|Function|verify an artifact|
+|[verify](verify)|Function|verify an artifact or a VQL query|
 |[version](version)|Function|Gets the version of a VQL plugin or function|
 |[write_crypto_file](write_crypto_file)|Plugin|Write a query into an encrypted local storage file|
 |[write_csv](write_csv)|Plugin|Write a query into a CSV file|

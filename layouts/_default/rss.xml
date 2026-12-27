@@ -20,7 +20,8 @@
 
 {{- $pctx := . }}
 {{- $pages := slice }}
-{{- $pages = $pctx.Pages }}
+{{- $pages = $pctx.RegularPagesRecursive }}
+{{- $pages = $pages.ByDate.Reverse -}}
 {{- $limit := .Site.Config.Services.RSS.Limit }}
 {{- if ge $limit 1 }}
 {{- $pages = $pages | first $limit }}

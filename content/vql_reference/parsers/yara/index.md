@@ -54,6 +54,16 @@ description: |
   libyara is unable to `mmap` the file, the plugin will switch to
   buffer scanning.
 
+  ### Limiting the number of hits.
+
+  The scan of each file stops after `number` hits (by default
+  1). Hits are counted across all the rules, and rules are reported
+  in the order they are declared. Therefore by default only the first
+  matching rule is reported for each file.
+
+  To see hits from all the matching rules, increase `number` and
+  declare the most important rules first.
+
   ### Rate limiting and throttling.
 
   Because this plugin works by calling the underlying C library,
@@ -112,7 +122,7 @@ accessor|Accessor (e.g. ntfs,file)|string
 context|How many bytes to include around each hit|int
 start|The start offset to scan|uint64
 end|End scanning at this offset (100mb)|uint64
-number|Stop after this many hits (1).|int64
+number|Stop scanning each file after this many hits across all rules (1).|int64
 blocksize|Blocksize for scanning (1mb).|uint64
 key|If set use this key to cache the  yara rules.|string
 namespace|The Yara namespace to use.|string
@@ -168,6 +178,16 @@ If `force_buffers` is specified, the plugin will use buffer
 scanning in all cases (even when `mmap` would work). Similarly if
 libyara is unable to `mmap` the file, the plugin will switch to
 buffer scanning.
+
+### Limiting the number of hits.
+
+The scan of each file stops after `number` hits (by default
+1). Hits are counted across all the rules, and rules are reported
+in the order they are declared. Therefore by default only the first
+matching rule is reported for each file.
+
+To see hits from all the matching rules, increase `number` and
+declare the most important rules first.
 
 ### Rate limiting and throttling.
 

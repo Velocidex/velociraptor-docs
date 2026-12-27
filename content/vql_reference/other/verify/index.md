@@ -5,9 +5,9 @@ sitemap:
 no_edit: true
 no_children: true
 description: |
-  verify an artifact
+  verify an artifact or a VQL query
 
-  This function will verify the artifact and flag any potential errors or warnings.
+  This function will verify the artifact or query and flag any potential errors or warnings.
 
 build:
   list: never
@@ -15,17 +15,18 @@ build:
 
 
 
-{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/golang/verify.go#L131" source_label="vql/golang/verify.go:131" >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/golang/verify.go#L145" source_label="vql/golang/verify.go:145" >}}
 
 Arg | Description | Type
 ----|-------------|-----
-artifact|The artifact to verify. This can be an artifact source in yaml or json or the name of an artifact|string (required)
+artifact|The artifact to verify. This can be an artifact source in yaml or json or the name of an artifact|string
+query|Verify this VQL instead of an artifact|string
 repository|The repository to use for verification, if not set, we default to the global repository.|string
 disable_override|If set, we do not allow override of built-in artifacts (allowed by default)|bool
 ### Description
 
-verify an artifact
+verify an artifact or a VQL query
 
-This function will verify the artifact and flag any potential errors or warnings.
+This function will verify the artifact or query and flag any potential errors or warnings.
 
 

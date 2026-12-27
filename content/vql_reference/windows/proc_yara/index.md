@@ -37,7 +37,7 @@ context|Return this many bytes either side of a hit|int
 key|If set use this key to cache the  yara rules.|string
 namespace|The Yara namespace to use.|string
 vars|The Yara variables to use.|ordereddict.Dict
-number|Stop after this many hits (1).|int64
+number|Stop after this many hits across all rules (1).|int64
 ### Description
 
 Scan processes using yara rules.
