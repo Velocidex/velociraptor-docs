@@ -93,6 +93,11 @@ description: |
 
 type: SERVER_EVENT
 
+required_permissions:
+  - MACHINE_STATE
+  - NETWORK
+  - READ_RESULTS
+
 parameters:
   - name: Topics
     description: |
@@ -147,6 +152,9 @@ sources:
       WHERE version(plugin="kafka_consume") >= 1
 
     query: |
+      -- collect_client()/get_flow()/cancel_flow() check the COLLECT_*
+      -- permission for the actual target at runtime.
+      -- linter: required_permissions:^(COLLECT_BASIC|COLLECT_CLIENT|COLLECT_SERVER)$
       // kafka_consume() only exists in 'sumo' builds. Server monitoring
       // does not evaluate the precondition above, so also log an
       // actionable message rather than a bare "plugin not found".

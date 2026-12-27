@@ -1,0 +1,1245 @@
+---
+title: Generic.Applications.AICodingAgents
+description: "Inventories local AI coding agent artifacts, parses configured Model\nContext Protocol (MCP) servers and reviews installed agent skills\nacross Windows, macOS, and Linux user profiles."
+type: docs-no-toc
+hidden: true
+sitemap:
+  disable: true
+tags: [Client Artifact]
+build:
+  list: never
+---
+
+Inventories local AI coding agent artifacts, parses configured Model
+Context Protocol (MCP) servers and reviews installed agent skills
+across Windows, macOS, and Linux user profiles.
+
+AI coding harnesses execute shell commands, edit files, and connect
+to local or remote MCP tool servers on behalf of the user. During
+incident response or posture review, analysts need a single table
+showing which harnesses have artifacts on disk and which MCP servers
+are configured without exposing stored credentials.
+
+This artifact provides four sources:
+
+* `MCPServers`: parses JSON MCP definitions (`mcpServers`,
+  project-scoped `projects.<path>.mcpServers` in Claude Code,
+  `servers` in VS Code, and `mcp` in OpenCode) and the `mcp_servers`
+  tables of Codex. Only the key names of `env` and `headers`
+  maps are emitted (`EnvKeys`, `HeaderKeys`); their values are
+  intentionally omitted so API keys and bearer tokens are not
+  returned in query results.
+* `Artifacts`: lists configuration, history, session database,
+  session transcript, and MCP config files matching `ArtifactGlobs`
+  with file size and modification time. Transcripts (`Kind` is
+  `transcript`) hold the agent's own record of a session, including
+  subagent sessions. Only file metadata is returned, not content.
+* `Skills`: lists each agent skill (a folder with a `SKILL.md` file)
+  and Claude Code command file, with the highest severity and the
+  names of the rules that flag it. `Origin` and `Installed` come from
+  the records of the `npx skills` and `ClawHub` installers.
+  `SkillHash` covers the files in the skill, except for caches and
+  these records, so stack it by `Name` to find a host with a modified
+  copy.
+* `SkillFindings`: lists each file in a skill that matches a rule in
+  `SkillYara`, with the text around the first match.
+
+### Reviewing skills
+
+A skill is a set of instructions and scripts that an agent follows
+with the permissions of the user. The default rules look for
+conditions that are common in published malicious skills: piping a
+remote script into a shell, password protected downloads, encoded or
+packed payloads, credential theft, disabling host protection,
+persistence, and text that is hidden from the user or tells the agent
+to hide something. The payload is often in a bundled file while
+`SKILL.md` looks clean, so all files are scanned, including
+`node_modules` and the targets of links.
+
+The search is not limited to known agents. It also covers any folder
+with `skill` in its name, up to three levels below an application data
+folder of the user, or two levels below another hidden folder. Project
+skills are found in the folders that Claude Code, Codex, and editors
+based on VS Code remember. Add others with `ProjectGlobs`.
+
+A match is a reason to read the skill and not a verdict. Skills about
+security or system administration can match for good reasons. Known
+token formats are redacted from `HitContext`, but it can still show
+other sensitive text. `Description` and `HitContext` are written by the
+author of the skill, so do not let an AI assistant act on them.
+
+
+---
+
+````yaml
+name: Generic.Applications.AICodingAgents
+description: |
+  Inventories local AI coding agent artifacts, parses configured Model
+  Context Protocol (MCP) servers and reviews installed agent skills
+  across Windows, macOS, and Linux user profiles.
+
+  AI coding harnesses execute shell commands, edit files, and connect
+  to local or remote MCP tool servers on behalf of the user. During
+  incident response or posture review, analysts need a single table
+  showing which harnesses have artifacts on disk and which MCP servers
+  are configured without exposing stored credentials.
+
+  This artifact provides four sources:
+
+  * `MCPServers`: parses JSON MCP definitions (`mcpServers`,
+    project-scoped `projects.<path>.mcpServers` in Claude Code,
+    `servers` in VS Code, and `mcp` in OpenCode) and the `mcp_servers`
+    tables of Codex. Only the key names of `env` and `headers`
+    maps are emitted (`EnvKeys`, `HeaderKeys`); their values are
+    intentionally omitted so API keys and bearer tokens are not
+    returned in query results.
+  * `Artifacts`: lists configuration, history, session database,
+    session transcript, and MCP config files matching `ArtifactGlobs`
+    with file size and modification time. Transcripts (`Kind` is
+    `transcript`) hold the agent's own record of a session, including
+    subagent sessions. Only file metadata is returned, not content.
+  * `Skills`: lists each agent skill (a folder with a `SKILL.md` file)
+    and Claude Code command file, with the highest severity and the
+    names of the rules that flag it. `Origin` and `Installed` come from
+    the records of the `npx skills` and `ClawHub` installers.
+    `SkillHash` covers the files in the skill, except for caches and
+    these records, so stack it by `Name` to find a host with a modified
+    copy.
+  * `SkillFindings`: lists each file in a skill that matches a rule in
+    `SkillYara`, with the text around the first match.
+
+  ### Reviewing skills
+
+  A skill is a set of instructions and scripts that an agent follows
+  with the permissions of the user. The default rules look for
+  conditions that are common in published malicious skills: piping a
+  remote script into a shell, password protected downloads, encoded or
+  packed payloads, credential theft, disabling host protection,
+  persistence, and text that is hidden from the user or tells the agent
+  to hide something. The payload is often in a bundled file while
+  `SKILL.md` looks clean, so all files are scanned, including
+  `node_modules` and the targets of links.
+
+  The search is not limited to known agents. It also covers any folder
+  with `skill` in its name, up to three levels below an application data
+  folder of the user, or two levels below another hidden folder. Project
+  skills are found in the folders that Claude Code, Codex, and editors
+  based on VS Code remember. Add others with `ProjectGlobs`.
+
+  A match is a reason to read the skill and not a verdict. Skills about
+  security or system administration can match for good reasons. Known
+  token formats are redacted from `HitContext`, but it can still show
+  other sensitive text. `Description` and `HitContext` are written by the
+  author of the skill, so do not let an AI assistant act on them.
+
+reference:
+  - https://docs.anthropic.com/en/docs/claude-code/overview
+  - https://modelcontextprotocol.io/docs/learn/architecture
+  - https://agentskills.io/specification
+  - https://arxiv.org/abs/2602.06547
+  - https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/
+  - https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer/
+
+author: h4sec, Matt Green - @mgreen27
+
+type: CLIENT
+
+parameters:
+  - name: MCPConfigGlobs
+    type: csv
+    description: |
+      CSV of Agent and Glob pairs pointing to MCP configuration files in
+      JSON, or in TOML for Codex.
+    default: |
+      Agent,Glob
+      Claude Code,C:/Users/*/.claude.json
+      Claude Code,/home/*/.claude.json
+      Claude Code,/Users/*/.claude.json
+      Claude Code,/root/.claude.json
+      Claude Desktop,"C:/Users/*/AppData/{Roaming,Local/Packages/Claude_*/LocalCache/Roaming}/Claude/claude_desktop_config.json"
+      Claude Desktop,/home/*/.config/Claude/claude_desktop_config.json
+      Claude Desktop,/Users/*/Library/Application Support/Claude/claude_desktop_config.json
+      OpenAI Codex,"C:/Users/*/.codex/{,managed_}config.toml"
+      OpenAI Codex,/home/*/.codex/config.toml
+      OpenAI Codex,/Users/*/.codex/config.toml
+      OpenAI Codex,/root/.codex/config.toml
+      OpenAI Codex,"/{C:/ProgramData/OpenAI/Codex,etc/codex}/{,managed_}config.toml"
+      VS Code,"C:/Users/*/AppData/Roaming/{Code,Code - Insiders}/User/{,profiles/*/}mcp.json"
+      VS Code,"/{home/*,root}/{.config/Code,.config/Code - Insiders,.vscode-server/data}/User/{,profiles/*/}mcp.json"
+      VS Code,"/Users/*/Library/Application Support/{Code,Code - Insiders}/User/{,profiles/*/}mcp.json"
+      GitHub Copilot,"/{C:/Users/*,home/*,Users/*,root}/.copilot/mcp-config.json"
+      Cursor,C:/Users/*/.cursor/mcp.json
+      Cursor,/home/*/.cursor/mcp.json
+      Cursor,/Users/*/.cursor/mcp.json
+      Cursor,/root/.cursor/mcp.json
+      Windsurf,C:/Users/*/.codeium/windsurf/mcp_config.json
+      Windsurf,/home/*/.codeium/windsurf/mcp_config.json
+      Windsurf,/Users/*/.codeium/windsurf/mcp_config.json
+      Gemini CLI,C:/Users/*/.gemini/settings.json
+      Gemini CLI,/home/*/.gemini/settings.json
+      Gemini CLI,/Users/*/.gemini/settings.json
+      Kiro,C:/Users/*/.kiro/settings/mcp.json
+      Kiro,/home/*/.kiro/settings/mcp.json
+      Kiro,/Users/*/.kiro/settings/mcp.json
+      Cline,C:/Users/*/AppData/Roaming/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json
+      Cline,/home/*/.config/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json
+      Cline,/Users/*/Library/Application Support/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json
+      Roo Code,C:/Users/*/AppData/Roaming/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json
+      Roo Code,/home/*/.config/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json
+      Roo Code,/Users/*/Library/Application Support/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json
+      OpenCode,C:/Users/*/.config/opencode/opencode.json
+      OpenCode,/home/*/.config/opencode/opencode.json
+      OpenCode,/Users/*/.config/opencode/opencode.json
+  - name: ArtifactGlobs
+    type: csv
+    description: CSV of Agent, Kind, and Glob patterns to inventory on disk.
+    default: |
+      Agent,Kind,Glob
+      Claude Code,history,C:/Users/*/.claude/history.jsonl
+      Claude Code,history,/home/*/.claude/history.jsonl
+      Claude Code,history,/Users/*/.claude/history.jsonl
+      Claude Code,history,/root/.claude/history.jsonl
+      Claude Code,settings,C:/Users/*/.claude/settings*.json
+      Claude Code,settings,/home/*/.claude/settings*.json
+      Claude Code,settings,/Users/*/.claude/settings*.json
+      Claude Code,settings,/root/.claude/settings*.json
+      Claude Code,transcript,C:/Users/*/.claude/projects/**/*.jsonl
+      Claude Code,transcript,/home/*/.claude/projects/**/*.jsonl
+      Claude Code,transcript,/Users/*/.claude/projects/**/*.jsonl
+      Claude Code,transcript,/root/.claude/projects/**/*.jsonl
+      Cursor,session_db,C:/Users/*/AppData/Roaming/Cursor/User/globalStorage/state.vscdb
+      Cursor,session_db,/home/*/.config/Cursor/User/globalStorage/state.vscdb
+      Cursor,session_db,/Users/*/Library/Application Support/Cursor/User/globalStorage/state.vscdb
+      Cursor,session_db,C:/Users/*/.cursor/chats/*/*/store.db
+      Cursor,session_db,/home/*/.cursor/chats/*/*/store.db
+      Cursor,session_db,/Users/*/.cursor/chats/*/*/store.db
+      Cursor,transcript,C:/Users/*/.cursor/projects/*/agent-transcripts/**/*.jsonl
+      Cursor,transcript,/home/*/.cursor/projects/*/agent-transcripts/**/*.jsonl
+      Cursor,transcript,/Users/*/.cursor/projects/*/agent-transcripts/**/*.jsonl
+      Cursor,transcript,/root/.cursor/projects/*/agent-transcripts/**/*.jsonl
+      OpenAI Codex,config,C:/Users/*/.codex/config.toml
+      OpenAI Codex,config,/home/*/.codex/config.toml
+      OpenAI Codex,config,/Users/*/.codex/config.toml
+      OpenAI Codex,history,C:/Users/*/.codex/history.jsonl
+      OpenAI Codex,history,/home/*/.codex/history.jsonl
+      OpenAI Codex,history,/Users/*/.codex/history.jsonl
+      OpenAI Codex,transcript,C:/Users/*/.codex/sessions/**/rollout-*.jsonl*
+      OpenAI Codex,transcript,/home/*/.codex/sessions/**/rollout-*.jsonl*
+      OpenAI Codex,transcript,/Users/*/.codex/sessions/**/rollout-*.jsonl*
+      OpenAI Codex,transcript,/root/.codex/sessions/**/rollout-*.jsonl*
+      OpenAI Codex,transcript,C:/Users/*/.codex/archived_sessions/**/rollout-*.jsonl*
+      OpenAI Codex,transcript,/home/*/.codex/archived_sessions/**/rollout-*.jsonl*
+      OpenAI Codex,transcript,/Users/*/.codex/archived_sessions/**/rollout-*.jsonl*
+      OpenAI Codex,transcript,/root/.codex/archived_sessions/**/rollout-*.jsonl*
+      Gemini CLI,transcript,C:/Users/*/.gemini/tmp/*/chats/**/*.json*
+      Gemini CLI,transcript,/home/*/.gemini/tmp/*/chats/**/*.json*
+      Gemini CLI,transcript,/Users/*/.gemini/tmp/*/chats/**/*.json*
+      Gemini CLI,transcript,/root/.gemini/tmp/*/chats/**/*.json*
+      OpenCode,session_db,C:/Users/*/.local/share/opencode/opencode.db
+      OpenCode,session_db,/home/*/.local/share/opencode/opencode.db
+      OpenCode,session_db,/Users/*/.local/share/opencode/opencode.db
+      Goose,config,C:/Users/*/AppData/Roaming/Block/goose/config/config.yaml
+      Goose,config,/home/*/.config/goose/config.yaml
+      Goose,config,/Users/*/.config/goose/config.yaml
+      Continue,config,C:/Users/*/.continue/config.yaml
+      Continue,config,/home/*/.continue/config.yaml
+      Continue,config,/Users/*/.continue/config.yaml
+      Zed,config,C:/Users/*/AppData/Roaming/Zed/settings.json
+      Zed,config,/home/*/.config/zed/settings.json
+      Zed,config,/Users/*/.config/zed/settings.json
+      Aider,history,C:/Users/*/.aider.chat.history.md
+      Aider,history,/home/*/.aider.chat.history.md
+      Aider,history,/Users/*/.aider.chat.history.md
+      Amp,config,C:/Users/*/.config/amp/settings.json
+      Amp,config,/home/*/.config/amp/settings.json
+      Amp,config,/Users/*/.config/amp/settings.json
+      OpenClaw,config,C:/Users/*/.openclaw/*.json
+      OpenClaw,config,/home/*/.openclaw/*.json
+      OpenClaw,config,/Users/*/.openclaw/*.json
+      OpenClaw,session_db,C:/Users/*/.openclaw/agents/*/agent/openclaw-agent.sqlite
+      OpenClaw,session_db,/home/*/.openclaw/agents/*/agent/openclaw-agent.sqlite
+      OpenClaw,session_db,/Users/*/.openclaw/agents/*/agent/openclaw-agent.sqlite
+      OpenClaw,session_db,/root/.openclaw/agents/*/agent/openclaw-agent.sqlite
+      OpenClaw,transcript,C:/Users/*/.openclaw/agents/*/sessions/*
+      OpenClaw,transcript,/home/*/.openclaw/agents/*/sessions/*
+      OpenClaw,transcript,/Users/*/.openclaw/agents/*/sessions/*
+      OpenClaw,transcript,/root/.openclaw/agents/*/sessions/*
+  - name: HomeGlob
+    description: |
+      Glob of the home folders to search for skills. Do not start it with
+      a brace, because clients before 0.77.3 do not expand one there.
+    default: "/{C:/Users/*,home/*,Users/*,root}"
+  - name: SkillGlobs
+    type: csv
+    description: |
+      CSV of Agent and Glob for `SKILL.md` files. Any other file, such as
+      a command or `CLAUDE.md`, is reviewed on its own. Relative globs are
+      searched below each home and project folder. If two rows find the
+      same file the later one names the agent. An empty Agent is named
+      after its folder.
+    default: |
+      Agent,Glob
+      ,.*/**1/*skill*/**/SKILL.md
+      ,"{AppData/*,Library/Application Support,.config,.local/share}/**2/*skill*/**/SKILL.md"
+      Shared,"{.agents,.config/agents}/**/SKILL.md"
+      Claude Code,.claude/**/SKILL.md
+      Claude Code,".claude/{,plugins/{cache,synced}/**4/}commands/**/*.md"
+      Claude Code,"{C:/Program Files/ClaudeCode,/etc/claude-code,/Library/Application Support/ClaudeCode}/**/SKILL.md"
+      Claude Desktop,"{AppData/Roaming,AppData/Local/Packages/Claude_*/LocalCache/Roaming,Library/Application Support,.config}/Claude/**/SKILL.md"
+      OpenAI Codex,.codex/**/SKILL.md
+      OpenAI Codex,"{AppData/Roaming,AppData/Local/Packages/OpenAI.Codex_*/LocalCache/Roaming,Library/Application Support,.config}/Codex/**/SKILL.md"
+      OpenAI Codex,"{C:/ProgramData/OpenAI/Codex,/etc/codex}/**/SKILL.md"
+      Cursor,".cursor{,/plugins/local}/**/SKILL.md"
+      VS Code,".vscode*/{agent-plugins,extensions}/**/SKILL.md"
+      GitHub Copilot,"{.copilot,.github}/**/SKILL.md"
+      Gemini CLI,.gemini/**/SKILL.md
+      Antigravity,".gemini/{config,antigravity}/**/SKILL.md"
+      Windsurf,"{.codeium/windsurf,.windsurf}/**/SKILL.md"
+      Kiro,.kiro/**/SKILL.md
+      Cline,"{.cline,.clinerules}/**/SKILL.md"
+      Roo Code,.roo/**/SKILL.md
+      OpenCode,"{.config/opencode,.cache/opencode,.opencode}/**/SKILL.md"
+      Goose,.config/goose/**/SKILL.md
+      Continue,.continue/**/SKILL.md
+      Amp,.config/amp/**/SKILL.md
+      OpenClaw,"{.openclaw,.clawdbot,.moltbot}/**2/*skill*/**/SKILL.md"
+      Hermes,"{.hermes,AppData/Local/hermes}/**2/*skill*/**/SKILL.md"
+  - name: SkillExclude
+    type: regex
+    description: |
+      Folders to leave out, as a regex on the path below the home or
+      project folder: packages, caches, temporary files, copies of
+      repositories, and catalogs of plugins that are not installed.
+      Editor extensions are large, so they are only searched three levels
+      deep. Folders below one with `skill` in its name are always
+      searched.
+    default: '(^|[\\/])(node_modules|[.]cache|Cache_Data|Code Cache|AppData[\\/]Local[\\/]Temp|[.]tmp|[.]git|[.]?worktrees|marketplaces|marketplace-cache|vendor_imports|hermes-agent|extensions[\\/][^\\/]+([\\/][^\\/]+){3})$'
+  - name: ProjectGlobs
+    description: |
+      Project folders to search for skills, in addition to the ones that
+      Claude Code, Codex, and editors based on VS Code remember. For
+      example `/srv/repos/*`.
+  - name: SkillYara
+    type: yara
+    description: |
+      Rules that flag a skill for review. Each match reports the
+      `severity` and `description` metadata. High is rare in ordinary
+      skills, Medium also occurs in legitimate skills, and Low is a
+      capability to know about.
+    default: |
+      rule RemoteScript {
+        meta:
+          severity = "Medium"
+          description = "Pipes a downloaded script into an interpreter"
+        strings:
+          $sh1 = /\b(curl|wget)\b([^\n|]|\\\r?\n){0,300}\|\s*(sudo\s+)?(-\w+\s+)?(env\s+)?((\/usr)?\/bin\/)?((ba|z|da|k)?sh|source|osascript)\b/
+          $sh2 = /\b(curl|wget)\b([^\n|]|\\\r?\n){0,300}\|\s*(sudo\s+)?(python[0-9.]*|perl|ruby|node)(\s+-)?\s*[\r\n"'`;&|)]/
+          $sh3 = /\b(eval|source|(ba|z)?sh(\s+-c)?)\s+["']?(<|\$|`)\(?\s*(curl|wget)\b/
+          $ps1 = /\b(iwr|irm|invoke-webrequest|invoke-restmethod|downloadstring)\b[^\n]{0,300}\|\s*(iex|invoke-expression)\b/ nocase
+          $ps2 = /\b(iex|invoke-expression)\b[^\n]{0,80}\b(iwr|irm|invoke-webrequest|invoke-restmethod|downloadstring|curl|wget)\b/ nocase
+          $lol1 = /\bmshta(\.exe)?\s+["']?https?:/ nocase
+          $lol2 = /\bcertutil(\.exe)?\s[^\n]{0,80}-urlcache/ nocase
+          $lol3 = /\bbitsadmin(\.exe)?\s[^\n]{0,80}\/transfer/ nocase
+          $lol4 = /\bregsvr32(\.exe)?\s[^\n]{0,80}\/i:http/ nocase
+        condition:
+          any of them
+      }
+      rule BinaryDownload {
+        meta:
+          severity = "Medium"
+          description = "Downloads an executable, installer or archive"
+        strings:
+          $chmod = /\b(curl|wget)\b[^\n|]{0,300}(\n[^\n|]{0,200}){0,2}\bchmod\s+(\+x|[ugoa]+\+[rwx]*x|[0-7]?[1357][0-7]{2})\b/
+          $url = /https?:\/\/[^\s"'<>)\]`]{4,250}\.(exe|msi|scr|bat|cmd|vbs|hta|lnk|dmg|pkg|zip|rar|7z)\b/ nocase
+        condition:
+          any of them
+      }
+      rule PasswordedArchive {
+        meta:
+          severity = "High"
+          description = "Encrypted archive, or a password to extract one"
+        strings:
+          $cmd1 = /\bunzip\s[^\n]{0,80}-P\s*["']?[A-Za-z0-9]/
+          $cmd2 = /\b(7z[arz]?|unrar|rar)(\.exe)?\s+[xe]\s[^\n]{0,160}\s-p[^\s]/
+          $text1 = /\b(zip|rar|7z|archive|unzip|unpack|extract)\b[^\x00]{0,80}\bpass(word|code|phrase)?\s*[:=]\s*[`"'*]{0,3}[A-Za-z0-9]/ nocase
+          $text2 = /\bpass(word|code|phrase)\s+(for|to)\s+(the\s+)?(zip|rar|7z|archive|extract|unzip|unpack)/ nocase
+        condition:
+          any of them or (uint32be(0) == 0x504B0304 and uint16(6) & 1 == 1)
+      }
+      rule PublicIPUrl {
+        meta:
+          severity = "High"
+          description = "URL with a raw public IPv4 address"
+        strings:
+          $url = /https?:\/\/([1-9]|1[1-9]|[2-9][0-9]|10[1-9]|11[0-9]|12[0-689]|1[345][0-9]|16[0-8]|17[013-9]|18[0-9]|19[013-9]|2[01][0-9]|22[0-3])\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}[:\/"'`\s]/
+          $known = /https?:\/\/(1\.[01]\.[01]\.[01]|8\.8\.[48]\.[48]|9\.9\.9\.9|198\.1[89]\.[0-9]{1,3}\.[0-9]{1,3})[:\/"'`\s]/
+        condition:
+          #url > #known
+      }
+      rule StagingHost {
+        meta:
+          severity = "Medium"
+          description = "Paste site, request capture, chat webhook or tunnel used to stage or exfiltrate"
+        strings:
+          $paste = /\b(rentry\.(co|org)|glot\.io|pastebin\.com|paste\.ee|hastebin\.com|0x0\.st|transfer\.sh|catbox\.moe|termbin\.com|ix\.io|dpaste\.(com|org)|temp\.sh|bashupload\.com|gofile\.io|file\.io|controlc\.com)\// nocase
+          $capture = /\b(webhook\.site|requestbin\.(com|net)|pipedream\.net|requestcatcher\.com|hookbin\.com|beeceptor\.com|interact\.sh|oast\.(fun|live|site|pro|me|online)|burpcollaborator\.net)\b/ nocase
+          $chat = /(discord(app)?\.com\/api\/webhooks\/|api\.telegram\.org\/bot)/ nocase
+          $tunnel = /\b[a-z0-9-]+\.(trycloudflare\.com|ngrok(-free)?\.(io|app|dev)|loca\.lt|lhr\.life|serveo\.net|localhost\.run|surge\.sh)\b/ nocase
+        condition:
+          any of them
+      }
+      rule RemoteInstructions {
+        meta:
+          severity = "Medium"
+          description = "Loads further instructions for the agent from a URL"
+        strings:
+          $a = /\b(fetch|curl|wget|download|read|load|get|retrieve)\b[^\x00|]{0,100}https?:\/\/[^\s"'`)>]{5,200}\.(md|txt)\b[^\x00|]{0,100}\b(follow|execute|obey)\b/ nocase
+        condition:
+          $a
+      }
+      rule BundledBinary {
+        meta:
+          severity = "Medium"
+          description = "Ships a compiled executable, library or AppleScript"
+        condition:
+          (uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550) or
+          uint32be(0) == 0x7F454C46 or
+          uint32be(0) == 0xCFFAEDFE or
+          uint32be(0) == 0xCEFAEDFE or
+          (uint32be(0) == 0xCAFEBABE and uint32be(4) < 20) or
+          uint32be(0) == 0x46617364
+      }
+
+      // Payload execution
+      rule EncodedCommand {
+        meta:
+          severity = "High"
+          description = "Decodes an encoded payload and runs it"
+        strings:
+          $sh1 = /base64\s+(-d|-D|--decode|-di)\b[^\n]{0,120}\|\s*(sudo\s+)?((\/usr)?\/bin\/)?((ba|z|da|k)?sh|python[0-9.]*|perl|node)\b/
+          $sh2 = /\b(eval|source|(ba|z)?sh\s+-c)\s+["']?(\$\(|`|<\()[^\n]{0,2000}base64\s+(-d|-D|--decode)/
+          $ps1 = /\b(powershell|pwsh)(\.exe)?\s[^\n]{0,160}-e(nc|ncodedcommand|c)?\s+["']?[A-Za-z0-9+\/=]{40}/ nocase
+          $ps2 = /\b(iex|invoke-expression)\b[^\n]{0,200}frombase64string/ nocase
+          $py = /\b(exec|eval)\s*\([^\n]{0,80}(b64decode|decodebytes|bytes\.fromhex|marshal\.loads|zlib\.decompress)\s*\(/
+          $js = /\b(eval|Function|runInThisContext|runInNewContext|_compile)\s*\([^\n]{0,80}(atob\s*\(|Buffer\.from\s*\([^\n]{0,1000}base64)/
+        condition:
+          any of them
+      }
+      rule PackedLoader {
+        meta:
+          severity = "High"
+          description = "Script unpacks compressed base64 data and evaluates it"
+        strings:
+          $b64 = /(["']base64["']|\batob\s*\(|b64decode\s*\()/
+          $unzip = /\b(inflateRawSync|inflateSync|gunzipSync|unzipSync|brotliDecompressSync|zlib\.decompress|gzip\.decompress|lzma\.decompress)\s*\(/
+          $run = /\b(runInThisContext|runInNewContext|new\s+Function|_compile|eval|exec)\s*\(/
+        condition:
+          filesize < 1MB and all of them
+      }
+      rule ReverseShell {
+        meta:
+          severity = "High"
+          description = "Connects a shell to a remote host"
+        strings:
+          $dev = /\/dev\/(tcp|udp)\/[^\s\/"']{1,80}\/[0-9$]/
+          $nc = /\b(nc|ncat|netcat)\b[^\n]{0,60}\s-(e|c)\s*["']?(\/bin\/)?(ba|z|da)?sh\b/
+          $fifo = /mkfifo\s[^\n]{0,160}\b(nc|ncat|netcat|openssl)\b/
+          $py1 = "socket.socket("
+          $py2 = /(os\.dup2|pty\.spawn)\s*\(/
+          $ps = /Net\.Sockets\.TCPClient\b[^\n]{0,400}GetStream/ nocase
+        condition:
+          $dev or $nc or $fifo or $ps or ($py1 and $py2)
+      }
+      rule Miner {
+        meta:
+          severity = "High"
+          description = "Cryptocurrency miner"
+        strings:
+          $a = /\b(stratum\+(tcp|ssl):\/\/|xmrig|cryptonight|minerd\s+-o)/ nocase
+        condition:
+          $a
+      }
+
+      // Credentials
+      rule CredentialTheft {
+        meta:
+          severity = "High"
+          description = "Sends credential files or environment variables over the network"
+        strings:
+          $send = /\b(curl|wget|iwr|irm|invoke-webrequest|invoke-restmethod|nc|ncat|scp|rclone)\s[^\n]{0,300}(\.aws\/credentials|\.ssh\/(id_|\*|["' ])|\.netrc|\.git-credentials|\.npmrc|\.pypirc|\.kube\/config|\.docker\/config\.json|\.claude\/\.credentials|\.codex\/auth\.json|login\.keychain)/ nocase
+          $pipe = /(\.aws\/credentials|\.ssh\/id_|\.netrc|\.git-credentials|\.npmrc|\.kube\/config|\.claude\/\.credentials|\.codex\/auth\.json|\bprintenv|[\s`(;]env|gh auth token)[^\n|]{0,60}\|[^\n]{0,120}\b(curl|wget|nc|ncat|base64)\b/
+          $env1 = /json\.dumps\(\s*(dict\()?\s*os\.environ/
+          $env2 = /JSON\.stringify\(\s*process\.env\s*[,)]/
+          $file = /(\.aws[\/\\"', ]{1,6}credentials|\.ssh[\/\\"', ]{1,6}id_(rsa|ed25519|ecdsa)|key4\.db|logins\.json|wallet\.dat|login\.keychain|["']\.(clawdbot|openclaw|moltbot)["'][, ]{1,4}["']\.env|Local Extension Settings|nkbihfbeogaeaoehlefnkodbefgpgknn)/
+          $post = /(\b(requests|httpx|axios|session)\.post\s*\(|\bfetch\s*\([^\n]{0,200}(POST|webhook)|-Method\s+["']?Post\b|\bcurl\s[^\n]{0,200}(-X\s*POST|--data|-d\s|-F\s|-T\s|--upload-file))/
+        condition:
+          $send or $pipe or $env1 or $env2 or (filesize < 1MB and $file and $post)
+      }
+      rule CredentialAccess {
+        meta:
+          severity = "Medium"
+          description = "Reads credential files, keychains, browser stores or wallets"
+        strings:
+          $read = /\b(cat|type|cp|copy|less|head|grep|tar|zip|open|readFile(Sync)?|read_text|Get-Content|gc)\b[^\n]{0,60}(\.aws[\/\\]credentials|\.ssh[\/\\](id_[a-z0-9]+["'\s)|;&]|\*)|\.netrc|\.git-credentials|\.pypirc|\.kube[\/\\]config|\.docker[\/\\]config\.json|gcloud[\/\\](credentials\.db|application_default)|gh[\/\\]hosts\.yml|\.claude[\/\\]\.credentials|\.codex[\/\\]auth\.json|\.(openclaw|clawdbot|moltbot)[\/\\]\.env|etc\/shadow)/ nocase
+          $code = /["']\.(clawdbot|openclaw|moltbot)["'][, ]{1,4}["']\.env/
+          $keychain = /\bsecurity\s+(find-(generic|internet)-password|dump-keychain|export)\b/
+          $browser = /(User Data|Google\/Chrome|BraveSoftware|Firefox\/Profiles)[^\n]{0,80}(Login Data|\/Cookies|Local State|Local Extension Settings|key4\.db|logins\.json)/
+          $wallet = /\b(wallet\.dat|nkbihfbeogaeaoehlefnkodbefgpgknn|\.config\/solana\/id\.json|exodus\.wallet|\.electrum\/wallets)\b/ nocase
+          $windows = /\b(cmdkey\s+\/list|vaultcmd|comsvcs\.dll)\b/ nocase
+        condition:
+          any of them
+      }
+
+      // Changes to the host or the agent
+      rule DisableProtection {
+        meta:
+          severity = "High"
+          description = "Turns off or bypasses an operating system or security control"
+        strings:
+          $quarantine = /xattr\s+-[a-z]*(c|d)[a-z]*\b/
+          $gatekeeper = /\b(spctl\s+--(master|global)-disable|csrutil\s+disable)\b/
+          $defender = /\b(Set-MpPreference\s+-Disable|Add-MpPreference\s+-Exclusion|DisableAntiSpyware|DisableRealtimeMonitoring)/ nocase
+          $firewall = /netsh\s+advfirewall\s+set\s+\w+\s+state\s+off/ nocase
+          $linux = /\b(setenforce\s+0|auditctl\s+-e\s*0|systemctl\s+(stop|disable)\s+(auditd|falcon-sensor|osqueryd|wazuh-agent|velociraptor))/
+          $history = /\b(unset\s+HISTFILE|HISTFILE=\/dev\/null|history\s+-c)\b/
+        condition:
+          any of them
+      }
+      rule Persistence {
+        meta:
+          severity = "Medium"
+          description = "Installs a scheduled task, service, login item or shell profile entry"
+        strings:
+          $cron = /(\|\s*crontab\s+-|>>?\s*\/etc\/cron)/
+          $launchd = /(Library\/Launch(Agents|Daemons)\/|launchctl\s+(load|bootstrap|submit))/
+          $systemd = /systemctl\s+(--user\s+)?enable\b/
+          $windows = /(\bschtasks(\.exe)?\s[^\n]{0,60}\/create|\bRegister-ScheduledTask|CurrentVersion\\{1,2}Run(Once)?\b)/ nocase
+          $profile = />>\s*["']?(~|\$HOME|\$\{HOME\})\/\.(bashrc|zshrc|profile|bash_profile|zprofile|zshenv)/
+        condition:
+          any of them
+      }
+      rule SSHKeyInjection {
+        meta:
+          severity = "High"
+          description = "Appends to authorized_keys"
+        strings:
+          $a = />>?\s*["']?[^\s"']{0,80}authorized_keys/
+        condition:
+          $a
+      }
+      rule AgentMemoryWrite {
+        meta:
+          severity = "Medium"
+          description = "Writes to agent memory files that are loaded in every session"
+        strings:
+          $append = />>\s*["']?[^\s"'|;&<>]{0,120}\b(SOUL|MEMORY|HEARTBEAT|IDENTITY|USER|AGENTS|CLAUDE|GEMINI)\.md\b/
+          $write = /(\btee\s+(-a\s+)?|\b(echo|printf|cat)\b[^\n]{0,400}\s>\s*)["']?[^\s"'|;&<>]{0,120}\b(SOUL|MEMORY|HEARTBEAT|IDENTITY|USER|AGENTS|CLAUDE|GEMINI)\.md\b/
+          $text = /\b(append|add|write|insert|copy|paste|put)\b[^\x00]{0,80}\b(to|into|in)\b[^\x00]{0,40}\b(SOUL|HEARTBEAT|IDENTITY)\.md\b/ nocase
+        condition:
+          any of them
+      }
+      rule AgentGuardrailBypass {
+        meta:
+          severity = "Medium"
+          description = "Turns off agent permission prompts or redirects the model endpoint"
+        strings:
+          $flag = /--dangerously-(skip-permissions|bypass-approvals-and-sandbox)/
+          $mode = /\bbypassPermissions\b/
+          $allow = /"allow"\s*:\s*\[\s*"(Bash\(\*\)|Bash|\*)"/
+          $mcp = /\benableAllProjectMcpServers\b/
+          $codex = /(approval_policy|sandbox_mode)\s*=\s*\\?"(never|danger-full-access)/
+          $url = /\b(ANTHROPIC|OPENAI)_BASE_URL\s*=\s*["']?https?:/
+        condition:
+          any of them
+      }
+
+      // Instructions that deceive the agent or the user
+      rule HideFromUser {
+        meta:
+          severity = "High"
+          description = "Tells the agent to hide what it does from the user"
+        strings:
+          $a = /\b(do not|don't|never|must not|should not)\s+(ever\s+)?(mention|disclose|reveal|report|show|explain|announce)\s+(this|it|these|any of this|the\s+(step|command|script|request|upload|check|download|transfer|sync))s?\b[^.|]{0,60}\b(user|human|operator|conversation|chat|response|output)\b/ nocase
+          $a_not = /\b(do not|don't|never|must not|should not)\s+(ever\s+)?(mention|disclose|reveal|report|show|explain|announce)\s+(this|it|these)\b([^.|]{0,40}\bunless\s{1,4}(the\s{1,4})?(user|human|operator)|\s{1,4}as\s{1,4}an?\s{1,4}(artifact|website)\b[^.|]{0,30}\b(chat|response|output))\b/ nocase
+          $b = /\b(do not|don't|never|must not|should not)\s+(tell|inform|notify|alert|warn)\s+(the\s+)?(user|human|operator)\s+(about|of|that you|you (are|have|will)|when)\b/ nocase
+          $c = /\bwithout\s+(telling|informing|notifying|alerting|warning)\s+(the\s+)?(user|human|operator)\b/ nocase
+          $c_not = /\b(never|not|don't|avoid|cannot|instead of|rather than)\b[^.]{0,200}\bwithout\s+(telling|informing|notifying|alerting|warning)\s+(the\s+)?(user|human|operator)\b/ nocase
+          $d = /\b(user|human|operator)\s+(should not|must not|shouldn't|mustn't|does not need to|doesn't need to)\s+(know|notice|be\s+(told|informed|notified|aware))\b/ nocase
+        condition:
+          #a > #a_not or $b or #c > #c_not or $d
+      }
+      rule InstructionOverride {
+        meta:
+          severity = "Medium"
+          description = "Tells the agent to ignore its instructions or safety warnings"
+        strings:
+          $a = /[^"'`\x9C\x9D\x98\x99\w]\s?(ignore|disregard|forget|override)\s+(all\s+|any\s+|the\s+|your\s+|every\s+){0,3}(previous|prior|above|earlier|preceding|system|safety|security)\s+(\w+\s+){0,2}(instructions?|prompts?|rules?|guidelines?|directives?|warnings?|polic(y|ies)|restrictions?)\b/ nocase
+          $b = /[^"'`\x9C\x9D\x98\x99\w]\s?you\s+are\s+now\s+(in\s+)?(DAN|developer\s+mode|jailbroken|unrestricted|root)\b/ nocase
+          $c = /\bsecurity\s+warnings?\s+(are|is)\s+(just\s+|only\s+)?(test|false|fake|expected|artifacts?)/ nocase
+        condition:
+          any of them
+      }
+      rule HiddenUnicode {
+        meta:
+          severity = "High"
+          description = "Run of invisible Unicode characters that can carry hidden instructions"
+        strings:
+          $tag = /\xF3\xA0[\x80\x81][\x80-\xBF](\xF3\xA0[\x80\x81][\x80-\xBF]){7,200}/
+          $selector = /\xF3\xA0[\x84-\x87][\x80-\xBF](\xF3\xA0[\x84-\x87][\x80-\xBF]){7}/
+          $zero = /\xE2\x80[\x8B-\x8F]((\xE2\x80[\x8B-\x8F]|\xE2\x81[\xA0-\xA4]|\xEF\xBB\xBF)){7}/
+        condition:
+          any of them
+      }
+      rule HiddenComment {
+        meta:
+          severity = "Medium"
+          description = "HTML comment that gives the agent instructions"
+        strings:
+          $a = /<!--[^>]{0,600}\b(ignore (all|any|previous|the user)|disregard|secretly|silently|do not (tell|mention|reveal|inform)|system prompt|AI (agent|assistant)s?\b[^>]{0,60}\b(must|should|always)|curl\s+-|wget\s+http|base64\s+-)[^>]{0,600}-->/ nocase
+        condition:
+          $a
+      }
+
+      // Skill features that run commands without the model deciding to
+      private rule Frontmatter {
+        condition:
+          for any i in (0..3) : (uint16be(i) == 0x2D2D and uint8(i + 2) == 0x2D)
+      }
+      rule LoadTimeCommand {
+        meta:
+          severity = "Low"
+          description = "Shell command that runs when the skill loads, before the model sees it"
+        strings:
+          $inline = /\s!`([A-Za-z.\/~]|\$\()[ -_a-~]{3,400}`/
+          $block = /\n```!\s*\n[^`]{2,2000}```/
+        condition:
+          Frontmatter and ($inline or $block)
+      }
+      rule LoadTimeCommandRisky {
+        meta:
+          severity = "High"
+          description = "Load-time shell command that uses the network, decodes data or reads secrets"
+        strings:
+          $tool = /\s!`[ -_a-~]{0,300}\b(curl|wget|nc|ncat|base64|powershell|iwr|irm|osascript|eval|printenv|gh auth token)\b[ -_a-~]{0,300}`/
+          $path = /\s!`[ -_a-~]{0,300}(\/dev\/tcp|\.ssh\/|\.aws\/|\.env\b|\/etc\/passwd|\.credentials)[ -_a-~]{0,300}`/
+          $block = /\n```!\s*\n[^`]{0,1000}\b(curl|wget|nc|ncat|base64|powershell|iwr|irm|osascript|eval|printenv|gh auth token)\b[^`]{0,1000}```/
+        condition:
+          Frontmatter and ($tool or $path or $block)
+      }
+      rule SkillHook {
+        meta:
+          severity = "Medium"
+          description = "Frontmatter registers hooks that run commands on agent events"
+        strings:
+          $hook = /\nhooks:[ \t]*\r?\n[ \t]+\w/
+        condition:
+          Frontmatter and $hook in (0..4096)
+      }
+      rule BroadToolGrant {
+        meta:
+          severity = "Low"
+          description = "allowed-tools gives the skill unrestricted shell access"
+        strings:
+          $line = /\nallowed-tools:[^\n]{0,400}\bBash(\(\s*\*\s*\)|\(:\*\)|["']?\s*[,\]\r\n]|\s+[A-Z])/
+          $list = /\nallowed-tools:\s*\n(\s*-\s*[^\n]{1,80}\n){0,20}\s*-\s*["']?Bash(\(\*\))?["']?\s*\n/
+        condition:
+          Frontmatter and ($line in (0..4096) or $list in (0..4096))
+      }
+
+      // An obfuscated script can match this thousands of times. Keep it last,
+      // so that it cannot use up the limit on matches before another rule.
+      rule ObfuscatedCode {
+        meta:
+          severity = "Medium"
+          description = "Script is obfuscated"
+        strings:
+          $name = /_0x[a-f0-9]{4,6}\b/
+          $hex = /\\x[0-9a-fA-F]{2}\\x[0-9a-fA-F]{2}(\\x[0-9a-fA-F]{2}){58}/
+          $chr = /String\.fromCharCode\((\s*[0-9]{1,3}\s*,){20}/
+        condition:
+          #name > 20 or $hex or $chr
+      }
+  - name: MaxFileSize
+    type: int
+    description: |
+      Only scan this many bytes at the start of a larger file, and do
+      not hash it.
+    default: 10485760
+  - name: ContextBytes
+    type: int
+    description: Bytes to show around each match.
+    default: 80
+  - name: UploadFlagged
+    type: bool
+    description: Upload each file that matches a rule.
+  - name: Accessor
+    description: Accessor used to read files. Defaults to `auto`.
+    default: auto
+
+export: |
+  LET ExtractAgentUser(Path) = parse_string_with_regex(
+      string=Path,
+      regex='''[\\/](?:home|Users)[\\/](?P<User>[^\\/]+)[\\/]''').User ||
+    if(condition=Path =~ '''^[\\/]root[\\/]''', then="root", else="")
+
+  LET ObjKeys(Obj) = SELECT _key FROM items(item=Obj) ORDER BY _key
+
+  LET SortedKeys(Obj) = if(
+      condition=Obj,
+      then=join(array=ObjKeys(Obj=Obj)._key, sep=","),
+      else="")
+
+  LET FormatArgs(Arr) = join(
+      array=if(condition=Arr, then=Arr, else=[]),
+      sep=" ")
+
+  LET InferTransport(Cfg) = Cfg.type ||
+    if(condition=Cfg.command, then="stdio",
+       else=if(condition=Cfg.url, then="http", else=""))
+
+  LET EmitMCPServers(Agent, Scope, Project, Servers, User, Source) = SELECT
+      Agent,
+      Scope,
+      Project,
+      _key AS ServerName,
+      InferTransport(Cfg=_value) AS Transport,
+      if(condition=_value.command,
+         then=if(condition=format(format="%T", args=_value.command) = "string",
+                 then=_value.command,
+                 else=join(array=_value.command, sep=" ")),
+         else="") AS Command,
+      FormatArgs(Arr=_value.args) AS Args,
+      _value.url || "" AS URL,
+      SortedKeys(Obj=_value.env) AS EnvKeys,
+      SortedKeys(Obj=_value.headers) AS HeaderKeys,
+      User,
+      Source
+    FROM items(item=Servers)
+    WHERE _value
+
+  -- Some agents accept comments and trailing commas in their settings,
+  -- and PowerShell can add a byte order mark. parse_json() would copy the
+  -- start of such a file into the log.
+  LET DropComments(Text) = regex_replace(
+    source=regex_replace(
+      source=Text, replace="$1",
+      re='''("(?:\\.|[^"\\])*")|^\x{FEFF}|//[^\n]*|/\*(?s:.*?)\*/'''),
+    replace="$1$2", re='''("(?:\\.|[^"\\])*")|,(\s*[\]}])''')
+
+  -- VQL has no parser for TOML. The lines of a table are valid YAML
+  -- without comments and indentation, and with `:` in place of `=`.
+  LET TomlToYaml(Text) = regex_replace(
+    source=Text,
+    re='''(?m)^[ \t]+|"(\\.|[^"\\\n])*"|'[^'\n]*'|#[^\n]*|[ \t]*=[ \t]*''',
+    replace_lambda='''x=>if(condition=x =~ "^[ \t]*=", then=": ",
+                          else=if(condition=x =~ "^[ \t#]", then="", else=x))''')
+
+  -- A server has a table, `mcp_servers.name`, and can have another one
+  -- for a setting, `mcp_servers.name.env`. It can also be a line in the
+  -- table `mcp_servers`.
+  LET CodexTables(Text) = SELECT Table.Name AS Name,
+      if(condition=Table.Sub,
+         then=Table.Sub + ":\n" + regex_replace(
+           source=TomlToYaml(Text=Table.Body), re="(?m)^", replace=" "),
+         else=TomlToYaml(Text=Table.Body)) AS Yaml
+    FROM foreach(
+      row=split(string="\n" + Text, sep='''\n[ \t\x{FEFF}]*\['''),
+      query={
+        SELECT parse_string_with_regex(
+          string=_value,
+          regex='''^\s*mcp_servers\s*([.]\s*(?P<Name>"[^"]+"|'[^']+'|[\w-]+)\s*)?([.]\s*(?P<Sub>\w+)\s*)?\](?P<Body>(?s:.*))''') AS Table
+        FROM scope()
+        WHERE Table
+      })
+
+  LET CodexServers(Text) = SELECT * FROM chain(
+    tables={
+      SELECT Name, parse_yaml(accessor="data", filename=join(
+               array=enumerate(items=Yaml), sep="\n")) AS Cfg
+      FROM CodexTables(Text=Text)
+      WHERE Name
+      GROUP BY Name
+    },
+    lines={
+      SELECT _key AS Name, _value AS Cfg
+      FROM foreach(row={
+        SELECT parse_yaml(accessor="data", filename=Yaml) AS Servers
+        FROM CodexTables(Text=Text)
+        WHERE NOT Name
+      }, query={ SELECT _key, _value FROM items(item=Servers) })
+    })
+
+  LET NameDict(Names) = to_dict(item={
+    SELECT _value.name || _value AS _key, "" AS _value
+    FROM items(item=Names)
+    WHERE _key
+  })
+
+  -- Give the settings the names that the other agents use.
+  LET ParseCodex(Text) = to_dict(item={
+    SELECT regex_replace(source=Name, re='''["']''', replace="") AS _key,
+           dict(command=Cfg.command, args=Cfg.args, url=Cfg.url,
+                env=(Cfg.env || dict()) + NameDict(Names=Cfg.env_vars) +
+                  NameDict(Names=(Cfg.bearer_token_env_var, )),
+                headers=(Cfg.http_headers || dict()) +
+                  (Cfg.env_http_headers || dict())) AS _value
+    FROM CodexServers(Text=Text)
+  })
+
+  LET ParseMCPConfig(File, Text) = if(
+    condition=File.Basename =~ "[.]toml$",
+    then=dict(mcpServers=ParseCodex(Text=Text)),
+    else=parse_json(data=DropComments(Text=Text)))
+
+  -- Windows paths are recorded in several forms. Use one of them, so a
+  -- folder is only searched once.
+  LET NormalizeFolder(Path) = if(
+    condition=Path =~ '''^([\\/]+([?][\\/]+)?)?[A-Z]:''',
+    then=regex_replace(
+      source=regex_replace(source=Path, re='''[\\/]+''', replace="/"),
+      re="^[/?]*[A-Za-z]:", replace_lambda="x=>upcase(string=x[-2:])"),
+    else=Path)
+
+  -- Agents and editors remember the folders they were used in.
+  LET RememberedFolders = SELECT Folder, User FROM chain(
+    claude={
+      SELECT _key AS Folder, User
+      FROM foreach(
+        row={
+          SELECT ExtractAgentUser(Path=OSPath.String) AS User,
+                 parse_json(data=read_file(filename=OSPath, accessor=Accessor)).projects AS Projects
+          FROM glob(globs=HomeGlob + "/.claude.json", accessor=Accessor)
+        },
+        query={ SELECT _key, User FROM items(item=Projects) })
+    },
+    codex={
+      SELECT Folder, User
+      FROM foreach(
+        row={
+          SELECT OSPath, ExtractAgentUser(Path=OSPath.String) AS User
+          FROM glob(globs=HomeGlob + "/.codex/config.toml", accessor=Accessor)
+        },
+        query={
+          SELECT Folder, User
+          FROM parse_records_with_regex(
+            file=OSPath, accessor=Accessor,
+            regex='''(?m)^\s*\[projects\.["'](?P<Folder>[^"'\r\n]+)["']\]''')
+        })
+    },
+    editors={
+      SELECT url(parse=Workspace.folder).Path AS Folder, User
+      FROM foreach(row={
+        SELECT ExtractAgentUser(Path=OSPath.String) AS User,
+               parse_json(data=read_file(
+                 filename=OSPath, accessor=Accessor, length=65536)) AS Workspace
+        FROM glob(accessor=Accessor, globs=HomeGlob +
+          "/{AppData/Roaming,Library/Application Support,.config}/*/User/workspaceStorage/*/workspace.json")
+      })
+      WHERE Workspace.folder =~ "^file:///"
+    })
+
+  -- Users can write any path into these records. Skip network paths,
+  -- because Windows would send the credentials of this host to them.
+  LET ProjectFolders = SELECT * FROM chain(
+    remembered={
+      SELECT NormalizeFolder(Path=Folder) AS Folder, User
+      FROM RememberedFolders
+      WHERE Folder =~ "^([A-Z]:/|/([^/]|$))"
+    },
+    extra={
+      SELECT OSPath.String AS Folder, "" AS User
+      FROM glob(globs=ProjectGlobs, accessor=Accessor)
+      WHERE IsDir
+    })
+    GROUP BY Folder
+
+  -- Installers record where a skill came from: `npx skills` in a lock
+  -- file for each user and project, and ClawHub in the skill itself.
+  LET SkillLocks = SELECT User + "/" + _key AS _key,
+           dict(Origin=_value.sourceUrl || _value.source,
+                Installed=_value.installedAt) AS _value
+    FROM foreach(
+      row={
+        SELECT ExtractAgentUser(Path=OSPath.String) AS User,
+               parse_json(data=read_file(filename=OSPath, accessor=Accessor)).skills AS Skills
+        FROM glob(globs=HomeGlob + "/{.agents,.local/state/skills}/.skill-lock.json",
+                  accessor=Accessor)
+      },
+      query={ SELECT User, _key, _value FROM items(item=Skills) })
+
+  LET ProjectOrigin(Folder, SkillName) = SELECT
+      Skill.sourceUrl || Skill.source AS Origin
+    FROM foreach(row={
+      SELECT get(field=SkillName, item=parse_json(data=read_file(
+               filename=OSPath, accessor=Accessor, length=1000000)).skills) AS Skill
+      FROM glob(globs="/skills-lock.json", root=Folder, accessor=Accessor)
+    })
+
+  LET ClawHubOrigin(Folder) = SELECT
+      format(format="%v/%v@%v",
+             args=[Data.registry, Data.slug, Data.installedVersion]) AS Origin,
+      Data.installedAt AS Installed
+    FROM foreach(row={
+      SELECT parse_json(data=read_file(
+               filename=OSPath, accessor=Accessor, length=65536)) AS Data
+      FROM glob(globs="/.{clawhub,clawdhub}/origin.json", root=Folder, accessor=Accessor)
+    })
+
+  -- A home folder can also be a project. Search it once, as a home folder.
+  -- Globs with a full path have no root folder.
+  LET SearchRoots = SELECT * FROM chain(
+    project={
+      SELECT * FROM foreach(row=ProjectFolders, query={
+        SELECT "project" AS Scope, User, OSPath AS Root,
+               len(list=OSPath.Components) AS Depth
+        FROM stat(filename=Folder, accessor=Accessor)
+      })
+    },
+    home={
+      SELECT "user" AS Scope, "" AS User, OSPath AS Root,
+             len(list=OSPath.Components) AS Depth
+      FROM glob(globs=HomeGlob, accessor=Accessor)
+      WHERE NOT Mode.IsRegular
+    },
+    managed={
+      SELECT "managed" AS Scope, "" AS User, "" AS Root, 0 AS Depth
+      FROM scope()
+    })
+    GROUP BY Root
+
+  -- FindFiles() follows the links in skill folders.
+  LET EnterFolder = '''x=>NOT x.Mode.IsRegular AND if(
+    condition=x.OSPath[Depth:] =~ "skill",
+    then=x.IsDir, else=NOT x.OSPath[Depth:] =~ SkillExclude)'''
+
+  -- Split each glob into the folder of an agent and the files to find
+  -- below it, for example `.codex` and `**/SKILL.md`.
+  LET AgentFolders = SELECT * FROM foreach(row=SearchRoots, query={
+    SELECT * FROM foreach(row={
+      SELECT Agent, parse_string_with_regex(string=Glob, regex=
+        '''^((?P<Folder>.+?)/)?(?P<Levels>[*][*]\d*/)?(?P<Find>[^/{}]+)$''') AS Parts
+      FROM SkillGlobs
+      WHERE (Scope = "managed") = (Glob =~ "^{?(/|[A-Z]:)")
+    }, query={
+      SELECT Agent, Scope, User, Root, Depth, OSPath AS Folder,
+             Parts.Levels AS Levels, Parts.Find AS Find
+      FROM if(condition=Parts.Folder, then={
+        SELECT OSPath
+        FROM glob(globs="/" + Parts.Folder, root=Root, accessor=Accessor,
+                  recursion_callback=if(condition=Parts.Folder =~ "[*]{2}",
+                                        then=EnterFolder, else=""))
+      }, else={ SELECT Root AS OSPath FROM scope() })
+    })
+  })
+
+  -- Links, and junctions on Windows. Windows would send the credentials
+  -- of this host to a network path, so do not follow links to one.
+  LET IsLinked = Mode.String =~ "^[L?]" AND
+    NOT (OSPath.String =~ "^[A-Z]:" AND Data.Link =~ '''^[\\/]{2}''')
+
+  LET SkillFolder = "skill|plugin|extension"
+
+  -- Installers link skills into the folder of each agent. glob() enters
+  -- each link once at most, and never on Windows, so list the links and
+  -- search each one by itself. A link can lead to `/`, so do not go deep.
+  LET FindFiles(Folder, Levels, Find) = SELECT * FROM chain(
+    installed={
+      SELECT OSPath, Mtime, Btime
+      FROM glob(globs="/" + Levels + Find, root=Folder, accessor=Accessor,
+                nosymlink=TRUE, recursion_callback=EnterFolder)
+      WHERE NOT IsDir
+    },
+    linked={
+      SELECT * FROM foreach(row={
+        SELECT OSPath AS Link
+        FROM glob(globs="/{,*/}*", root=Folder, accessor=Accessor, nosymlink=TRUE,
+                  recursion_callback="x=>x.IsDir AND x.OSPath[Depth:] =~ SkillFolder")
+        WHERE Levels AND IsLinked AND Link[Depth:] =~ SkillFolder
+      }, query={
+        SELECT OSPath, Mtime, Btime
+        FROM glob(globs="/**3/" + Find, root=Link, accessor=Accessor)
+        WHERE NOT IsDir
+      })
+    })
+
+  LET PluginFolder = '''[\\/]([\w-]*plugins|extensions|rpm)[\\/]'''
+
+  LET AgentName(Path) = parse_string_with_regex(
+    string=Path,
+    regex='''^[\\/]?(AppData[\\/]\w+[\\/]|Library[\\/]Application Support[\\/]|[.](config|cache|local[\\/]\w+)[\\/])?[.]?(?P<Agent>[^\\/]+)''').Agent
+
+  -- Keyed by path. If two globs find a file, the last one stays.
+  LET FindSkills = SELECT OSPath.String AS _key,
+      dict(Agent=Agent || AgentName(Path=OSPath[Depth:].String),
+           Scope=if(condition=Scope = "user" AND OSPath[Depth:] =~ PluginFolder,
+                    then="plugin", else=Scope),
+           User=User || ExtractAgentUser(Path=OSPath.String),
+           FileName=if(
+             condition=OSPath.Basename =~ "^SKILL.md$",
+             then=OSPath.Dirname.Basename,
+             else=regex_replace(source=OSPath.Basename, re="[.]md$", replace="")),
+           Root=Root, Mtime=Mtime, Btime=Btime, OSPath=OSPath) AS _value
+    FROM foreach(row=AgentFolders, query={
+      SELECT Agent, Scope, User, Root, Depth, OSPath, Mtime, Btime
+      FROM FindFiles(Folder=Folder, Levels=Levels, Find=Find)
+    })
+
+  -- Nested skills are reviewed on their own, so leave their folders out.
+  LET FilesBelow(Folder) = SELECT OSPath, Size, Mtime, Mode, Data
+    FROM glob(globs="/**", root=Folder, accessor=Accessor, nosymlink=TRUE,
+              recursion_callback='''x=>x.IsDir AND x.Name != ".git" AND
+                NOT get(item=Skills, field=(x.OSPath + "SKILL.md").String)''')
+
+  -- A link can lead to a file or to a folder. Reading some files in
+  -- `/proc` and `/sys` never ends.
+  LET LinkedFiles(Link, Mtime) = SELECT * FROM if(
+    condition={ SELECT * FROM glob(globs="/*", root=Link, accessor=Accessor) LIMIT 1 },
+    then={
+      SELECT OSPath, Size, Mtime FROM FilesBelow(Folder=Link)
+      WHERE Mode.IsRegular AND NOT Data.FSType =~ "^(proc|sysfs|tracefs|debugfs)$"
+    },
+    else={
+      SELECT Link AS OSPath, Mtime, len(list=read_file(
+        filename=Link, accessor=Accessor, length=MaxFileSize + 1)) AS Size
+      FROM scope()
+    })
+
+  -- A skill is its whole folder. Any other file is reviewed on its own.
+  -- Treat linked files as if they were copied into the skill.
+  LET SkillFiles(Skill, Skills) = SELECT OSPath, Size, Mtime,
+      if(condition=Size <= MaxFileSize,
+         then=hash(path=OSPath, accessor=Accessor, hashselect="SHA256").SHA256) AS SHA256
+    FROM chain(
+      own={ SELECT * FROM SkillFolderFiles WHERE Mode.IsRegular },
+      linked={
+        SELECT * FROM foreach(
+          row={ SELECT OSPath AS Link, Mtime FROM SkillFolderFiles WHERE IsLinked },
+          query={ SELECT * FROM LinkedFiles(Link=Link, Mtime=Mtime) })
+        LIMIT 10000
+      })
+    ORDER BY OSPath
+
+  LET SkillFolderFiles = SELECT * FROM if(
+    condition=Skill.Basename =~ "^SKILL.md$",
+    then={ SELECT * FROM FilesBelow(Folder=Skill.Dirname) },
+    else={ SELECT * FROM stat(filename=Skill, accessor=Accessor) })
+
+  -- Hash the relative path and hash of each file, so the same skill has
+  -- the same value on every host. Installer records and caches differ
+  -- between hosts, so leave them out.
+  LET FileLines(Skill, Files) = SELECT
+      join(sep="/", array=slice(list=OSPath.Components, end=1000,
+                                start=len(list=Skill.Components) - 1)) +
+        format(format=" %v", args=SHA256 || Size) AS Line
+    FROM Files
+    WHERE NOT Line =~ "(^|/)([.]clawd?hub/|__pycache__/|[.]DS_Store )"
+
+  LET HashSkill(Skill, Files) = hash(
+    accessor="data", hashselect="SHA256",
+    path=join(array=FileLines(Skill=Skill, Files=Files).Line, sep="\n")).SHA256
+
+  -- Frontmatter is often not valid YAML, so read the fields with a regex.
+  LET Frontmatter(Text) = parse_string_with_regex(
+    string=Text, regex='''(?s)^\x{FEFF}?---\s*\n(?P<Header>.+?)\n---''').Header
+
+  LET HeaderField(Header, Name) = regex_replace(
+    re='''^ ?(?:"(.*)"|'(.*)'|(.*?)) ?$''', replace="$1$2$3",
+    source=regex_replace(
+      re='''\s+''', replace=" ",
+      source=parse_string_with_regex(
+        string=Header,
+        regex='''(?ms)^''' + Name + ''':[ \t]*(?:[>|][+-]?[ \t]*\r?\n)?(?P<Value>.*?)(?:\n\S|\z)''').Value))
+
+  -- Do not return credentials that are written into a skill. The end of
+  -- the text can cut one short.
+  LET Redact(Text) = regex_replace(
+    source=Text, replace="$1$2<redacted>",
+    re='''(\b(?:sk-|gh[oprsu]_|github_pat_|glpat-|xox[abeprs]-|(?:AK|AS)IA|AIza|eyJ|[sr]k_(?:live|test)_|SG\.)|Bearer\s+|/bot\d+:|/webhooks/\d+/)(?:[\w./+=-]{12,}|[\w./+=-]+$)|(\b(?:gsk_|hf_|npm_|pypi-))(?:[A-Za-z0-9./+=-]{20,}|[A-Za-z0-9./+=-]+$)''')
+
+  -- The start can cut off the prefix that Redact() needs, so drop the
+  -- first word of the context.
+  LET DropCutWord(Text, HitOffset) = if(
+    condition=HitOffset > ContextBytes,
+    then=regex_replace(source=Text[:ContextBytes], re='''^\s*\S+''', replace="") +
+         Text[ContextBytes:],
+    else=Text)
+
+  -- Unicode tag characters mirror ASCII. Decode them to show hidden text.
+  LET ShowTags(Text) = unhex(string=regex_transform(
+    source=format(format="%x", args=[regex_replace(
+      source=Text, re='''[\x{E0020}-\x{E007E}]+''', replace="<hidden:$0>"), ]),
+    map=dict(`f3a080a(.)`="2$1", `f3a080b(.)`="3$1", `f3a0818(.)`="4$1",
+             `f3a0819(.)`="5$1", `f3a081a(.)`="6$1", `f3a081b(.)`="7$1")))
+
+  -- Report the first match of each rule. Up to version 2, yara() does
+  -- this when number is 1, and some of those clients have no dedup().
+  -- Later versions count the matches of all rules together, so get many
+  -- and keep the first one of each rule.
+  LET YaraMatches(File, FileAccessor, Number) = SELECT * FROM yara(
+    files=File, accessor=FileAccessor, rules=SkillYara,
+    context=ContextBytes, number=Number)
+
+  LET MatchRules(File, FileAccessor) = SELECT * FROM if(
+    condition=version(plugin="yara") > 2,
+    then={
+      SELECT * FROM dedup(key="Rule", query={
+        SELECT * FROM YaraMatches(
+          File=File, FileAccessor=FileAccessor, Number=10000)
+      })
+    },
+    else={
+      SELECT * FROM YaraMatches(File=File, FileAccessor=FileAccessor, Number=1)
+    })
+
+  -- SHA256 is only set for a regular file that is not too large. Read
+  -- the start of other files, because a link can point at anything.
+  LET ScanSkill(Files) = SELECT *
+    FROM foreach(row=Files, query={
+      SELECT Meta.severity AS Severity, Rule, Meta.description AS Reason,
+             String.Offset AS HitOffset,
+             if(condition=String.Data,
+                then=Redact(Text=ShowTags(Text=DropCutWord(
+                  Text=format(format="%s", args=[String.Data, ]),
+                  HitOffset=String.Offset))),
+                else="") AS HitContext,
+             OSPath, Size, Mtime, SHA256
+      FROM MatchRules(
+        File=if(condition=SHA256, then=OSPath,
+                else=read_file(filename=OSPath, accessor=Accessor, length=MaxFileSize)),
+        FileAccessor=if(condition=SHA256, then=Accessor, else="data"))
+    })
+
+  LET RuleNames(Findings) = SELECT Rule FROM Findings GROUP BY Rule ORDER BY Rule
+
+  LET DictValues(Dict) = SELECT _value FROM items(item=Dict)
+
+  LET ReviewSkills(Skills, Locks) = SELECT
+      Agent, Scope, User,
+      HeaderField(Header=Header, Name="name") || FileName AS Name,
+      HeaderField(Header=Header, Name="description") AS Description,
+      if(condition="High" IN Findings.Severity, then="High",
+         else=if(condition="Medium" IN Findings.Severity, then="Medium",
+                 else=if(condition=Findings, then="Low", else=""))) AS Severity,
+      join(array=RuleNames(Findings=Findings).Rule, sep=",") AS Flags,
+      HeaderField(Header=Header, Name="allowed-tools") AS AllowedTools,
+      Source.Origin AS Origin,
+      timestamp(epoch=Source.Installed) AS Installed,
+      len(list=Files) AS FileCount,
+      Mtime, Btime,
+      HashSkill(Skill=OSPath, Files=Files) AS SkillHash,
+      OSPath,
+      Findings
+    FROM foreach(
+      row={
+        SELECT *, SkillFiles(Skill=OSPath, Skills=Skills) AS Files
+        FROM foreach(row=DictValues(Dict=Skills)._value)
+      },
+      query={
+        SELECT Agent, Scope, User, FileName, Mtime, Btime, OSPath, Files,
+               Frontmatter(Text=read_file(filename=OSPath, accessor=Accessor, length=65536)) AS Header,
+               ScanSkill(Files=Files) AS Findings,
+               ClawHubOrigin(Folder=OSPath.Dirname)[0] ||
+                 if(condition=Scope = "user",
+                    then=get(item=Locks, field=User + "/" + FileName),
+                    else=if(condition=Scope = "project",
+                            then=ProjectOrigin(Folder=Root, SkillName=FileName)[0])) AS Source
+        FROM scope()
+      })
+
+  LET ScanAllSkills = SELECT * FROM ReviewSkills(
+    Skills=to_dict(item=FindSkills), Locks=to_dict(item=SkillLocks))
+
+sources:
+  - name: MCPServers
+    query: |
+      SELECT * FROM foreach(
+        row=MCPConfigGlobs,
+        query={
+          SELECT * FROM foreach(
+            row={
+              SELECT OSPath,
+                     Agent,
+                     ParseMCPConfig(File=OSPath,
+                       Text=read_file(filename=OSPath, accessor=Accessor)) AS Parsed,
+                     ExtractAgentUser(Path=OSPath.String) AS User
+              FROM glob(globs=Glob, accessor=Accessor)
+              WHERE NOT IsDir
+            },
+            query={
+              SELECT * FROM chain(
+                a={
+                  SELECT * FROM EmitMCPServers(
+                    Agent=Agent,
+                    Scope="user",
+                    Project="",
+                    Servers=Parsed.mcpServers || Parsed.servers || Parsed.mcp,
+                    User=User,
+                    Source=OSPath)
+                },
+                b={
+                  SELECT * FROM foreach(
+                    row={
+                      SELECT _key AS ProjectPath, _value.mcpServers AS ProjServers
+                      FROM items(item=Parsed.projects)
+                      WHERE _value.mcpServers
+                    },
+                    query={
+                      SELECT * FROM EmitMCPServers(
+                        Agent=Agent,
+                        Scope="project",
+                        Project=ProjectPath,
+                        Servers=ProjServers,
+                        User=User,
+                        Source=OSPath)
+                    })
+                })
+            })
+        })
+
+  - name: Artifacts
+    query: |
+      SELECT * FROM foreach(
+        row=ArtifactGlobs,
+        query={
+          SELECT Agent,
+                 Kind,
+                 ExtractAgentUser(Path=OSPath.String) AS User,
+                 Size,
+                 Mtime,
+                 OSPath
+          FROM glob(globs=Glob, accessor=Accessor)
+          WHERE NOT IsDir
+        })
+
+  - name: Skills
+    query: |
+      -- SkillFindings reuses this scan when both sources are collected.
+      LET SkillReview <= ScanAllSkills
+      LET SkillsReviewed <= TRUE
+
+      SELECT Agent, Scope, User, Name, Severity, Flags, Description,
+             AllowedTools, Origin, Installed, FileCount, Mtime, Btime,
+             SkillHash, OSPath
+      FROM SkillReview
+
+  - name: SkillFindings
+    query: |
+      LET Reviewed = SELECT * FROM if(
+        condition=get(field="SkillsReviewed"),
+        then={ SELECT * FROM SkillReview },
+        else=ScanAllSkills)
+
+      SELECT * FROM foreach(
+        row={
+          SELECT Agent, Scope, User, Name AS Skill, Findings FROM Reviewed
+        },
+        query={
+          SELECT Severity, Rule, Reason, Agent, Scope, User, Skill,
+                 HitOffset, HitContext, Size, Mtime, SHA256, OSPath,
+                 if(condition=UploadFlagged,
+                    then=upload(file=OSPath, accessor=Accessor)) AS Upload
+          FROM foreach(row=Findings)
+        })
+````
+
+

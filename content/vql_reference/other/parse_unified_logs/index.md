@@ -12,7 +12,7 @@ build:
 
 
 
-{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/unified_logs/parse_unified_logs.go#L97" source_label="vql/parsers/unified_logs/parse_unified_logs.go:97" >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/unified_logs/parse_unified_logs.go#L101" source_label="vql/parsers/unified_logs/parse_unified_logs.go:101" >}}
 
 **Required permissions:** `FILESYSTEM_READ`
 

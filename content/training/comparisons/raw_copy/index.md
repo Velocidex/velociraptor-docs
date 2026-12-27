@@ -1,8 +1,6 @@
 
 ---
-
-icon: copy
-title: "RawCopy"
+title: RawCopy
 menutitle: RawCopy
 ---
 

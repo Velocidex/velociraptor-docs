@@ -24,6 +24,9 @@ description: |
 
 type: SERVER
 
+required_permissions:
+  - NOTEBOOK_EDITOR
+
 parameters:
   - name: NotebookId
   - name: Timeline

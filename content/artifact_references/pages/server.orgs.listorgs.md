@@ -36,6 +36,9 @@ description: |
 
 type: SERVER
 
+required_permissions:
+  - FILESYSTEM_READ
+
 parameters:
 - name: AlsoDownloadClientConfigs
   type: bool

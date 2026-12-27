@@ -12,7 +12,7 @@ build:
 
 
 
-{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/shell/shell_service.go#L383" source_label="vql/tools/shell/shell_service.go:383" >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/shell/shell_service.go#L418" source_label="vql/tools/shell/shell_service.go:418" >}}
 
 **Required permissions:** `EXECVE`
 

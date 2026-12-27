@@ -30,6 +30,9 @@ parameters:
 
 type: SERVER
 
+required_permissions:
+  - READ_RESULTS
+
 sources:
   - query: |
       SELECT * FROM hunt_results(hunt_id=huntId, artifact=ArtifactName)

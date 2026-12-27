@@ -188,6 +188,11 @@ description: |
 
 type: SERVER_EVENT
 
+required_permissions:
+  - MACHINE_STATE
+  - NETWORK
+  - READ_RESULTS
+
 parameters:
   - name: ArtifactNameRegex
     default: .

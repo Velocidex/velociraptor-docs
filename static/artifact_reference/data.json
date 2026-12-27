@@ -140,11 +140,31 @@
         ]
     },
     {
+        "title": "Generic.Applications.AICodingAgents",
+        "description": "Inventories local AI coding agent artifacts, parses configured Model\nContext Protocol (MCP) servers and reviews installed agent skills\nacross Windows, macOS, and Linux user profiles.",
+        "link": "/artifact_references/pages/generic.applications.aicodingagents",
+        "type": "client",
+        "date": "2026-12-21",
+        "tags": [
+            "Client Artifact"
+        ]
+    },
+    {
         "title": "Generic.Applications.Chrome.Cache",
         "description": "Parses the HTTP disk cache of Chromium based browsers (Chrome, Edge,\nBrave, Opera, Vivaldi, Chromium) and Electron applications.",
         "link": "/artifact_references/pages/generic.applications.chrome.cache",
         "type": "client",
         "date": "2026-11-04",
+        "tags": [
+            "Client Artifact"
+        ]
+    },
+    {
+        "title": "Generic.Applications.Chrome.LocalStorage",
+        "description": "Extracts key-value local storage entries from Chromium-based\nbrowsers (Chrome, Brave, Edge, and Chromium).",
+        "link": "/artifact_references/pages/generic.applications.chrome.localstorage",
+        "type": "client",
+        "date": "2026-12-21",
         "tags": [
             "Client Artifact"
         ]
@@ -2530,6 +2550,16 @@
         ]
     },
     {
+        "title": "Windows.Applications.RemoteAccessTools",
+        "description": "Parses the logs of the AnyDesk and ScreenConnect (ConnectWise\nControl) remote access tools to show who connected to the machine,\nwhen and from where.",
+        "link": "/artifact_references/pages/windows.applications.remoteaccesstools",
+        "type": "client",
+        "date": "2026-12-20",
+        "tags": [
+            "Client Artifact"
+        ]
+    },
+    {
         "title": "Windows.Applications.SBECmd",
         "description": "Executes Eric Zimmerman's SBECmd tool to parse Shellbags and capture\nthe results.",
         "link": "/artifact_references/pages/windows.applications.sbecmd",
@@ -3375,6 +3405,16 @@
         "link": "/artifact_references/pages/windows.forensics.notepadparser",
         "type": "client",
         "date": "2025-08-02",
+        "tags": [
+            "Client Artifact"
+        ]
+    },
+    {
+        "title": "Windows.Forensics.PCA",
+        "description": "Parses the Program Compatibility Assistant (PCA) logs that Windows 11\n22H2 and later write under `C:\\Windows\\appcompat\\pca\\`.",
+        "link": "/artifact_references/pages/windows.forensics.pca",
+        "type": "client",
+        "date": "2026-12-21",
         "tags": [
             "Client Artifact"
         ]

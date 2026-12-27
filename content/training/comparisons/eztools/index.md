@@ -1,8 +1,6 @@
 
 ---
-
-icon: cursor-click
-title: "EZ Tools"
+title: EZ Tools
 menutitle: EZ Tools
 ---
 

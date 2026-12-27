@@ -62,6 +62,9 @@ description: |
 
 type: SERVER
 
+required_permissions:
+  - FILESYSTEM_READ
+
 parameters:
   - name: ImagePath
     default: /tmp/image.dd

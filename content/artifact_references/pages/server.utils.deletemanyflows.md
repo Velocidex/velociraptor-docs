@@ -42,6 +42,10 @@ description: |
 
 type: SERVER
 
+required_permissions:
+  - DELETE_RESULTS
+  - READ_RESULTS
+
 parameters:
    - name: ArtifactRegex
      default: Generic.Client.Info

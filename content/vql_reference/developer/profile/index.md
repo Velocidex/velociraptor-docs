@@ -12,7 +12,7 @@ build:
 
 
 
-{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/golang/profile.go#L262" source_label="vql/golang/profile.go:262" >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/golang/profile.go#L269" source_label="vql/golang/profile.go:269" >}}
 
 **Required permissions:** `MACHINE_STATE`
 

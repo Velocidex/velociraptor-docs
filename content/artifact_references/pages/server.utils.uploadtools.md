@@ -68,6 +68,10 @@ description: |
 
 type: SERVER
 
+required_permissions:
+  - FILESYSTEM_READ
+  - SERVER_ADMIN
+
 parameters:
   - name: BasePath
     description: |

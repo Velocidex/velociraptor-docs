@@ -12,7 +12,7 @@ build:
 
 
 
-{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/filesystem/filesystem.go#L442" source_label="vql/filesystem/filesystem.go:442" >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/filesystem/filesystem.go#L452" source_label="vql/filesystem/filesystem.go:452" >}}
 
 **Required permissions:** `FILESYSTEM_READ`
 

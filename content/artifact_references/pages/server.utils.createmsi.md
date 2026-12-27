@@ -54,6 +54,12 @@ description: |
 
 type: SERVER
 
+required_permissions:
+  - COLLECT_SERVER
+  - FILESYSTEM_READ
+  - FILESYSTEM_WRITE
+  - SERVER_ADMIN
+
 imports:
   - Server.Utils.Policy
 
@@ -88,10 +94,15 @@ sources:
     // Convert to YAML for repacking.
     LET client_config_yaml <= serialize(format="yaml", item=client_config)
 
+    // inventory_get() requires SERVER_ADMIN, which a user launching
+    // this artifact with COLLECT_SERVER may not hold: then name the
+    // package after the target.
     LET Build(Target) = repack(
         upload_name=format(
           format='Org_%v_%v',
-          args=[org().name, inventory_get(tool=Target).Definition.filename]),
+          args=[org().name,
+                inventory_get(tool=Target).Definition.filename ||
+                Target + ".msi"]),
         target=Target,
         config=client_config_yaml)
 

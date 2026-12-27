@@ -169,6 +169,8 @@ sources:
          FROM Artifact.Generic.Utils.FetchBinary(ToolName=DebTool,
                                                  TemporaryOnly=true,
                                                  SleepDuration=ToolSleepDuration)
+
+       LET TempDir <= tempdir()
        LET Package <= if(
            condition=DebTool,
            then=Tool[0].OSPath,
@@ -179,7 +181,7 @@ sources:
                 here, amd64, does not need to match the architecture of neither
                 the package or the system:
              */
-             then=copy(dest=tempdir() + '/package_amd64.deb',
+             then=copy(dest=TempDir + '/package_amd64.deb',
                        filename=DebFile),
                        else=DebName))
 

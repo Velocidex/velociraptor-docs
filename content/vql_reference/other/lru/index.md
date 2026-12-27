@@ -37,7 +37,7 @@ build:
 
 
 
-{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/common/lru.go#L98" source_label="vql/common/lru.go:98" >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/common/lru.go#L107" source_label="vql/common/lru.go:107" >}}
 
 Arg | Description | Type
 ----|-------------|-----

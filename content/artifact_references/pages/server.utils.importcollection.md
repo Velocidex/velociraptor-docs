@@ -60,6 +60,10 @@ description: |
 
 type: SERVER
 
+required_permissions:
+  - COLLECT_SERVER
+  - FILESYSTEM_READ
+
 parameters:
   - name: ClientId
     default: auto

@@ -12,7 +12,7 @@ build:
 
 
 
-{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/notebooks/delete.go#L82" source_label="vql/server/notebooks/delete.go:82" >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/notebooks/delete.go#L85" source_label="vql/server/notebooks/delete.go:85" >}}
 
 **Required permissions:** `SERVER_ADMIN`
 

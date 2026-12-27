@@ -45,7 +45,7 @@ build:
 
 
 
-{{< vql-meta type="Plugin" platforms="linux|Linux (x86_64, Sumo);windows|Windows (x86_64)" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/common/yarax.go#L636" source_label="vql/common/yarax.go:636" >}}
+{{< vql-meta type="Plugin" platforms="linux|Linux (x86_64, Sumo);windows|Windows (x86_64)" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/common/yarax.go#L708" source_label="vql/common/yarax.go:708" >}}
 
 **Required permissions:** `FILESYSTEM_READ`, `EXECVE`
 

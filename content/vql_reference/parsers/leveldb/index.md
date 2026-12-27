@@ -12,7 +12,7 @@ build:
 
 
 
-{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/leveldb.go#L171" source_label="vql/parsers/leveldb.go:171" >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/leveldb.go#L172" source_label="vql/parsers/leveldb.go:172" >}}
 
 **Required permissions:** `FILESYSTEM_READ`
 

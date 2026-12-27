@@ -24,6 +24,9 @@ description: |
 
 type: SERVER
 
+required_permissions:
+  - READ_RESULTS
+
 parameters:
   - name: NotebookId
   - name: Timeline
@@ -44,6 +47,9 @@ parameters:
 
 sources:
   - query: |
+      -- query() over-declares permissions for the static analysis -
+      -- the inner query is checked at runtime.
+      -- linter: required_permissions:^(EXECVE|FILESYSTEM_WRITE|IMPERSONATION|MACHINE_STATE)$
       SELECT timeline_add(
          notebook_id=NotebookId,
          timeline=Timeline,

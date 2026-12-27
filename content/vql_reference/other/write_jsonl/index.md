@@ -12,7 +12,7 @@ build:
 
 
 
-{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/json.go#L682" source_label="vql/parsers/json.go:682" >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/json.go#L683" source_label="vql/parsers/json.go:683" >}}
 
 **Required permissions:** `FILESYSTEM_WRITE`
 

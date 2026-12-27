@@ -68,6 +68,7 @@ not yet been categorized.
 |[map](map)|Function|Apply a map on a list of items|
 |[max](max)|Function|Finds the largest item in the aggregate|
 |[min](min)|Function|Finds the smallest item in the aggregate|
+|[mock_filesystem](mock_filesystem)|Function|Mock the filesystem - used for tests|
 |[netcat](netcat)|Plugin|Make a tcp connection and read data from a socket|
 |[notebooks](notebooks)|Plugin|List all notebooks|
 |[parse_pst](parse_pst)|Plugin|Parse a PST file and extract email data|

@@ -80,6 +80,10 @@ description: |
 
 type: SERVER
 
+required_permissions:
+  - FILESYSTEM_READ
+  - FILESYSTEM_WRITE
+
 parameters:
   - name: OutputDirectory
     description: Directory to write on (must be set).

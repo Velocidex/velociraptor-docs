@@ -46,6 +46,11 @@ description: |
 
 type: SERVER
 
+required_permissions:
+  - FILESYSTEM_READ
+  - READ_RESULTS
+  - SERVER_ADMIN
+
 parameters:
    - name: DateBefore
      default: 2022-01-01

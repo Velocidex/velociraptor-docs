@@ -14,7 +14,7 @@ build:
 
 
 
-{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/filesystem/cat.go#L125" source_label="vql/filesystem/cat.go:125" >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/filesystem/cat.go#L131" source_label="vql/filesystem/cat.go:131" >}}
 
 **Required permissions:** `FILESYSTEM_READ`
 

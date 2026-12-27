@@ -25,7 +25,7 @@ build:
 
 
 
-{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/common/yara.go#L579" source_label="vql/common/yara.go:579" >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/common/yara.go#L606" source_label="vql/common/yara.go:606" >}}
 
 **Required permissions:** `MACHINE_STATE`
 

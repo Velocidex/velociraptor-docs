@@ -28,7 +28,7 @@ build:
 
 
 
-{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/filesystem/copy.go#L163" source_label="vql/filesystem/copy.go:163" >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/filesystem/copy.go#L164" source_label="vql/filesystem/copy.go:164" >}}
 
 **Required permissions:** `FILESYSTEM_WRITE`, `FILESYSTEM_READ`
 
