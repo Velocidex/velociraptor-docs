@@ -34,6 +34,11 @@ description: |
 
 type: SERVER
 
+required_permissions:
+  - ARTIFACT_WRITER
+  - FILESYSTEM_READ
+  - SERVER_ARTIFACT_WRITER
+
 parameters:
 - name: SearchGlob
   default: /tmp/*.yaml

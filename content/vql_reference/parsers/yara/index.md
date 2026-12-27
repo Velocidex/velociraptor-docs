@@ -110,7 +110,7 @@ build:
 
 
 
-{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/common/yara.go#L555" source_label="vql/common/yara.go:555" >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/common/yara.go#L582" source_label="vql/common/yara.go:582" >}}
 
 **Required permissions:** `FILESYSTEM_READ`
 

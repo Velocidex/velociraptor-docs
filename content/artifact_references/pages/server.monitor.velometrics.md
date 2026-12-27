@@ -24,6 +24,10 @@ description: |
 
 type: SERVER
 
+required_permissions:
+  - MACHINE_STATE
+  - NETWORK
+
 parameters:
   - name: MetricsURL
     default: http://localhost:8003/metrics

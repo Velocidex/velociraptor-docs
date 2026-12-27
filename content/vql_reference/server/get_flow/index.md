@@ -12,7 +12,7 @@ build:
 
 
 
-{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/flows/flows.go#L356" source_label="vql/server/flows/flows.go:356" >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/flows/flows.go#L371" source_label="vql/server/flows/flows.go:371" >}}
 
 **Required permissions:** `COLLECT_CLIENT`, `COLLECT_SERVER`
 

@@ -30,6 +30,9 @@ description: |
 
 type: SERVER_EVENT
 
+required_permissions:
+  - READ_RESULTS
+
 parameters:
   - name: EmailAddress
     default: admin@example.com

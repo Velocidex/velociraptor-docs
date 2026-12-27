@@ -42,6 +42,10 @@ description: |
 
 type: SERVER_EVENT
 
+required_permissions:
+  - ORG_ADMIN
+  - START_HUNT
+
 parameters:
   - name: ScheduleDayRegex
     default: Tuesday

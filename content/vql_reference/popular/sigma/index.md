@@ -39,7 +39,7 @@ build:
 
 
 
-{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/sigma/sigma.go#L136" source_label="vql/sigma/sigma.go:136" >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/sigma/sigma.go#L143" source_label="vql/sigma/sigma.go:143" >}}
 
 **Required permissions:** `MACHINE_STATE`, `SERVER_ADMIN`, `EXECVE`, `FILESYSTEM_READ`, `FILESYSTEM_WRITE`
 

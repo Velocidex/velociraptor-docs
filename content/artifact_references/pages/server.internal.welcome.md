@@ -40,6 +40,9 @@ description: |
 
 type: SERVER
 
+required_permissions:
+  - MACHINE_STATE
+
 sources:
 - query: SELECT * FROM info()
 

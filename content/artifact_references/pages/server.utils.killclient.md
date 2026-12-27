@@ -36,6 +36,10 @@ description: |
 
 type: SERVER
 
+required_permissions:
+  - FILESYSTEM_READ
+  - MACHINE_STATE
+
 
 parameters:
   - name: ClientIdList

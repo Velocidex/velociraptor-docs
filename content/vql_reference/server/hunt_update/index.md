@@ -12,7 +12,7 @@ build:
 
 
 
-{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/hunts/stop.go#L160" source_label="vql/server/hunts/stop.go:160" >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/hunts/stop.go#L178" source_label="vql/server/hunts/stop.go:178" >}}
 
 **Required permissions:** `START_HUNT`
 

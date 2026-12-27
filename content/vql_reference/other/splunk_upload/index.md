@@ -12,7 +12,7 @@ build:
 
 
 
-{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/splunk.go#L425" source_label="vql/server/splunk.go:425" >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/splunk.go#L429" source_label="vql/server/splunk.go:429" >}}
 
 **Required permissions:** `NETWORK`
 

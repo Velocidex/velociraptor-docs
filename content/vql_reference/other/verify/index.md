@@ -15,7 +15,7 @@ build:
 
 
 
-{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/golang/verify.go#L145" source_label="vql/golang/verify.go:145" >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/golang/verify.go#L150" source_label="vql/golang/verify.go:150" >}}
 
 Arg | Description | Type
 ----|-------------|-----

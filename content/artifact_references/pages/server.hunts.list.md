@@ -22,6 +22,9 @@ description: |
 
 type: SERVER
 
+required_permissions:
+  - READ_RESULTS
+
 sources:
   - query: |
       SELECT hunt_id,

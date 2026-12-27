@@ -78,7 +78,7 @@ build:
 
 
 
-{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/event_logs/carve_evtx.go#L200" source_label="vql/parsers/event_logs/carve_evtx.go:200" >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/event_logs/carve_evtx.go#L199" source_label="vql/parsers/event_logs/carve_evtx.go:199" >}}
 
 **Required permissions:** `FILESYSTEM_READ`, `FILESYSTEM_WRITE`
 

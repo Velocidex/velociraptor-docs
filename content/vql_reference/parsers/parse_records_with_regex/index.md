@@ -82,7 +82,7 @@ build:
 
 
 
-{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/regexparser.go#L186" source_label="vql/parsers/regexparser.go:186" >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/regexparser.go#L192" source_label="vql/parsers/regexparser.go:192" >}}
 
 **Required permissions:** `FILESYSTEM_READ`
 

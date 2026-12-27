@@ -12,7 +12,7 @@ build:
 
 
 
-{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/splitparser.go#L223" source_label="vql/parsers/splitparser.go:223" >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/splitparser.go#L229" source_label="vql/parsers/splitparser.go:229" >}}
 
 **Required permissions:** `FILESYSTEM_READ`
 

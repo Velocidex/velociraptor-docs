@@ -12,7 +12,7 @@ build:
 
 
 
-{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/shell/session.go#L68" source_label="vql/tools/shell/session.go:68" >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/shell/session.go#L73" source_label="vql/tools/shell/session.go:73" >}}
 
 **Required permissions:** `EXECVE`
 

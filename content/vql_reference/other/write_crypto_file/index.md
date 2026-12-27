@@ -12,7 +12,7 @@ build:
 
 
 
-{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/crypto/writer.go#L155" source_label="vql/server/crypto/writer.go:155" >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/crypto/writer.go#L159" source_label="vql/server/crypto/writer.go:159" >}}
 
 **Required permissions:** `FILESYSTEM_WRITE`
 

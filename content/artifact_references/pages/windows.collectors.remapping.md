@@ -201,6 +201,10 @@ reference:
 
 type: SERVER
 
+required_permissions:
+  - FILESYSTEM_READ
+  - FILESYSTEM_WRITE
+
 # Check if the collection container has file uploads
 precondition: |
   SELECT * FROM glob(accessor=Accessor,

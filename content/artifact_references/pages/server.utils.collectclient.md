@@ -38,6 +38,9 @@ description: |
 
 type: SERVER
 
+required_permissions:
+  - READ_RESULTS
+
 parameters:
   - name: ArtifactName
     default: Generic.Client.Info
@@ -51,6 +54,9 @@ parameters:
 
 sources:
   - query: |
+      -- collect_client()/get_flow()/cancel_flow() check the COLLECT_*
+      -- permission for the actual target at runtime.
+      -- linter: required_permissions:^(COLLECT_BASIC|COLLECT_CLIENT|COLLECT_SERVER)$
       -- Find a client to collect from by applying the search
       -- critertia and picking the first hit
       LET Clients = SELECT client_id FROM clients(search=Client) LIMIT 1

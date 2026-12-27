@@ -12,7 +12,7 @@ build:
 
 
 
-{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/users/create.go#L122" source_label="vql/server/users/create.go:122" >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/users/create.go#L123" source_label="vql/server/users/create.go:123" >}}
 
 **Required permissions:** `SERVER_ADMIN`
 

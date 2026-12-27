@@ -47,6 +47,10 @@ description: |
 
 type: SERVER
 
+required_permissions:
+  - NETWORK
+  - SERVER_ADMIN
+
 parameters:
     - name: Hash
       type: string

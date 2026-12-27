@@ -30,6 +30,9 @@ their writeback files) and then reconnect with the server.
 ````yaml
 name: Server.Monitor.ClientConflict
 type: SERVER_EVENT
+
+required_permissions:
+  - READ_RESULTS
 description: |
   Detects client ID conflicts on the server and forces affected
   clients to rekey with a new identity.
@@ -47,6 +50,9 @@ description: |
 
 sources:
   - query: |
+      -- collect_client()/get_flow()/cancel_flow() check the COLLECT_*
+      -- permission for the actual target at runtime.
+      -- linter: required_permissions:^(COLLECT_BASIC|COLLECT_CLIENT|COLLECT_SERVER)$
       SELECT
         collect_client(client_id=ClientId,
             artifacts="Generic.Client.Rekey", env=dict())

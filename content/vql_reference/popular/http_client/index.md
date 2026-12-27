@@ -184,7 +184,7 @@ build:
 
 
 
-{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/networking/http_client.go#L637" source_label="vql/networking/http_client.go:637" >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/networking/http_client.go#L664" source_label="vql/networking/http_client.go:664" >}}
 
 **Required permissions:** `NETWORK`
 

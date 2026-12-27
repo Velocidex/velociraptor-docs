@@ -14,7 +14,7 @@ build:
 
 {{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/notebooks/create.go#L115" source_label="vql/server/notebooks/create.go:115" >}}
 
-**Required permissions:** `COLLECT_SERVER`
+**Required permissions:** `NOTEBOOK_EDITOR`
 
 Arg | Description | Type
 ----|-------------|-----

@@ -20,7 +20,7 @@ build:
 
 
 
-{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/process/tracker.go#L664" source_label="vql/tools/process/tracker.go:664" >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/process/tracker.go#L675" source_label="vql/tools/process/tracker.go:675" >}}
 
 Arg | Description | Type
 ----|-------------|-----

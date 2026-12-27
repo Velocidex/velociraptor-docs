@@ -1325,7 +1325,7 @@
         "metadata": {
             "File": "vql/server/flows/flows.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/server/flows.CancelFlowFunction.Info",
-            "Line": "210",
+            "Line": "225",
             "execution": "master",
             "permissions": "COLLECT_SERVER,COLLECT_CLIENT"
         },
@@ -1381,7 +1381,7 @@
         "metadata": {
             "File": "vql/parsers/event_logs/carve_evtx.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/parsers/event_logs._CarveEvtxPlugin.Info",
-            "Line": "200",
+            "Line": "199",
             "permissions": "FILESYSTEM_READ,FILESYSTEM_WRITE"
         },
         "platforms": [
@@ -1483,7 +1483,7 @@
         "metadata": {
             "File": "vql/filesystem/cat.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/filesystem.CatPlugin.Info",
-            "Line": "125",
+            "Line": "131",
             "permissions": "FILESYSTEM_READ"
         },
         "platforms": [
@@ -2029,7 +2029,7 @@
         "metadata": {
             "File": "vql/server/flows/create.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/server/flows.ScheduleCollectionFunction.Info",
-            "Line": "193",
+            "Line": "204",
             "execution": "master",
             "permissions": "COLLECT_CLIENT,COLLECT_SERVER,COLLECT_BASIC"
         },
@@ -2279,7 +2279,7 @@
         "metadata": {
             "File": "vql/filesystem/copy.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/filesystem.CopyFunction.Info",
-            "Line": "163",
+            "Line": "164",
             "permissions": "FILESYSTEM_WRITE,FILESYSTEM_READ"
         },
         "platforms": [
@@ -2614,7 +2614,7 @@
         "metadata": {
             "File": "vql/tools/packaging/package.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/tools/packaging.CreatePackagePlugin.Info",
-            "Line": "375",
+            "Line": "368",
             "permissions": "COLLECT_SERVER,FILESYSTEM_READ,FILESYSTEM_WRITE,SERVER_ADMIN"
         },
         "platforms": [
@@ -3083,7 +3083,7 @@
         "metadata": {
             "File": "vql/server/elastic.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/server._ElasticPlugin.Info",
-            "Line": "463",
+            "Line": "466",
             "permissions": "NETWORK"
         },
         "platforms": [
@@ -3204,7 +3204,7 @@
         "metadata": {
             "File": "vql/server/flows/flows.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/server/flows.EnumerateFlowPlugin.Info",
-            "Line": "286",
+            "Line": "301",
             "execution": "master",
             "permissions": "READ_RESULTS"
         },
@@ -3233,7 +3233,7 @@
         "metadata": {
             "File": "vql/common/env.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/common.EnvFunction.Info",
-            "Line": "84",
+            "Line": "86",
             "permissions": "MACHINE_STATE"
         },
         "platforms": [
@@ -3261,7 +3261,7 @@
         "metadata": {
             "File": "vql/common/env.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/common.EnvPlugin.Info",
-            "Line": "161",
+            "Line": "163",
             "permissions": "MACHINE_STATE"
         },
         "platforms": [
@@ -3384,7 +3384,7 @@
         "metadata": {
             "File": "vql/tools/shell/execve.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/tools/shell.ExecvePlugin.Info",
-            "Line": "395",
+            "Line": "396",
             "permissions": "EXECVE"
         },
         "platforms": [
@@ -3709,7 +3709,7 @@
         "metadata": {
             "File": "vql/filesystem/filesystem.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/filesystem.init.2",
-            "Line": "452"
+            "Line": "462"
         },
         "platforms": [
             "darwin_amd64_cgo",
@@ -3898,7 +3898,7 @@
         "metadata": {
             "File": "vql/server/flows/flows.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/server/flows.FlowsPlugin.Info",
-            "Line": "140",
+            "Line": "142",
             "execution": "master",
             "permissions": "READ_RESULTS"
         },
@@ -4246,7 +4246,7 @@
         "metadata": {
             "File": "vql/server/flows/flows.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/server/flows.GetFlowFunction.Info",
-            "Line": "356",
+            "Line": "371",
             "execution": "master",
             "permissions": "COLLECT_CLIENT,COLLECT_SERVER"
         },
@@ -4344,7 +4344,7 @@
         "metadata": {
             "File": "vql/filesystem/filesystem.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/filesystem.GlobPlugin.Info",
-            "Line": "157",
+            "Line": "158",
             "permissions": "FILESYSTEM_READ"
         },
         "platforms": [
@@ -4721,7 +4721,7 @@
         "metadata": {
             "File": "vql/networking/http_client.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/networking._HttpPlugin.Info",
-            "Line": "637",
+            "Line": "664",
             "permissions": "NETWORK"
         },
         "platforms": [
@@ -4889,8 +4889,8 @@
         "metadata": {
             "File": "vql/server/hunts/create.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/server/hunts.ScheduleHuntFunction.Info",
-            "Line": "279",
-            "permissions": "START_HUNT,ORG_ADMIN"
+            "Line": "304",
+            "permissions": "START_HUNT"
         },
         "platforms": [
             "darwin_amd64_cgo",
@@ -4933,7 +4933,7 @@
         "metadata": {
             "File": "vql/server/hunts/create.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/server/hunts.AddToHuntFunction.Info",
-            "Line": "478",
+            "Line": "466",
             "permissions": "START_HUNT"
         },
         "platforms": [
@@ -5071,7 +5071,7 @@
         "metadata": {
             "File": "vql/server/hunts/hunts.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/server/hunts.HuntFlowsPlugin.Info",
-            "Line": "474",
+            "Line": "479",
             "permissions": "READ_RESULTS"
         },
         "platforms": [
@@ -5239,7 +5239,7 @@
         "metadata": {
             "File": "vql/server/hunts/stop.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/server/hunts.UpdateHuntFunction.Info",
-            "Line": "160",
+            "Line": "178",
             "permissions": "START_HUNT"
         },
         "platforms": [
@@ -5487,7 +5487,7 @@
         "metadata": {
             "File": "vql/tools/index/index.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/tools/index.IndexPlugin.Info",
-            "Line": "240",
+            "Line": "244",
             "permissions": "FILESYSTEM_WRITE"
         },
         "platforms": [
@@ -5539,7 +5539,7 @@
         "metadata": {
             "File": "vql/tools/index/index.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/tools/index.IndexSearchPlugin.Info",
-            "Line": "358",
+            "Line": "362",
             "permissions": "FILESYSTEM_READ"
         },
         "platforms": [
@@ -5943,7 +5943,7 @@
         "metadata": {
             "File": "vql/tools/js.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/tools.JSCall.Info",
-            "Line": "155"
+            "Line": "159"
         },
         "platforms": [
             "darwin_amd64_cgo",
@@ -5976,7 +5976,7 @@
         "metadata": {
             "File": "vql/tools/js.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/tools.JSGet.Info",
-            "Line": "262"
+            "Line": "301"
         },
         "platforms": [
             "darwin_amd64_cgo",
@@ -6015,7 +6015,7 @@
         "metadata": {
             "File": "vql/tools/js.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/tools.JSSet.Info",
-            "Line": "214"
+            "Line": "253"
         },
         "platforms": [
             "darwin_amd64_cgo",
@@ -6440,7 +6440,7 @@
         "metadata": {
             "File": "vql/parsers/leveldb.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/parsers.LevelDBPlugin.Info",
-            "Line": "171",
+            "Line": "172",
             "permissions": "FILESYSTEM_READ"
         },
         "platforms": [
@@ -6567,7 +6567,7 @@
         "metadata": {
             "File": "vql/functions/log.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/functions.LogFunction.Info",
-            "Line": "178"
+            "Line": "179"
         },
         "platforms": [
             "darwin_amd64_cgo",
@@ -6775,7 +6775,7 @@
         "metadata": {
             "File": "vql/common/lru.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/common.LRUFunction.Info",
-            "Line": "98"
+            "Line": "107"
         },
         "platforms": [
             "darwin_amd64_cgo",
@@ -7333,6 +7333,40 @@
         ]
     },
     {
+        "name": "mock_filesystem",
+        "description": "Mock the filesystem - used for tests.",
+        "type": "Function",
+        "args": [
+            {
+                "name": "fs",
+                "type": "ordereddict.Dict",
+                "description": "The filesystem to mock.",
+                "required": true
+            },
+            {
+                "name": "accessor",
+                "type": "string",
+                "description": "One or more accessors to bind the mock filesystem on.",
+                "repeated": true,
+                "required": true
+            }
+        ],
+        "metadata": {
+            "File": "accessors/mock/mock.go",
+            "Fn": "www.velocidex.com/golang/velociraptor/accessors/mock.MockFilesystem.Info",
+            "Line": "157"
+        },
+        "platforms": [
+            "darwin_amd64_cgo",
+            "darwin_arm64_cgo",
+            "linux_amd64_cgo",
+            "linux_amd64_cgo_sumo",
+            "linux_arm64_cgo",
+            "windows_386_cgo",
+            "windows_amd64_cgo"
+        ]
+    },
+    {
         "name": "mock_replay",
         "description": "Replay recorded calls on a mock.",
         "type": "Function",
@@ -7559,7 +7593,7 @@
         "metadata": {
             "File": "vql/networking/netcat.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/networking.NetcatPlugin.Info",
-            "Line": "150",
+            "Line": "151",
             "permissions": "NETWORK"
         },
         "platforms": [
@@ -7637,7 +7671,7 @@
             "Fn": "www.velocidex.com/golang/velociraptor/vql/server/notebooks.CreateNotebookFunction.Info",
             "Line": "115",
             "execution": "master",
-            "permissions": "COLLECT_SERVER"
+            "permissions": "NOTEBOOK_EDITOR"
         },
         "platforms": [
             "darwin_amd64_cgo",
@@ -7668,7 +7702,7 @@
         "metadata": {
             "File": "vql/server/notebooks/delete.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/server/notebooks.DeleteNotebookPlugin.Info",
-            "Line": "82",
+            "Line": "85",
             "execution": "master",
             "permissions": "SERVER_ADMIN"
         },
@@ -7708,7 +7742,7 @@
         "metadata": {
             "File": "vql/server/notebooks/export.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/server/notebooks.ExportNotebookFunction.Info",
-            "Line": "122",
+            "Line": "123",
             "execution": "master",
             "permissions": "PREPARE_RESULTS"
         },
@@ -7802,7 +7836,7 @@
             "Fn": "www.velocidex.com/golang/velociraptor/vql/server/notebooks.UpdateNotebookFunction.Info",
             "Line": "299",
             "execution": "master",
-            "permissions": "COLLECT_SERVER"
+            "permissions": "NOTEBOOK_EDITOR"
         },
         "platforms": [
             "darwin_amd64_cgo",
@@ -7858,7 +7892,7 @@
             "Fn": "www.velocidex.com/golang/velociraptor/vql/server/notebooks.UpdateNotebookCellFunction.Info",
             "Line": "180",
             "execution": "master",
-            "permissions": "COLLECT_SERVER"
+            "permissions": "NOTEBOOK_EDITOR"
         },
         "platforms": [
             "darwin_amd64_cgo",
@@ -8039,7 +8073,7 @@
         "metadata": {
             "File": "vql/server/orgs/create.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/server/orgs.OrgCreateFunction.Info",
-            "Line": "93",
+            "Line": "94",
             "execution": "master",
             "permissions": "ORG_ADMIN"
         },
@@ -8306,7 +8340,7 @@
             {
                 "name": "profile",
                 "type": "string",
-                "description": "Profile to use (see [Profile Description](https://docs.velociraptor.app/docs/forensic/binary/#profile-description))."
+                "description": "Profile to use (see [vfilter](https://github.com/Velocidex/vtypes))."
             },
             {
                 "name": "struct",
@@ -8762,7 +8796,7 @@
         "metadata": {
             "File": "vql/parsers/syslog/scanner.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/parsers/syslog.ScannerPlugin.Info",
-            "Line": "41",
+            "Line": "43",
             "permissions": "FILESYSTEM_READ"
         },
         "platforms": [
@@ -9137,7 +9171,7 @@
         "metadata": {
             "File": "vql/parsers/regexparser.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/parsers._ParseFileWithRegex.Info",
-            "Line": "186",
+            "Line": "192",
             "permissions": "FILESYSTEM_READ"
         },
         "platforms": [
@@ -9208,7 +9242,7 @@
         "metadata": {
             "File": "vql/parsers/regexparser.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/parsers._ParseStringWithRegexFunction.Info",
-            "Line": "258"
+            "Line": "265"
         },
         "platforms": [
             "darwin_amd64_cgo",
@@ -9246,7 +9280,7 @@
         "metadata": {
             "File": "vql/parsers/unified_logs/parse_unified_logs.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/parsers/unified_logs.ParseUnifiedPlugin.Info",
-            "Line": "97",
+            "Line": "101",
             "permissions": "FILESYSTEM_READ"
         },
         "platforms": [
@@ -9409,7 +9443,7 @@
         "metadata": {
             "File": "vql/parsers/yaml.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/parsers.ParseYamlFunction.Info",
-            "Line": "148",
+            "Line": "154",
             "permissions": "FILESYSTEM_READ"
         },
         "platforms": [
@@ -9997,7 +10031,7 @@
         "metadata": {
             "File": "vql/common/yara.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/common.YaraProcPlugin.Info",
-            "Line": "579",
+            "Line": "606",
             "permissions": "MACHINE_STATE"
         },
         "platforms": [
@@ -10017,7 +10051,7 @@
         "metadata": {
             "File": "accessors/process/process_address_space.go",
             "Fn": "www.velocidex.com/golang/velociraptor/accessors/process.ProcessAccessor.Describe",
-            "Line": "181",
+            "Line": "195",
             "permissions": "MACHINE_STATE"
         },
         "platforms": [
@@ -10073,7 +10107,7 @@
         "metadata": {
             "File": "vql/tools/process/tracker.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/tools/process.(*_InstallProcessTracker).Info",
-            "Line": "664"
+            "Line": "675"
         },
         "platforms": [
             "darwin_amd64_cgo",
@@ -10306,7 +10340,7 @@
         "metadata": {
             "File": "vql/golang/profile.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/golang.ProfilePlugin.Info",
-            "Line": "262",
+            "Line": "269",
             "permissions": "MACHINE_STATE"
         },
         "platforms": [
@@ -10508,7 +10542,7 @@
         "metadata": {
             "File": "vql/tools/query.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/tools.QueryPlugin.Info",
-            "Line": "334",
+            "Line": "379",
             "permissions": "IMPERSONATION,EXECVE,FILESYSTEM_WRITE,MACHINE_STATE"
         },
         "platforms": [
@@ -10764,7 +10798,7 @@
         "metadata": {
             "File": "vql/filesystem/filesystem.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/filesystem.ReadFileFunction.Info",
-            "Line": "341",
+            "Line": "351",
             "permissions": "FILESYSTEM_READ"
         },
         "platforms": [
@@ -10809,7 +10843,7 @@
         "metadata": {
             "File": "vql/filesystem/filesystem.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/filesystem.ReadFilePlugin.Info",
-            "Line": "276",
+            "Line": "282",
             "permissions": "FILESYSTEM_READ"
         },
         "platforms": [
@@ -11054,7 +11088,7 @@
         "metadata": {
             "File": "vql/parsers/regexparser.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/parsers._RegexReplace.Info",
-            "Line": "325"
+            "Line": "332"
         },
         "platforms": [
             "darwin_amd64_cgo",
@@ -11093,7 +11127,7 @@
         "metadata": {
             "File": "vql/parsers/regexparser.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/parsers._RegexMap.Info",
-            "Line": "403"
+            "Line": "410"
         },
         "platforms": [
             "darwin_amd64_cgo",
@@ -11272,7 +11306,7 @@
         "metadata": {
             "File": "vql/tools/repack.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/tools.RepackFunction.Info",
-            "Line": "594",
+            "Line": "616",
             "permissions": "COLLECT_SERVER,FILESYSTEM_WRITE"
         },
         "platforms": [
@@ -11328,7 +11362,7 @@
         "metadata": {
             "File": "vql/filesystem/rm.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/filesystem._RmFunction.Info",
-            "Line": "103",
+            "Line": "101",
             "permissions": "FILESYSTEM_WRITE"
         },
         "platforms": [
@@ -11507,7 +11541,7 @@
         "metadata": {
             "File": "vql/tools/packaging/package.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/tools/packaging.CreatePackagePlugin.Info",
-            "Line": "375",
+            "Line": "368",
             "permissions": "COLLECT_SERVER,FILESYSTEM_READ,FILESYSTEM_WRITE,SERVER_ADMIN"
         },
         "platforms": [
@@ -12235,7 +12269,7 @@
         "metadata": {
             "File": "vql/tools/shell/shell_service.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/tools/shell.StartShellFunction.Info",
-            "Line": "383",
+            "Line": "418",
             "permissions": "EXECVE"
         },
         "platforms": [
@@ -12278,7 +12312,7 @@
         "metadata": {
             "File": "vql/tools/shell/session.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/tools/shell.ShellSessionControl.Info",
-            "Line": "68",
+            "Line": "73",
             "permissions": "EXECVE"
         },
         "platforms": [
@@ -12334,7 +12368,7 @@
         "metadata": {
             "File": "vql/sigma/sigma.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/sigma.SigmaPlugin.Info",
-            "Line": "136",
+            "Line": "143",
             "permissions": "MACHINE_STATE,SERVER_ADMIN,EXECVE,FILESYSTEM_READ,FILESYSTEM_WRITE"
         },
         "platforms": [
@@ -12697,7 +12731,7 @@
         "metadata": {
             "File": "vql/parsers/splitparser.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/parsers.SplitRecordParser.Info",
-            "Line": "223",
+            "Line": "229",
             "permissions": "FILESYSTEM_READ"
         },
         "platforms": [
@@ -12811,7 +12845,7 @@
         "metadata": {
             "File": "vql/server/splunk.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/server._SplunkPlugin.Info",
-            "Line": "425",
+            "Line": "429",
             "permissions": "NETWORK"
         },
         "platforms": [
@@ -13032,7 +13066,7 @@
         "metadata": {
             "File": "vql/tools/starlark.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/tools.StarlarkCompileFunction.Info",
-            "Line": "460"
+            "Line": "464"
         },
         "platforms": [
             "darwin_amd64_cgo",
@@ -13065,7 +13099,7 @@
         "metadata": {
             "File": "vql/filesystem/filesystem.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/filesystem.StatFunction.Info",
-            "Line": "442",
+            "Line": "452",
             "permissions": "FILESYSTEM_READ"
         },
         "platforms": [
@@ -13099,7 +13133,7 @@
         "metadata": {
             "File": "vql/filesystem/filesystem.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/filesystem.StatPlugin.Info",
-            "Line": "399",
+            "Line": "409",
             "permissions": "FILESYSTEM_READ"
         },
         "platforms": [
@@ -13295,7 +13329,7 @@
         "metadata": {
             "File": "vql/filesystem/tempfile.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/filesystem.TempdirFunction.Info",
-            "Line": "192",
+            "Line": "195",
             "permissions": "FILESYSTEM_WRITE"
         },
         "platforms": [
@@ -13339,7 +13373,7 @@
         "metadata": {
             "File": "vql/filesystem/tempfile.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/filesystem.TempfileFunction.Info",
-            "Line": "127",
+            "Line": "129",
             "permissions": "FILESYSTEM_WRITE"
         },
         "platforms": [
@@ -13519,7 +13553,7 @@
             "Fn": "www.velocidex.com/golang/velociraptor/vql/server/timelines.AddTimelineFunction.Info",
             "Line": "130",
             "execution": "master",
-            "permissions": "READ_RESULTS"
+            "permissions": "NOTEBOOK_EDITOR"
         },
         "platforms": [
             "darwin_amd64_cgo",
@@ -14573,7 +14607,7 @@
         "metadata": {
             "File": "vql/server/users/get.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/server/users.UserFunction.Info",
-            "Line": "70",
+            "Line": "81",
             "execution": "master"
         },
         "platforms": [
@@ -14626,7 +14660,7 @@
         "metadata": {
             "File": "vql/server/users/create.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/server/users.UserCreateFunction.Info",
-            "Line": "122",
+            "Line": "123",
             "execution": "master",
             "permissions": "SERVER_ADMIN"
         },
@@ -14844,7 +14878,7 @@
         "metadata": {
             "File": "vql/server/users/options.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/server/users.UserOptionsFunction.Info",
-            "Line": "123",
+            "Line": "130",
             "execution": "master"
         },
         "platforms": [
@@ -14997,7 +15031,7 @@
         "metadata": {
             "File": "vql/golang/verify.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/golang.VerifyFunction.Info",
-            "Line": "145"
+            "Line": "150"
         },
         "platforms": [
             "darwin_amd64_cgo",
@@ -15458,7 +15492,7 @@
         "metadata": {
             "File": "vql/parsers/json.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/parsers.WatchJsonlPlugin.Info",
-            "Line": "696",
+            "Line": "697",
             "event": "true",
             "permissions": "FILESYSTEM_READ"
         },
@@ -15535,7 +15569,7 @@
         "metadata": {
             "File": "vql/parsers/syslog/scanner.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/parsers/syslog.WatchSyslogPlugin.Info",
-            "Line": "339",
+            "Line": "344",
             "event": "true",
             "permissions": "FILESYSTEM_READ"
         },
@@ -15583,11 +15617,19 @@
         "name": "whoami",
         "description": "Returns the username that is running the query.",
         "type": "Function",
+        "version": 2,
+        "args": [
+            {
+                "name": "original",
+                "type": "bool",
+                "description": "Report the original username (before impersonation)."
+            }
+        ],
         "category": "server",
         "metadata": {
             "File": "vql/server/users/whoami.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/server/users.WhoAmIFunction.Info",
-            "Line": "26"
+            "Line": "40"
         },
         "platforms": [
             "darwin_amd64_cgo",
@@ -15772,7 +15814,7 @@
         "metadata": {
             "File": "vql/server/crypto/writer.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/server/crypto.WriteCryptFilePlugin.Info",
-            "Line": "155",
+            "Line": "159",
             "permissions": "FILESYSTEM_WRITE"
         },
         "platforms": [
@@ -15915,7 +15957,7 @@
         "metadata": {
             "File": "vql/parsers/json.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/parsers.WriteJSONPlugin.Info",
-            "Line": "682",
+            "Line": "683",
             "permissions": "FILESYSTEM_WRITE"
         },
         "platforms": [
@@ -16103,7 +16145,7 @@
         "metadata": {
             "File": "vql/common/yara.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/common.YaraScanPlugin.Info",
-            "Line": "555",
+            "Line": "582",
             "permissions": "FILESYSTEM_READ"
         },
         "platforms": [
@@ -16227,7 +16269,7 @@
         "metadata": {
             "File": "vql/common/yarax.go",
             "Fn": "www.velocidex.com/golang/velociraptor/vql/common.YaraXScanPlugin.Info",
-            "Line": "636",
+            "Line": "708",
             "permissions": "FILESYSTEM_READ,EXECVE"
         },
         "platforms": [

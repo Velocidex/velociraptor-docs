@@ -61,6 +61,10 @@ parameters:
 
 type: SERVER
 
+required_permissions:
+  - FILESYSTEM_READ
+  - SERVER_ADMIN
+
 sources:
   - query: |
       SELECT ISP(IP=_value) AS ISP,

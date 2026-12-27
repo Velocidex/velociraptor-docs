@@ -14,7 +14,7 @@ build:
 
 {{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/notebooks/update.go#L180" source_label="vql/server/notebooks/update.go:180" >}}
 
-**Required permissions:** `COLLECT_SERVER`
+**Required permissions:** `NOTEBOOK_EDITOR`
 
 Arg | Description | Type
 ----|-------------|-----

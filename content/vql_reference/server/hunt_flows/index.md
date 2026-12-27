@@ -19,7 +19,7 @@ build:
 
 
 
-{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/hunts/hunts.go#L474" source_label="vql/server/hunts/hunts.go:474" >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/hunts/hunts.go#L479" source_label="vql/server/hunts/hunts.go:479" >}}
 
 **Required permissions:** `READ_RESULTS`
 

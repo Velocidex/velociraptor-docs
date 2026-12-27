@@ -47,7 +47,7 @@ build:
 
 
 
-{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/index/index.go#L240" source_label="vql/tools/index/index.go:240" >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/index/index.go#L244" source_label="vql/tools/index/index.go:244" >}}
 
 **Required permissions:** `FILESYSTEM_WRITE`
 

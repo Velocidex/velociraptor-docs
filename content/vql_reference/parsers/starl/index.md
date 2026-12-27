@@ -37,7 +37,7 @@ build:
 
 
 
-{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/starlark.go#L460" source_label="vql/tools/starlark.go:460" >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/starlark.go#L464" source_label="vql/tools/starlark.go:464" >}}
 
 Arg | Description | Type
 ----|-------------|-----

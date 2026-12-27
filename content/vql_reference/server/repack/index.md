@@ -12,7 +12,7 @@ build:
 
 
 
-{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/repack.go#L594" source_label="vql/tools/repack.go:594" >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/repack.go#L616" source_label="vql/tools/repack.go:616" >}}
 
 **Required permissions:** `COLLECT_SERVER`, `FILESYSTEM_WRITE`
 

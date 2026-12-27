@@ -147,7 +147,7 @@ build:
 
 
 
-{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/query.go#L334" source_label="vql/tools/query.go:334" >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/query.go#L379" source_label="vql/tools/query.go:379" >}}
 
 **Required permissions:** `IMPERSONATION`, `EXECVE`, `FILESYSTEM_WRITE`, `MACHINE_STATE`
 

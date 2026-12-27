@@ -50,7 +50,7 @@ build:
 
 
 
-{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/users/options.go#L123" source_label="vql/server/users/options.go:123" >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/users/options.go#L130" source_label="vql/server/users/options.go:130" >}}
 
 Arg | Description | Type
 ----|-------------|-----

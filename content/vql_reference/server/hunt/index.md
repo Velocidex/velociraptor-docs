@@ -63,9 +63,9 @@ build:
 
 
 
-{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/hunts/create.go#L279" source_label="vql/server/hunts/create.go:279" >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/hunts/create.go#L304" source_label="vql/server/hunts/create.go:304" >}}
 
-**Required permissions:** `START_HUNT`, `ORG_ADMIN`
+**Required permissions:** `START_HUNT`
 
 Arg | Description | Type
 ----|-------------|-----
