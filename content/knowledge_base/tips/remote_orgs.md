@@ -11,7 +11,7 @@ considered a separate collections of clients.
 
 Logically, each org is stored at a different directory within the data
 store, keeping the org data separated. However all orgs are running
-within the same binary.
+within the same process.
 
 This is useful to logically separate orgs in a multi-tenancy
 deployment. The common use case of orgs are:
@@ -40,6 +40,7 @@ important problems:
    org's data. In particular this is possible if users are allowed to
    run arbitrary notebook queries. See
    https://docs.velociraptor.app/docs/deployment/security/#managing-org-access
+
 3. Since there is still a single physical server, all clients must
    connect to the same server. This does not offer any geo-diversity -
    clients close to the server have high bandwidth but clients located
@@ -135,13 +136,17 @@ When Velociraptor encounters a redirected org, the gRPC API calls are
 redirected to the remote server. The local username is forwarded to
 the remote server.
 
-{{% notice note %}}
+{{% notice note "Security considerations" %}}
 
-We assume that both servers trust the IdP to properly
-authenticate the users. On the local server, the IdP claims that the
-user is who they say they are, and the RPC call simply forwards this
-to the remote server. On the remote server, Velociraptor allows the
-caller to impersonate the calling user and so just trusts it.
+The TLDR is that the API key with impersonation and api permission is
+quivalent to a super user on the remote server. A compromised API key
+leads to the remote server compromise.
+
+We assume that both servers trust the IdP to properly authenticate the
+users. On the local server, the IdP claims that the user is who they
+say they are, and the RPC call simply forwards this to the remote
+server. On the remote server, Velociraptor allows the caller to
+impersonate the calling user and so just trusts it.
 
 This is why we need to allow the API key to have impersonation
 permissions on the remote server. Once the user is impersonated the
@@ -149,7 +154,28 @@ remote server treats the call as if the user logged into it directly -
 and so the user must have appropriate permissions on the remote system
 as well.
 
+Note that redirection implies that the API key with the impersonation
+permission (in the above example `remote`) has access to **ALL** orgs
+within the remote system. This is because it is allowed to impersonate
+any user on the remote server, including the super user, allowing it
+to switch to other orgs as well (not just the org exported). This is
+by design.
+
+For example, suppose the remote server has a user `Admin` with access to
+the exported org and another org on the same server. The `remote` API
+key can impersonate that user and launch the `query()` plugin in a
+notebook to switch to another org on behalf of the `Admin` user.
+
+Therefore, the overall effect is that a remote API key with
+impersonation permission is allowed to control the entire server, not
+just the exported org.
+
+From version 0.77.6, the impersonation permission must be explicitely
+given and is not included in the administrator role. Make sure not to
+give this role to users needlessly.
+
 {{% /notice %}}
+
 
 ## Benefits of the new architecture
 
@@ -161,3 +187,6 @@ all while restricting access to the same org data.
 At the same time, the GUI presents remote orgs natively. Users can
 switch between orgs at will, hunts can be launched across all orgs
 etc.
+
+
+Tags: #debugging #vql

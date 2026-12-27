@@ -1,10 +1,10 @@
 ---
-title: "Security Advisories fixed in release 0.77"
+title: "Release 0.77"
 summary: |
    Velociraptor 0.77 CVE analysis.
 description: |
    Velociraptor 0.77 CVE analysis.
-weight: 10
+weight: 80
 date: 2026-08-09T00:00:00Z
 no_edit: true
 noTitle: false
@@ -15,6 +15,23 @@ no_menu: true
 The Velociraptor project was lucky to receive a number of security
 advisories recently. A number of talented and experienced security
 researchers shared their findings and thorough reviews with our team.
+
+## Fixed in release 0.77.6
+
+### Permission check issues
+* [CVE-2026-155410](CVE-2026-155410) starl() lets users without NETWORK make server-side HTTP requests (SSRF)
+* [CVE-2026-155411](CVE-2026-155411) trace() exposes all orgs' recent queries and server logs without permission
+* [CVE-2026-156985](CVE-2026-156985) A child-org administrator can re-share a root-owned secret with other orgs and users
+* [CVE-2026-156986](CVE-2026-156986) Unicode bypasses the fs accessor deny list, exposing other orgs’ filestores
+* [CVE-2026-156988](CVE-2026-156988) query() lets a child-org administrator act as a root administrator
+* [CVE-2026-156989](CVE-2026-156989) timeline_add() lets a read-only user overwrite timelines
+
+### Web security
+
+* [CVE-2026-147839](CVE-2026-147839) Certs authenticator takes the username from any certificate in the client chain, not the certificate the client provided
+* [CVE-2026-156984](CVE-2026-156984) Unauthenticated stored XSS in the /debug/ log viewer
+* [CVE-2026-156987](CVE-2026-156987) http_client() error messages reveal an HTTP secret’s URL and parameters
+
 
 ## Fixed in release 0.77.5
 
@@ -135,3 +152,8 @@ To fix these issues and others, we recommend users upgrade to the
 latest [0.77.2 release](/downloads/). If you would rather not upgrade
 to the latest release, you can update to the latest build from the
 [previous 0.76.7 release](https://github.com/Velocidex/velociraptor/releases).
+
+
+## All CVEs in v0.77
+
+{{% children description=false grid-cols=1 %}}

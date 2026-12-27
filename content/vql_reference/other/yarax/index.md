@@ -26,6 +26,19 @@ description: |
   loaded, it is not unloaded again. This way you can avoid having to
   download or hash the dll until actually needed.
 
+  ### Limiting the number of hits.
+
+  At most `number` hits are reported for each file (by default
+  1). Hits are counted across all the rules, and rules are reported
+  in the order they are declared. Therefore by default only the first
+  matching rule is reported for each file.
+
+  To see hits from all the matching rules, increase `number` and
+  declare the most important rules first.
+
+  When a large file has to be read in blocks, hits from the first
+  block are reported before hits from the rest of the file.
+
 build:
   list: never
 ---
@@ -44,7 +57,7 @@ accessor|Accessor (e.g. ntfs,file)|string
 context|How many bytes to include around each hit|int
 start|The start offset to scan|uint64
 end|End scanning at this offset (100mb)|uint64
-number|Stop after this many hits (1).|int64
+number|Stop scanning each file after this many hits across all rules (1).|int64
 blocksize|Blocksize for scanning (10mb).|uint64
 key|If set use this key to cache the  yara rules.|string
 namespace|The Yara namespace to use.|string
@@ -73,5 +86,18 @@ which will be evaluated only if needed. The function should return
 the absolute path to the YaraX DLL on disk. Once the dll is
 loaded, it is not unloaded again. This way you can avoid having to
 download or hash the dll until actually needed.
+
+### Limiting the number of hits.
+
+At most `number` hits are reported for each file (by default
+1). Hits are counted across all the rules, and rules are reported
+in the order they are declared. Therefore by default only the first
+matching rule is reported for each file.
+
+To see hits from all the matching rules, increase `number` and
+declare the most important rules first.
+
+When a large file has to be read in blocks, hits from the first
+block are reported before hits from the rest of the file.
 
 

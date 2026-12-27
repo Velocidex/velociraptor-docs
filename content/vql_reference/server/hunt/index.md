@@ -63,7 +63,7 @@ build:
 
 
 
-{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/hunts/create.go#L316" source_label="vql/server/hunts/create.go:316" >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/hunts/create.go#L279" source_label="vql/server/hunts/create.go:279" >}}
 
 **Required permissions:** `START_HUNT`, `ORG_ADMIN`
 
@@ -81,6 +81,7 @@ iops_limit|Set query ops_per_sec value|float64
 max_rows|Max number of rows to fetch|uint64
 max_bytes|Max number of bytes to upload|uint64
 pause|If specified the new hunt will be in the paused state|bool
+client_limit|Schedule the hunt on at most this many clients|uint64
 include_labels|If specified only include these labels|list of string
 exclude_labels|If specified exclude these labels|list of string
 os|If specified target this OS|string
