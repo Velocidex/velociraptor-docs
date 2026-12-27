@@ -139,7 +139,7 @@ the remote server.
 {{% notice note "Security considerations" %}}
 
 The TLDR is that the API key with impersonation and api permission is
-quivalent to a super user on the remote server. A compromised API key
+equivalent to a super user on the remote server. A compromised API key
 leads to the remote server compromise.
 
 We assume that both servers trust the IdP to properly authenticate the
@@ -170,7 +170,7 @@ Therefore, the overall effect is that a remote API key with
 impersonation permission is allowed to control the entire server, not
 just the exported org.
 
-From version 0.77.6, the impersonation permission must be explicitely
+From version 0.77.6, the impersonation permission must be explicitly
 given and is not included in the administrator role. Make sure not to
 give this role to users needlessly.
 
