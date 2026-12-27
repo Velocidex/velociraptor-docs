@@ -15,7 +15,7 @@ build:
 
 
 
-{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/filesystem/tempfile.go#L127" source_label="vql/filesystem/tempfile.go:127" >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/filesystem/tempfile.go#L129" source_label="vql/filesystem/tempfile.go:129" >}}
 
 **Required permissions:** `FILESYSTEM_WRITE`
 

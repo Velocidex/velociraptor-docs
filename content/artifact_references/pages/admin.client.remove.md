@@ -32,6 +32,10 @@ description: |
 
 type: SERVER
 
+required_permissions:
+  - READ_RESULTS
+  - SERVER_ADMIN
+
 parameters:
   - name: Age
     description: Remove clients older than this many days

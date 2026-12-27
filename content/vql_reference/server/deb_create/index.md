@@ -12,7 +12,7 @@ build:
 
 
 
-{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/packaging/package.go#L375" source_label="vql/tools/packaging/package.go:375" >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/packaging/package.go#L368" source_label="vql/tools/packaging/package.go:368" >}}
 
 **Required permissions:** `COLLECT_SERVER`, `FILESYSTEM_READ`, `FILESYSTEM_WRITE`, `SERVER_ADMIN`
 

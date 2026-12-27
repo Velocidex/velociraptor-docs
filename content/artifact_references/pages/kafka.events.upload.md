@@ -81,6 +81,11 @@ description: |
 
 type: SERVER_EVENT
 
+required_permissions:
+  - MACHINE_STATE
+  - NETWORK
+  - READ_RESULTS
+
 parameters:
   - name: Brokers
     description: Comma separated Kafka brokers (host:port). Used only when KafkaSecret is empty.

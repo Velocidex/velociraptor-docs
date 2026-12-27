@@ -14,7 +14,7 @@ build:
 
 {{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/timelines/create.go#L130" source_label="vql/server/timelines/create.go:130" >}}
 
-**Required permissions:** `READ_RESULTS`
+**Required permissions:** `NOTEBOOK_EDITOR`
 
 Arg | Description | Type
 ----|-------------|-----

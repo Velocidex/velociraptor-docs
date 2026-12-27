@@ -50,7 +50,7 @@ build:
 
 
 
-{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/syslog/scanner.go#L339" source_label="vql/parsers/syslog/scanner.go:339" >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/syslog/scanner.go#L344" source_label="vql/parsers/syslog/scanner.go:344" >}}
 
 **Required permissions:** `FILESYSTEM_READ`
 

@@ -16,7 +16,7 @@ build:
 
 
 
-{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/flows/flows.go#L140" source_label="vql/server/flows/flows.go:140" >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/flows/flows.go#L142" source_label="vql/server/flows/flows.go:142" >}}
 
 **Required permissions:** `READ_RESULTS`
 

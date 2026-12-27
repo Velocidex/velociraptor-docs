@@ -34,6 +34,12 @@ description: |
 
 type: SERVER_EVENT
 
+required_permissions:
+  - LABEL_CLIENT
+  - NETWORK
+  - READ_RESULTS
+  - SERVER_ADMIN
+
 parameters:
   - name: LabelGroup
     default: Slack

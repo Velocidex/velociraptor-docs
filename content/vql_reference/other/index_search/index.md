@@ -12,7 +12,7 @@ build:
 
 
 
-{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/index/index.go#L358" source_label="vql/tools/index/index.go:358" >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/index/index.go#L362" source_label="vql/tools/index/index.go:362" >}}
 
 **Required permissions:** `FILESYSTEM_READ`
 

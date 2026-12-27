@@ -20,7 +20,7 @@ build:
 
 
 
-{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/filesystem/filesystem.go#L341" source_label="vql/filesystem/filesystem.go:341" >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/filesystem/filesystem.go#L351" source_label="vql/filesystem/filesystem.go:351" >}}
 
 **Required permissions:** `FILESYSTEM_READ`
 
@@ -36,7 +36,7 @@ Read a file into a string.
 
 
 
-{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/filesystem/filesystem.go#L276" source_label="vql/filesystem/filesystem.go:276" >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/filesystem/filesystem.go#L282" source_label="vql/filesystem/filesystem.go:282" >}}
 
 **Required permissions:** `FILESYSTEM_READ`
 

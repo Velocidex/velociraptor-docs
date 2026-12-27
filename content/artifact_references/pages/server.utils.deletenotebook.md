@@ -22,6 +22,9 @@ description: |
 
 type: SERVER
 
+required_permissions:
+  - SERVER_ADMIN
+
 parameters:
   - name: NotebookId
     description: The ID of the notebook to remove.

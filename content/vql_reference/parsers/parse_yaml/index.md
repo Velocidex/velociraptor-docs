@@ -12,7 +12,7 @@ build:
 
 
 
-{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/yaml.go#L148" source_label="vql/parsers/yaml.go:148" >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/yaml.go#L154" source_label="vql/parsers/yaml.go:154" >}}
 
 **Required permissions:** `FILESYSTEM_READ`
 

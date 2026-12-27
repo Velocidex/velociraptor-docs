@@ -15,7 +15,7 @@ build:
 
 
 
-{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/common/env.go#L84" source_label="vql/common/env.go:84" >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/common/env.go#L86" source_label="vql/common/env.go:86" >}}
 
 **Required permissions:** `MACHINE_STATE`
 
@@ -29,7 +29,7 @@ Get an environment variable.
 
 
 
-{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/common/env.go#L161" source_label="vql/common/env.go:161" >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/common/env.go#L163" source_label="vql/common/env.go:163" >}}
 
 **Required permissions:** `MACHINE_STATE`
 

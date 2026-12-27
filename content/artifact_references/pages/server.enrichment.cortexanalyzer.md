@@ -45,6 +45,10 @@ author: Wes Lambert - @therealwlambert
 
 type: SERVER
 
+required_permissions:
+  - NETWORK
+  - SERVER_ADMIN
+
 parameters:
    - name: Observable
      description: Data to be analyzed by Cortex

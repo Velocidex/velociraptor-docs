@@ -61,7 +61,7 @@ build:
 
 
 
-{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/shell/execve.go#L395" source_label="vql/tools/shell/execve.go:395" >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/shell/execve.go#L396" source_label="vql/tools/shell/execve.go:396" >}}
 
 **Required permissions:** `EXECVE`
 

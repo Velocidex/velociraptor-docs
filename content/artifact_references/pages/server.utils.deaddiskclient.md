@@ -60,6 +60,12 @@ description: |
 
 type: SERVER
 
+required_permissions:
+  - EXECVE
+  - FILESYSTEM_READ
+  - FILESYSTEM_WRITE
+  - MACHINE_STATE
+
 resources:
   timeout: 3600
 

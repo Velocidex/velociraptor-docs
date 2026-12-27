@@ -46,6 +46,10 @@ type: SERVER
 
 required_permissions:
 - SERVER_ADMIN
+- ARTIFACT_WRITER
+- FILESYSTEM_READ
+- NETWORK
+- SERVER_ARTIFACT_WRITER
 
 parameters:
   - name: Details

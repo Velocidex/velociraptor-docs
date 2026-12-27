@@ -87,7 +87,7 @@ build:
 
 
 
-{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/flows/create.go#L193" source_label="vql/server/flows/create.go:193" >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/flows/create.go#L204" source_label="vql/server/flows/create.go:204" >}}
 
 **Required permissions:** `COLLECT_CLIENT`, `COLLECT_SERVER`, `COLLECT_BASIC`
 

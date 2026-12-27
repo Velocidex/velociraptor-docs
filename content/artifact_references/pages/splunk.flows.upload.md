@@ -137,6 +137,10 @@ description: |
 
 type: SERVER_EVENT
 
+required_permissions:
+  - NETWORK
+  - READ_RESULTS
+
 parameters:
    - name: ArtifactNameRegex
      default: "."

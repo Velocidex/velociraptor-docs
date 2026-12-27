@@ -12,7 +12,7 @@ build:
 
 
 
-{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/js.go#L214" source_label="vql/tools/js.go:214" >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/js.go#L253" source_label="vql/tools/js.go:253" >}}
 
 Arg | Description | Type
 ----|-------------|-----

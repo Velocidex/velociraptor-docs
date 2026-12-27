@@ -1,5 +1,35 @@
 [
     {
+        "title": "Generic.Forensics.StarShieldLevelDB",
+        "author": "Ziqi",
+        "description": "Performs strictly read-only offline triage and historical record recovery on\nChromium and Electron (`Chrome`, `Edge`, `Brave`, `Microsoft Teams`, `Slack`,\nand browser extensions) LevelDB directories (`.log` WAL, Snappy `.ldb`\n`SSTable` blocks, and `MANIFEST` `VersionEdit` logs), as well as container\nrevision pre-screening on disputed `PDF`, `PNG`, and `JPEG` files using the\nreproducible single-file `starshield.pyz` (`v0.4.1`, zero third-party\ndependencies, `Python >= 3.10` standard library only).",
+        "link": "/exchange/artifacts/pages/generic.forensics.starshieldleveldb",
+        "tags": [],
+        "author_link": "https://github.com/Ziqi",
+        "author_avatar": "https://avatars.githubusercontent.com/u/2196305?v=4",
+        "date": "2026-12-15"
+    },
+    {
+        "title": "Generic.Detection.GitConfigExecution",
+        "author": "monperrus",
+        "description": "Finds Git repositories whose own configuration makes Git run a program,\nand flags those where the program is stored inside the repository itself.",
+        "link": "/exchange/artifacts/pages/generic.detection.gitconfigexecution",
+        "tags": [],
+        "author_link": "https://github.com/monperrus",
+        "author_avatar": "https://avatars.githubusercontent.com/u/803666?v=4",
+        "date": "2026-12-14"
+    },
+    {
+        "title": "Generic.Forensics.HashSameness",
+        "author": "CiceroAgustinho",
+        "description": "Checks, on the endpoint, whether files still match the digests recorded\nwhen they were acquired (sameness of digital evidence).",
+        "link": "/exchange/artifacts/pages/generic.forensics.hashsameness",
+        "tags": [],
+        "author_link": "https://github.com/CiceroAgustinho",
+        "author_avatar": "https://avatars.githubusercontent.com/u/79094768?v=4",
+        "date": "2026-12-14"
+    },
+    {
         "title": "Windows.Detection.NemesIIS",
         "author": "mgreen27",
         "description": "Detection for the December 2026 IIS vulnerabilities:",
@@ -7,6 +37,9 @@
         "tags": [
             "const",
             "endif",
+            "if",
+            "const",
+            "externalsource",
             "fields",
             "fields"
         ],

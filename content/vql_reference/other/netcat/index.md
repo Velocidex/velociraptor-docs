@@ -12,7 +12,7 @@ build:
 
 
 
-{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/networking/netcat.go#L150" source_label="vql/networking/netcat.go:150" >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/networking/netcat.go#L151" source_label="vql/networking/netcat.go:151" >}}
 
 **Required permissions:** `NETWORK`
 

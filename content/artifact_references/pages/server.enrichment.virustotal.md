@@ -51,6 +51,10 @@ description: |
 
 type: SERVER
 
+required_permissions:
+  - NETWORK
+  - SERVER_ADMIN
+
 parameters:
     - name: QueryType
       type: choices

@@ -55,7 +55,8 @@ parameters:
 sources:
   - query: |
         SELECT * FROM foreach(
-          row={ SELECT * FROM Artifact.Windows.Detection.PsexecService() },
+          row={ SELECT * FROM Artifact.Windows.Detection.PsexecService(
+                    yaraRule=yaraRule) },
           query={
              SELECT ServiceName, PathName, Modified, FileSize, Timestamp,
                     ServiceType, ChildProcess, Stdout, Stderr FROM execve(
