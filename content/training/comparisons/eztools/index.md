@@ -2,6 +2,7 @@
 ---
 title: EZ Tools
 menutitle: EZ Tools
+icon: cursor-click
 ---
 
 ## AmCacheParser

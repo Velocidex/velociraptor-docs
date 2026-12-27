@@ -2,6 +2,7 @@
 ---
 title: RawCopy
 menutitle: RawCopy
+icon: copy
 ---
 
 ## RawCopy
