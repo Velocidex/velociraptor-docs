@@ -105,9 +105,9 @@ or
 ```
 
 The output file will be automatically named to reflect the version and
-architecture of the new Velociraptor version, but you can choose any
-file name you want and specify it with the `--output <your_file_name>`
-flag.
+architecture of the new Velociraptor version. By default it is written to
+the current directory; use `--output <directory>` to write it to a
+different (existing) directory instead.
 
 ### 2. Run the upgrade
 
