@@ -303,6 +303,16 @@ $ ls -l *.deb
 -rw-rw-r-- 1 me me 27429604 Mar 28 16:32 velociraptor_server__minion_minion.velocidex-training.com-8100_0.74.1_amd64.deb
 ```
 
+For RPM-based servers, the equivalent `rpm` packaging command creates
+the same pair of packages in RPM format:
+
+```console
+$ ./velociraptor --config server.config.yaml rpm server
+$ ls *.rpm
+velociraptor-server-master-0.77.6.x86_64-master.velocidex-training.com-8000.rpm
+velociraptor-server-minion-0.77.6.x86_64-minion.velocidex-training.com-8100.rpm
+```
+
 Each of these packages should be deployed on their own virtual
 machine instances.  Each VM should be built with the same EFS volume
 mounted on `/opt/velociraptor`.
