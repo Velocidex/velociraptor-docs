@@ -543,10 +543,11 @@ deployment, so you need to protect it with strong user authentication.
 Within Velociraptor, the user is central and is associated with a set
 of roles and permissions that control what the user can do.
 
-Users and permissions are managed in the **Users** screen, which is
-visible to administrators.
+Users and permissions are managed in the
+[**Users** screen](/docs/gui/user_management/),
+which is visible to administrators.
 
-![Managing User Permissions](user_management.png)
+![Accessing the Users screen](users-page.svg)
 
 Velociraptor offers a number of options to authenticate users into the
 GUI. The type of authenticator is specified in the
@@ -575,15 +576,10 @@ GUI:
 
 #### Adding a new user
 
-To add a new user, the GUI can be used by clicking on the `+` icon and
-setting a user name.
-
-![Adding a new user](user_adding.png)
-
-By default the user is added to the selected org with the `Read Only`
-role. You can assign the new user to any number of orgs using the GUI
-
-![Assign a new user to orgs](user_assign_org.png)
+See [Add a user](/docs/gui/user_management/#add-a-user) for how to create an
+account in the GUI, and
+[Assign a user to organizations](/docs/gui/user_management/#assign-a-user-to-organizations)
+for assigning it to orgs.
 
 #### Roles and permissions
 
@@ -596,12 +592,9 @@ role name. Assigning a role gives the user the permissions in that role; it does
 not prevent you from granting additional permissions. `READ_RESULTS` is required
 to log into the GUI.
 
-![Assign Roles and Permissions to a user](user_assign_roles.png)
-
-In this screenshot, `testuser` has the **Read Only** role, which lets them read
-collected results. The user also has the **Label Clients** permission, so they
-can label clients. This combination is not a built-in role; it is a role plus
-one extra permission.
+See
+[Change roles and permissions](/docs/gui/user_management/#change-roles-and-permissions)
+for how to assign roles and extra permissions in the GUI.
 
 Roles and permissions are scoped to an org. A user can have different roles in
 different orgs. ACLs apply at the org level, not to individual clients or flows.
@@ -609,7 +602,8 @@ different orgs. ACLs apply at the org level, not to individual clients or flows.
 ##### Choosing a role
 
 Use this table as a starting point. The capability matrix shows what each role
-grants on its own, and the [full matrix](#full-permission-matrix) lists the exact
+grants on its own, and the
+[Roles vs Permissions matrix](#roles-vs-permissions-matrix) lists the exact
 permissions.
 
 | Start with... | If you need to... |
@@ -618,7 +612,7 @@ permissions.
 | Analyst<br>(`analyst`) | Query existing results and use notebooks. Cannot start new collections. |
 | Investigator<br>(`investigator`) | Collect client artifacts and start hunts. Cannot collect server artifacts or write artifacts. |
 | Artifact Writer<br>(`artifact_writer`) | Author or modify artifacts.<br>Effectively administrator-equivalent. Grant it only to trusted administrators.<br>Does not grant GUI login by itself; add `READ_RESULTS` if the user also needs access via the GUI. |
-| Organization Administrator<br>(`org_admin`) | Manage organizations and users across the deployment.<br>Can create and delete organizations and grant or revoke roles in any organization.<br>Add `READ_RESULTS` if the user also needs access via the GUI. |
+| Organization Administrator<br>(`org_admin`) | Manage organizations and users across the deployment.<br>Can create and delete organizations and grant or revoke roles in any organization.<br>Only exists in the root org.<br>Add `READ_RESULTS` if the user also needs access via the GUI. |
 | Server Administrator<br>(`administrator`) | Full control of the organizations where the role is assigned.<br>Can run server VQL, reconfigure the server, and manage users and role assignments there. |
 | API Client<br>(`api`) | Access the [server API](/docs/server_automation/server_api/).<br>The API Client role is separate from Server Administrator and every other role. Add it to a user's existing role when they need API access. |
 
@@ -634,9 +628,11 @@ permissions.
 > In a non-root organization, it is an administrator for that organization only.
 > In the root organization, the role also grants `ORG_ADMIN`, so a root-org
 > Server Administrator can manage users and role assignments across all
-> organizations and create or delete organizations. `SERVER_ADMIN` itself
-> remains scoped to the root organization, but because this role can grant roles
-> in any organization, it can also give itself Server Administrator in a
+> organizations and create or delete organizations. Every permission is
+> evaluated per org, so the root assignment only covers the root org. The
+> cross-org powers come from the `ORG_ADMIN` permission that the role also
+> grants in the root org. Because it holds `ORG_ADMIN`, a root-org Server
+> Administrator can also grant itself the Server Administrator role in a
 > non-root organization. Treat a root-org Server Administrator as a global
 > administrator.
 >
@@ -725,7 +721,7 @@ role grants it because it must be scoped to specific queues. See
 | `EXECVE` | Run the `execve()` command. |
 | `NOTEBOOK_EDITOR` | Change notebooks and cells. |
 | `SERVER_ADMIN` | Manage server configuration, users, and role assignments in the org. |
-| `ORG_ADMIN` | Create and delete orgs, and manage users and role assignments across orgs. |
+| `ORG_ADMIN` | Create and delete orgs, and manage users and role assignments across orgs. Only meaningful in the root org. |
 | `IMPERSONATION` | Specify a different username for the `query()` plugin. |
 | `FILESYSTEM_READ` | Read arbitrary files from the server filesystem. |
 | `FILESYSTEM_WRITE` | Create files on the server filesystem. |
@@ -796,7 +792,8 @@ probably not an ACL-related issue.
 ##### Granting and changing roles
 
 Roles and permissions can be changed in the
-[GUI's user management screen](#gui-users). Changes apply immediately.
+[GUI's user management screen](/docs/gui/user_management/#change-roles-and-permissions).
+Changes apply immediately.
 
 From the command line, `acl grant` replaces the principal's roles by default:
 
@@ -910,7 +907,7 @@ Velociraptor treats server audit events as another event query called
 `Server.Audit.Logs`, so you can view it as another server event
 artifact in the interface.
 
-![Viewing server audit logs](viewing_audit_logs.png)
+![Viewing server audit logs](audit-log.png)
 
 The audit event is divided into fixed fields (`ServerTime`,
 `operation` and `principal`) and a variable column `details` with
@@ -944,27 +941,25 @@ to manage the passwords.
 Velociraptor stores the password hashes and salts in the filestore for
 each user and verifies them on each HTTP request.
 
-When basic authentication is configured, a user can update their own
-password using the GUI
-
-![Updating a user's own password](updating_own_password.png)
-
-Sometimes administrators need to update another user's password. This
-can be done from the user management screen.
-
-![Updating another user's password](updating_user_password.png)
+When basic authentication is configured, a user can change their own
+password from the
+[User Preferences](/docs/gui/user_preferences/#changing-your-own-password)
+screen, and an administrator can reset another user's password from the
+[user management screen](/docs/gui/user_management/#reset-another-users-password).
 
 Password management is deliberately limited in scope, because
 production servers should use an external authentication service, such
 as OIDC.
 
 > [!WARNING] Org separation with Basic authentication
-> When using Basic authentication, any Velociraptor admin can reset any
-> user's password, regardless of whether the user "belongs" in their
-> org (administrators for a non-root org can add any user to their org).
-> Basic authentication cannot be used in environments that
-> require strong org user separation with untrusted non-root org
-> administrators.
+> When using Basic authentication, a Server Administrator in any org, or an
+> Organization Administrator in the root org, can reset any user's password,
+> regardless of whether the user "belongs" in their org. This is an unavoidable
+> design consequence of allowing a Server Administrator to add accounts to
+> their org: a Server Administrator in a child org can add an account from
+> another org to their own org and then reset its password. Basic
+> authentication cannot be used in environments that require strong org user
+> separation with untrusted non-root org administrators.
 
 Passwords enforced through `Basic` authentication are salted and
 hashed with SHA-256 once per HTTP request for speed. Use this only for
@@ -1098,7 +1093,8 @@ ability to make API calls. Any applications using that API user
 must be configured to use a new account with a new key.
 
 API client accounts can alternatively have their roles and permissions
-revoked in the **User Management** screen.
+revoked in the
+[**Users** screen](/docs/gui/user_management/#change-roles-and-permissions).
 
 Leaving the user account in place with no roles assigned is still
 risky, because someone could accidentally grant permissions to it.
