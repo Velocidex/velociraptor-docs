@@ -12,7 +12,7 @@ precondition: SELECT OS FROM info() WHERE OS = 'linux'
 parameters:
 - name: AnacronFiles
   default: |
-    ["/etc/anacrontab,/etc/cron.daily/*","/etc/cron.hourly/*","/etc/cron.monthly/*",
+    ["/etc/anacrontab","/etc/cron.daily/*","/etc/cron.hourly/*","/etc/cron.monthly/*",
      "/etc/cron.weekly/*","/var/spool/anacron/cron.daily","/var/spool/anacron/cron.hourly", 
      "/var/spool/anacron/cron.monthly","/var/spool/anacron/cron.weekly"]
 
@@ -21,7 +21,7 @@ parameters:
 
 - name: LinuxCronTabs
   default: |
-    ["/etc/crontab","/etc/cron.d/*","/var/spool/cron"]
+    ["/etc/crontab","/etc/cron.d/*","/var/spool/cron/**"]
 
 - name: LinuxSystemdServices
   default: |
@@ -46,7 +46,7 @@ parameters:
      "/lib/systemd/user/*.timer","/run/systemd/generator.early/*.timer",
      "/run/systemd/generator.late/*.timer","/run/systemd/generator/*.timer",
      "/run/systemd/system.control/*.timer","/run/systemd/systemd.attached/*.timer",
-     "/run/systemd/system/*.timer,/run/systemd/transient/*.timer","/run/systemd/user/*.timer",
+     "/run/systemd/system/*.timer","/run/systemd/transient/*.timer","/run/systemd/user/*.timer",
      "/run/user/*/systemd/generator.early/*.timer","/run/user/*/systemd/generator.late/*.timer",
      "/run/user/*/systemd/generator/*.timer","/run/user/*/systemd/transient/*.timer",
      "/run/user/*/systemd/user.control/*.timer","/run/user/*/systemd/user/*.timer",
@@ -61,7 +61,7 @@ parameters:
 
 - name: XDGAutostartEntries
   default: |
-    ["/etc/rc.local","/etc/rc*.d","/etc/rc*.d/*","/etc/rc.d/rc*.d/*","/etc/rc.d/init.d/*"]
+    ["/etc/xdg/autostart/*.desktop","/{root,home/*}/.config/autostart/*.desktop"]
 
 sources:
 - name: uploadAnacronFiles
@@ -77,6 +77,13 @@ sources:
            Mtime,
            upload(file=OSPath) AS Upload
     FROM glob(globs=LinuxAtJobs)
+
+- name: uploadLinuxCronTabs
+  query: |
+    SELECT OSPath,
+           Mtime,
+           upload(file=OSPath) AS Upload
+    FROM glob(globs=parse_json_array(data=LinuxCronTabs))
 
 - name: uploadLinuxSystemdServices
   query: |
