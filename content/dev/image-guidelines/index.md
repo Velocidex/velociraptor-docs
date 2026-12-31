@@ -305,6 +305,12 @@ instance* of the `.excalidraw` file. If you find yourself needing to edit a SVG
 image and there is no `.excalidraw` file alongside it, then you should be able
 to find it be doing a search of the repo for the base filename.
 
+If you reuse an Excalidraw-exported SVG in another page bundle, copy only the
+`.svg` file and leave the `.excalidraw` source in its original bundle. The
+missing `.excalidraw` next to a copied SVG is intentional: it tells editors that
+the authoritative source file lives elsewhere in the repo and keeps a single
+source for each Excalidraw image.
+
 > [!NOTE] Regardless of the export format, remember to also save a copy of the
 > drawing in Excalidraw format so that others can edit it in future, if
 > necessary.
