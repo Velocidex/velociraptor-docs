@@ -12,7 +12,7 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/users/message.go#L175" source_label="vql/server/users/message.go:175" >}}
 
 Arg | Description | Type
 ----|-------------|-----

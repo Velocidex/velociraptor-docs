@@ -34,6 +34,9 @@ description: |
 
 type: SERVER
 
+required_permissions:
+  - START_HUNT
+
 parameters:
   - name: HuntId
   - name: ClientId

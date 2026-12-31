@@ -12,7 +12,7 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/common/dedup.go#L99" source_label="vql/common/dedup.go:99" >}}
 
 Arg | Description | Type
 ----|-------------|-----

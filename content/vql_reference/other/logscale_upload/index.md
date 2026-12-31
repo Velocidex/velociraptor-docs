@@ -12,7 +12,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/logscale/plugin.go#L266" source_label="vql/tools/logscale/plugin.go:266" >}}
+
+**Required permissions:** `NETWORK`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -29,9 +31,6 @@ event_batch_size|Items to batch before post (default: 2000)|int
 tag_fields|Name of fields to be used as tags. Fields can be renamed using =<newname>|list of string
 stats_interval|Interval, in seconds, to post statistics to the log (default: 600, 0 to disable)|int
 debug|Enable verbose logging.|bool
-
-**Required permissions:** `NETWORK`
-
 ### Description
 
 Upload rows to LogScale ingestion server.

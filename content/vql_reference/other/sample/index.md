@@ -16,7 +16,7 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/common/sampler.go#L61" source_label="vql/common/sampler.go:61" >}}
 
 Arg | Description | Type
 ----|-------------|-----

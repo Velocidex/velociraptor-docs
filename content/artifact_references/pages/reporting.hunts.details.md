@@ -24,6 +24,9 @@ description: |
 
 type: SERVER
 
+required_permissions:
+  - READ_RESULTS
+
 parameters:
   - name: ArtifactRegex
     type: regex

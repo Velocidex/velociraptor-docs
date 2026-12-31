@@ -12,7 +12,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/remapping/remapping.go#L115" source_label="vql/remapping/remapping.go:115" >}}
 
 Arg | Description | Type
 ----|-------------|-----

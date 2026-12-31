@@ -19,7 +19,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/hunts/hunts.go#L383" source_label="vql/server/hunts/hunts.go:383" >}}
+
+**Required permissions:** `READ_RESULTS`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -28,9 +30,6 @@ source|An optional source within the artifact.|string
 hunt_id|The hunt id to read.|string (required)
 brief|If set we return less columns (deprecated).|bool
 orgs|If set we combine results from all orgs.|list of string
-
-**Required permissions:** `READ_RESULTS`
-
 ### Description
 
 Retrieve the results of a hunt.

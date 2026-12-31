@@ -381,8 +381,9 @@ or
 ```
 
 The output file will be automatically named to include the version and
-architecture, but you can choose any file name you want and specify it with the
-`--output <your_file_name>` flag.
+architecture. By default it is written to the current directory; use
+`--output <directory>` to write it to a different (existing) directory
+instead.
 
 If you did not perform the previous steps on your server then you will need to
 copy the server installation file to your server.

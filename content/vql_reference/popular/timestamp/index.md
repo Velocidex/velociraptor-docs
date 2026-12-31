@@ -127,7 +127,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/functions/time.go#L154" source_label="vql/functions/time.go:154" >}}
 
 Arg | Description | Type
 ----|-------------|-----

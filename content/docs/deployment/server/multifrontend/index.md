@@ -303,6 +303,40 @@ $ ls -l *.deb
 -rw-rw-r-- 1 me me 27429604 Mar 28 16:32 velociraptor_server__minion_minion.velocidex-training.com-8100_0.74.1_amd64.deb
 ```
 
+For RPM-based servers, the equivalent `rpm` packaging command creates
+the same pair of packages in RPM format:
+
+```console
+$ ./velociraptor --config server.config.yaml rpm server
+$ ls *.rpm
+velociraptor-server-master-0.77.6.x86_64-master.velocidex-training.com-8000.rpm
+velociraptor-server-minion-0.77.6.x86_64-minion.velocidex-training.com-8100.rpm
+```
+
 Each of these packages should be deployed on their own virtual
 machine instances.  Each VM should be built with the same EFS volume
 mounted on `/opt/velociraptor`.
+
+## Health check endpoint
+
+Each frontend answers `GET /healthz` on its frontend port (8000 by
+default, or the `bind_port` of each entry in `ExtraFrontends`), not
+on the GUI port unless the two share one port. With autocert the
+frontend listens on port 443, and with `Frontend.use_plain_http` the
+URL starts with `http://`. If `Frontend.base_path` is set, the path
+is `<base_path>/healthz`.
+
+The response has an empty body:
+
+- `200` while the frontend is listening. It does not check the
+  datastore, so a minion that has lost its connection to the master
+  still returns `200`.
+- `503`, or a refused connection, once the frontend starts shutting
+  down.
+
+A load balancer can use it to take a frontend out of rotation, for
+example:
+
+```bash
+curl -sk -o /dev/null -w '%{http_code}\n' https://minion.velocidex-training.com:8100/healthz
+```

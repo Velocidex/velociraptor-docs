@@ -39,6 +39,9 @@ parameters:
 
 required_permissions:
   - SERVER_ADMIN
+  - FILESYSTEM_WRITE
+  - PREPARE_RESULTS
+  - READ_RESULTS
 
 sources:
   - query: |

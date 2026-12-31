@@ -1,6 +1,6 @@
 ---
 title: Linux.Sys.LastUserLogin
-description: "Parses system WTMP files. These indicate when users last logged in.\n"
+description: "Parses system WTMP files. These indicate when users last logged in."
 type: docs-no-toc
 hidden: true
 sitemap:
@@ -12,6 +12,11 @@ build:
 
 Parses system WTMP files. These indicate when users last logged in.
 
+Systems that have moved to `wtmpdb` (a Y2038-safe, SQLite based
+replacement for wtmp, e.g. openSUSE MicroOS and Tumbleweed) keep
+this information in `/var/lib/wtmpdb/wtmp.db` instead. Those
+databases are parsed too, see the `wtmpdbGlobs` parameter.
+
 
 ---
 
@@ -20,9 +25,20 @@ name: Linux.Sys.LastUserLogin
 description: |
   Parses system WTMP files. These indicate when users last logged in.
 
+  Systems that have moved to `wtmpdb` (a Y2038-safe, SQLite based
+  replacement for wtmp, e.g. openSUSE MicroOS and Tumbleweed) keep
+  this information in `/var/lib/wtmpdb/wtmp.db` instead. Those
+  databases are parsed too, see the `wtmpdbGlobs` parameter.
+
 parameters:
   - name: wtmpGlobs
     default: /var/log/wtmp*
+
+  - name: wtmpdbGlobs
+    default: /var/lib/wtmpdb/wtmp*.db
+    description: |
+      Glob for `wtmpdb` SQLite databases (including rotated copies).
+      Set to an empty string to skip `wtmpdb`.
 
   - name: MaxCount
     default: 10000
@@ -55,6 +71,10 @@ export: |
   LET FilterLookup = dict(
      `Interactive Sessions`="USER_PROCESS|LOGIN_PROCESS",
      `All Sessions`="RUN_LVL|BOOT_TIME|INIT_PROCESS|LOGIN_PROCESS|USER_PROCESS")
+
+  // The Type column of the wtmpdb database, named to match the
+  // ut_type values of the binary wtmp format.
+  LET WtmpdbTypes = dict(`0`="EMPTY", `1`="BOOT_TIME", `2`="RUN_LVL", `3`="USER_PROCESS")
 
   LET wtmpProfile <= '''
   [
@@ -92,7 +112,6 @@ export: |
         }],
         ["ut_ip_address", 348, "int64"],
       ]]
-    ]]
     ]'''
 
 sources:
@@ -129,7 +148,7 @@ sources:
       })
       Order by logout_time DESC
 
-      SELECT * FROM foreach(row=parsed,
+      LET wtmp_logins = SELECT * FROM foreach(row=parsed,
       query={
          SELECT * FROM foreach(row=Parsed.records,
          query={
@@ -155,6 +174,29 @@ sources:
             AND login_time > start_time
         })
       })
+
+      // wtmpdb stores Login and Logout as microseconds since the
+      // epoch, and Logout is NULL for sessions that are still open.
+      LET wtmpdb_logins = SELECT * FROM foreach(
+        row={
+          SELECT OSPath FROM glob(globs=split(string=wtmpdbGlobs, sep=","))
+        },
+        query={
+          SELECT OSPath,
+                 get(item=WtmpdbTypes, field=str(str=Type)) || Type AS login_Type,
+                 User AS login_User,
+                 RemoteHost AS login_Host,
+                 TTY AS login_Terminal,
+                 Service AS login_Service,
+                 timestamp(epoch=Login / 1000000.0) AS login_time,
+                 if(condition=Logout, then=timestamp(epoch=Logout / 1000000.0)) AS logout_time
+          FROM sqlite(file=OSPath, query="SELECT Type, User, Login, Logout, TTY, RemoteHost, Service FROM wtmp")
+          WHERE login_Type =~ LoginType
+            AND NOT login_User =~ excluded_users
+            AND login_time > start_time
+        })
+
+      SELECT * FROM chain(wtmp=wtmp_logins, wtmpdb=wtmpdb_logins)
 ````
 
 

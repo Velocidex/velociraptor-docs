@@ -17,7 +17,9 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/inventory.go#L139" source_label="vql/server/inventory.go:139" >}}
+
+**Required permissions:** `SERVER_ADMIN`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -29,9 +31,6 @@ filename|The name of the file on the endpoint|string
 version||string
 file|An optional file to upload|OSPath
 accessor|The accessor to use to read the file.|string
-
-**Required permissions:** `SERVER_ADMIN`
-
 ### Description
 
 Add or reconfigure a tool into the inventory.

@@ -18,14 +18,13 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/pslist/pslist.go#L21" source_label="vql/pslist/pslist.go:21" >}}
+
+**Required permissions:** `MACHINE_STATE`
 
 Arg | Description | Type
 ----|-------------|-----
 pid|A process ID to list. If not provided list all processes.|int64
-
-**Required permissions:** `MACHINE_STATE`
-
 ### Description
 
 Enumerate running processes.

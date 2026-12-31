@@ -8,6 +8,37 @@ import yaml
 import textwrap
 
 pararegex = re.compile(r"^(.+?)\n\n", re.I | re.M | re.S)
+
+# Base URL for source links. The VQL reference tracks Velociraptor's master
+# branch, and metadata.File/Line in vql.yaml are generated from that tree.
+REPOSITORY_URL = "https://github.com/Velocidex/velociraptor/blob/master"
+
+# Build targets reported by `velociraptor vql export` (see getPlatforms() in
+# bin/vql.go upstream). Used to collapse the common "available everywhere"
+# case into a single "Platforms: All" pill.
+ALL_PLATFORMS = frozenset([
+    "darwin_amd64_cgo",
+    "darwin_arm64_cgo",
+    "linux_amd64_cgo",
+    "linux_amd64_cgo_sumo",
+    "linux_arm64_cgo",
+    "windows_386_cgo",
+    "windows_amd64_cgo",
+])
+
+PLATFORM_OS = {
+    "darwin": ("macOS", "apple"),
+    "linux": ("Linux", "linux"),
+    "windows": ("Windows", "windows"),
+}
+
+PLATFORM_ARCH = {
+    "amd64": "x86_64",
+    "386": "32-bit",
+    "arm64": "arm64",
+    "arm": "ARM",
+}
+
 parser = argparse.ArgumentParser(description='Generate artifact documentation.')
 parser.add_argument('--config', help='config file.', required=True)
 
@@ -48,6 +79,86 @@ build:
         for text in texts:
             fd.write(text)
 
+def BuildSourceLink(item):
+    """Return (url, label) for the definition's Go source, or ("", "")."""
+    metadata = item.get("metadata") or {}
+    filename = (metadata.get("File") or "").replace("\\", "/")
+    while filename.startswith("./"):
+        filename = filename[2:]
+    line = str(metadata.get("Line") or "").strip()
+
+    # Some definitions do not expose source metadata yet. vfilter paths point
+    # outside the Velociraptor repository, so they cannot be linked directly.
+    if not filename or filename == "Missing" or filename.startswith(".."):
+        return "", ""
+
+    url = "%s/%s" % (REPOSITORY_URL, filename)
+    label = filename
+    if line.isdigit():
+        url += "#L%s" % line
+        label += ":%s" % line
+
+    return url, label
+
+
+def BuildPlatformSpec(item):
+    """Return a compact spec for the vql-meta shortcode.
+
+    The spec is either "all" or a semicolon-separated list of
+    "brand|label" groups, e.g. "apple|macOS (Intel, Apple Silicon)".
+    """
+    platforms = item.get("platforms") or []
+    if not platforms:
+        return ""
+
+    if set(platforms) >= ALL_PLATFORMS:
+        return "all"
+
+    groups = {}
+    order = []
+    for platform in platforms:
+        parts = platform.split("_")
+        os_key = parts[0]
+        arch = parts[1] if len(parts) > 1 else ""
+        is_sumo = "sumo" in parts[2:]
+
+        if os_key not in groups:
+            groups[os_key] = []
+            order.append(os_key)
+
+        if is_sumo:
+            if "Sumo" not in groups[os_key]:
+                groups[os_key].append("Sumo")
+            continue
+
+        if os_key == "darwin":
+            arch_label = {
+                "amd64": "Intel",
+                "arm64": "Apple Silicon",
+            }.get(arch, arch)
+        else:
+            arch_label = PLATFORM_ARCH.get(arch, arch)
+
+        if arch_label and arch_label not in groups[os_key]:
+            groups[os_key].append(arch_label)
+
+    specs = []
+    for os_key in order:
+        os_label, icon = PLATFORM_OS.get(os_key, (os_key, ""))
+        archs = groups[os_key]
+        # Keep Sumo at the end so normal architectures read first.
+        archs = [a for a in archs if a != "Sumo"]
+        if "Sumo" in groups[os_key]:
+            archs.append("Sumo")
+        if archs:
+            label = "%s (%s)" % (os_label, ", ".join(archs))
+        else:
+            label = os_label
+        specs.append("%s|%s" % (icon, label))
+
+    return ";".join(specs)
+
+
 def BuildDefinition(filename, item):
     """Returns a pair of filename and text."""
     # Store the text in its own file.
@@ -57,7 +168,23 @@ def BuildDefinition(filename, item):
     filename =  os.path.join(dirname, "index.md")
     description = item.get("description", "")
 
-    result = "\n\n{{< badge >}}%s{{< /badge >}}\n\n" % item["type"]
+    platform_spec = BuildPlatformSpec(item)
+    source_url, source_label = BuildSourceLink(item)
+
+    meta_args = ['type="%s"' % item["type"]]
+    if platform_spec:
+        meta_args.append('platforms="%s"' % platform_spec)
+    if source_url:
+        meta_args.append('source_url="%s"' % source_url)
+        meta_args.append('source_label="%s"' % source_label)
+
+    result = "\n\n{{< vql-meta %s >}}\n\n" % " ".join(meta_args)
+
+    permissions = item.get("metadata", {}).get("permissions")
+    if permissions:
+        result += '**Required permissions:** '
+        result += ", ".join("`%s`" % p.strip() for p in permissions.split(","))
+        result += "\n\n"
 
     if item.get("args"):
         result += ("Arg | Description | Type\n----|-------------|-----\n")
@@ -76,12 +203,6 @@ def BuildDefinition(filename, item):
 
         if item.get("free_form_args"):
             result+="`**`|Free Form Args|\n"
-
-    permissions = item.get("metadata", {}).get("permissions")
-    if permissions:
-        result += '\n**Required permissions:** '
-        result += ", ".join("`%s`" % p.strip() for p in permissions.split(","))
-        result += "\n\n"
 
     if description:
         result+= ("### Description\n\n%s\n\n" % item.get("description", ""))

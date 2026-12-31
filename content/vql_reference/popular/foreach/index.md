@@ -25,7 +25,7 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/plugins/foreach.go#L110" source_label="plugins/foreach.go:110" >}}
 
 Arg | Description | Type
 ----|-------------|-----

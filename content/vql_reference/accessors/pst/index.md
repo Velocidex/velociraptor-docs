@@ -25,8 +25,7 @@ build:
 
 
 
-{{< badge >}}Accessor{{< /badge >}}
-
+{{< vql-meta type="Accessor" platforms="linux|Linux (x86_64);windows|Windows (x86_64)" source_url="https://github.com/Velocidex/velociraptor/blob/master/accessors/pst/pst_accessor.go#L56" source_label="accessors/pst/pst_accessor.go:56" >}}
 
 **Required permissions:** `FILESYSTEM_READ`
 

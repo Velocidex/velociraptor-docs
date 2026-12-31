@@ -46,6 +46,11 @@ description: |
 
 type: SERVER
 
+required_permissions:
+  - FILESYSTEM_READ
+  - READ_RESULTS
+  - SERVER_ADMIN
+
 parameters:
    - name: DateBefore
      default: 2022-01-01
@@ -92,8 +97,8 @@ sources:
                if(condition=ReallyDoIt, then=file_store_delete(path=OSPath)) AS ReallyDoIt
         FROM glob(
           globs=[
-            "/monitoring/**.json*",
-            "/monitoring_logs/**.json*"
+            "/monitoring/**/*.json*",
+            "/monitoring_logs/**/*.json*"
           ],
           accessor="fs",
           root="/clients/" + ClientId

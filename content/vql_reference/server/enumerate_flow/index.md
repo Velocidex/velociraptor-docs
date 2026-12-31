@@ -19,15 +19,14 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/flows/flows.go#L301" source_label="vql/server/flows/flows.go:301" >}}
+
+**Required permissions:** `READ_RESULTS`
 
 Arg | Description | Type
 ----|-------------|-----
 client_id||string (required)
 flow_id||string
-
-**Required permissions:** `READ_RESULTS`
-
 ### Description
 
 Enumerate all the files that make up a flow.

@@ -12,7 +12,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/filesystem/pathspec.go#L149" source_label="vql/filesystem/pathspec.go:149" >}}
 
 Arg | Description | Type
 ----|-------------|-----

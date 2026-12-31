@@ -27,7 +27,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/networking/cidrmatch.go#L57" source_label="vql/networking/cidrmatch.go:57" >}}
 
 Arg | Description | Type
 ----|-------------|-----

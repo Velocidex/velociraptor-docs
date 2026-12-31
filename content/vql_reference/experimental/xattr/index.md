@@ -21,16 +21,15 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="apple|macOS (Intel, Apple Silicon)" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/darwin/xattr.go#L77" source_label="vql/darwin/xattr.go:77" >}}
+
+**Required permissions:** `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
 filename|Filename to inspect.|OSPath (required)
 attribute|Attribute to collect. |list of string
 accessor|File accessor|string
-
-**Required permissions:** `FILESYSTEM_READ`
-
 ### Description
 
 Query a file for the specified extended attribute.

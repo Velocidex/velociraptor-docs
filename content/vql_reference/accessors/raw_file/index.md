@@ -26,8 +26,7 @@ build:
 
 
 
-{{< badge >}}Accessor{{< /badge >}}
-
+{{< vql-meta type="Accessor" platforms="apple|macOS (Intel);linux|Linux (x86_64);windows|Windows (32-bit, x86_64)" source_url="https://github.com/Velocidex/velociraptor/blob/master/accessors/raw_file/raw_file.go#L58" source_label="accessors/raw_file/raw_file.go:58" >}}
 
 **Required permissions:** `FILESYSTEM_READ`
 

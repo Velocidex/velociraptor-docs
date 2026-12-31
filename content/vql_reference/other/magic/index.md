@@ -47,7 +47,9 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/magic.go#L152" source_label="vql/tools/magic.go:152" >}}
+
+**Required permissions:** `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -55,9 +57,6 @@ path|Path to open and hash.|OSPath (required)
 accessor|The accessor to use|string
 type|Magic type (can be empty or 'mime' or 'extension')|string
 magic|Additional magic to load|string
-
-**Required permissions:** `FILESYSTEM_READ`
-
 ### Description
 
 Identify a file using magic rules.

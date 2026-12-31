@@ -17,8 +17,7 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
-
+{{< vql-meta type="Plugin" platforms="windows|Windows (32-bit, x86_64)" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/windows/crypto.go#L193" source_label="vql/windows/crypto.go:193" >}}
 
 **Required permissions:** `MACHINE_STATE`
 

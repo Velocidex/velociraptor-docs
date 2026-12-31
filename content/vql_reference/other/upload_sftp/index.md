@@ -12,7 +12,9 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/sftp_upload.go#L305" source_label="vql/tools/sftp_upload.go:305" >}}
+
+**Required permissions:** `FILESYSTEM_READ`, `NETWORK`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -25,9 +27,6 @@ privatekey|The private key to use|string
 endpoint|The Endpoint to use including port number (e.g. 192.168.1.1:22 )|string
 hostkey|Host key to verify. Blank to disable|string
 secret|Alternatively, use a secret from the secrets service. Secret must be of type 'SSH PrivateKey'|string
-
-**Required permissions:** `FILESYSTEM_READ`, `NETWORK`
-
 ### Description
 
 Upload files to SFTP.

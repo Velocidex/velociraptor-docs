@@ -11,6 +11,7 @@ header_template = '''
 ---
 title: {title}
 menutitle: {title}
+icon: {icon}
 ---
 '''
 
@@ -37,12 +38,16 @@ example_template = '''
 
 def write_page(data, md_filename, index):
   title = data["title"]
+  icon = data["icon"]
   tools = data.get("tools", [])
 
   index.append(data)
 
   with open(md_filename, "w") as fd:
-     fd.write(header_template.format(title=title))
+     fd.write(header_template.format(
+       icon=icon,
+       title=title,
+     ))
 
      for tool in tools:
          fd.write(item_template.format(**tool))

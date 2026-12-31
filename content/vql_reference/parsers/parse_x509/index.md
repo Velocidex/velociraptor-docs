@@ -31,7 +31,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/crypto/pkcs7.go#L64" source_label="vql/parsers/crypto/pkcs7.go:64" >}}
 
 Arg | Description | Type
 ----|-------------|-----

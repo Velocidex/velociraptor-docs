@@ -12,7 +12,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/json.go#L109" source_label="vql/parsers/json.go:109" >}}
 
 Arg | Description | Type
 ----|-------------|-----
@@ -28,7 +28,7 @@ instead of an object.
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/json.go#L320" source_label="vql/parsers/json.go:320" >}}
 
 Arg | Description | Type
 ----|-------------|-----

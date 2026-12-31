@@ -35,7 +35,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/functions/encode.go#L139" source_label="vql/functions/encode.go:139" >}}
 
 Arg | Description | Type
 ----|-------------|-----

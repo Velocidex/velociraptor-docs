@@ -74,7 +74,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="linux|Linux (x86_64, arm64, Sumo)" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/linux/ebpf/ebpf.go#L45" source_label="vql/linux/ebpf/ebpf.go:45" >}}
+
+**Required permissions:** `MACHINE_STATE`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -82,9 +84,6 @@ events|A list of event names to acquire.|list of string
 include_env|Include process environment variables.|bool
 policy|Use a tracee policy in YAML format to specify events instead.|string
 regex_prefilter|A regex that must match the raw buffer before we process it.|string
-
-**Required permissions:** `MACHINE_STATE`
-
 ### Description
 
 Watch for events from eBPF.

@@ -36,7 +36,9 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/networking/host.go#L129" source_label="vql/networking/host.go:129" >}}
+
+**Required permissions:** `NETWORK`, `MACHINE_STATE`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -45,9 +47,6 @@ server|A DNS server to query - if not provided uses the system resolver.|string
 type|Type of lookup, can be CNAME, NS, SOA, TXT, DNSKEY, AXFR, A (default)|string
 prefer_go|Prefer calling the native Go implementation rather than the system.|bool
 tracker_only|Only use the dns tracker - if the IP is not known then do not attempt to resolve it.|bool
-
-**Required permissions:** `MACHINE_STATE`
-
 ### Description
 
 Perform a DNS resolution.

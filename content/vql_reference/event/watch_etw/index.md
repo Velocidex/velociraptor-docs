@@ -138,7 +138,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="windows|Windows (x86_64)" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/windows/etw/watch_etw.go#L202" source_label="vql/windows/etw/watch_etw.go:202" >}}
+
+**Required permissions:** `MACHINE_STATE`
 
 Arg | Description | Type
 ----|-------------|-----

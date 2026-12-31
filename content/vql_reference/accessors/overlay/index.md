@@ -32,7 +32,7 @@ build:
 
 
 
-{{< badge >}}Accessor{{< /badge >}}
+{{< vql-meta type="Accessor" platforms="linux|Linux (x86_64);windows|Windows (x86_64)" source_url="https://github.com/Velocidex/velociraptor/blob/master/accessors/overlay/overlay.go#L50" source_label="accessors/overlay/overlay.go:50" >}}
 
 Arg | Description | Type
 ----|-------------|-----

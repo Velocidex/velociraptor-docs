@@ -15,7 +15,7 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/networking/mail.go#L89" source_label="vql/networking/mail.go:89" >}}
 
 Arg | Description | Type
 ----|-------------|-----

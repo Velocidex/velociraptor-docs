@@ -31,7 +31,7 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/common/columns.go#L138" source_label="vql/common/columns.go:138" >}}
 
 Arg | Description | Type
 ----|-------------|-----

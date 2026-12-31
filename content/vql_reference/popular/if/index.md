@@ -56,7 +56,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/functions/if.go#L25" source_label="functions/if.go:25" >}}
 
 Arg | Description | Type
 ----|-------------|-----
@@ -78,7 +78,7 @@ given, then perform hash or upload to the server.
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/plugins/if.go#L49" source_label="plugins/if.go:49" >}}
 
 Arg | Description | Type
 ----|-------------|-----

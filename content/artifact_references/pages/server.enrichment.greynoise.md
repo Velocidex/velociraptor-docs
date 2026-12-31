@@ -44,6 +44,9 @@ reference:
 
 type: SERVER
 
+required_permissions:
+  - NETWORK
+
 parameters:
     - name: IP
       type: string

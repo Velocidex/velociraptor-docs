@@ -34,6 +34,7 @@ type: SERVER
 
 required_permissions:
   - MACHINE_STATE
+  - DELETE_RESULTS
 
 parameters:
   - name: FlowId

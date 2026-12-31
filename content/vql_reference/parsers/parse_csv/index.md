@@ -39,7 +39,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/csv/csv.go#L170" source_label="vql/parsers/csv/csv.go:170" >}}
+
+**Required permissions:** `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -49,9 +51,6 @@ auto_headers|If unset the first row is headers|bool
 separator|Comma separator (default ',')|string
 comment|The single character that should be considered a comment|string
 columns|The columns to use|list of string
-
-**Required permissions:** `FILESYSTEM_READ`
-
 ### Description
 
 Parses events from a CSV file.

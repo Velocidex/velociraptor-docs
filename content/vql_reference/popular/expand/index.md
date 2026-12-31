@@ -37,14 +37,13 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/functions/expand.go#L50" source_label="vql/functions/expand.go:50" >}}
+
+**Required permissions:** `MACHINE_STATE`
 
 Arg | Description | Type
 ----|-------------|-----
 path|A path with environment escapes|string (required)
-
-**Required permissions:** `MACHINE_STATE`
-
 ### Description
 
 Expand the path using the environment.

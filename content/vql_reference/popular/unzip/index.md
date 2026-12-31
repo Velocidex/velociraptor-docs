@@ -21,7 +21,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/unzip.go#L299" source_label="vql/tools/unzip.go:299" >}}
+
+**Required permissions:** `FILESYSTEM_WRITE`, `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -30,9 +32,6 @@ accessor|The accessor to use|string
 filename_filter|Only extract members matching this regex filter.|string
 output_directory|Where to unzip to|string (required)
 type|The type of file (default autodetected from file extension - zip or tgz or tar.gz).|string
-
-**Required permissions:** `FILESYSTEM_WRITE`, `FILESYSTEM_READ`
-
 ### Description
 
 Unzips a file into a directory.

@@ -4,14 +4,14 @@ menutitle: "Interrogation"
 date: 2024-12-29
 draft: false
 weight: 20
-last_reviewed: 2024-12-29
+last_reviewed: 2026-12-09
 description: |
   Interrogation is the term we use to describe the process of querying a host for
-  it's basic host information.
+  its basic host information.
 ---
 
 Interrogation is the term we use to describe the process of querying a host for
-it's basic host information.
+its basic host information.
 
 When a new client enrolls the server automatically schedules a collection of the
 `Generic.Client.Info` artifact on the client. This is a built-in artifact that
@@ -24,29 +24,73 @@ Some of the information collected by this artifact is added to the client info
 database and specific fields are also indexed so that we can perform
 [fast searches for clients](/docs/clients/searching/).
 
+Interrogation happens automatically only the first time a client appears. To
+refresh this information later, run the artifact yourself or schedule it with a
+hunt. Any collection of the `BasicInformation` source updates the client record
+as soon as the results are processed.
+
 ## Client information updates
 
 In old versions of Velociraptor this information was not kept up to date unless
 users explicitly created periodic hunts for `Generic.Client.Info`
 (see [Server.Monitoring.ScheduleHunt](/artifact_references/pages/server.monitoring.schedulehunt/) for an example).
-However this information is now re-collected automatically on a recurring basis
-in the background.
+This is no longer necessary. Clients now send a small client info update to the
+server automatically, so the client info database keeps itself up to date.
 
-Of course if you want to be sure you have the absolute latest info you can still
-manually collect the artifact or schedule it through a hunt, but you may prefer
-to just change the frequency at which the data is collected, as explained below.
+This background update is not a second interrogation. The client does not run
+the `Generic.Client.Info` artifact again. Instead it sends a
+`Server.Internal.ClientInfo` message containing a small set of fields:
 
-If you wish to change the update frequency this can be done via the config
-setting `Client.client_info_update_time`. The update is initiated by the client
-which sends a `Server.Internal.ClientInfo` message to the server upon startup
-and then at a defined interval. Note that this is a client setting and therefore
-cannot be centrally configured from the server. By default, if this setting is
-not specified in the client config, then the client info is updated once per day
-(every 86400 seconds). This is usually sufficient for most deployments since the
-client info generally doesn't change very often. If you need more frequent
-updates you should still avoid configuring it to occur too frequently as this
-imposes additional load on the server.
+- Hostname and FQDN
+- Operating system and version, and architecture
+- Client name, version, build time and build URL
+- Labels from the client's configuration
 
+The server merges these values into the client record and re-indexes the client
+so that searches stay current. Nothing else is added. MAC addresses, the kernel
+version and any data from your own sources are only collected by a real
+interrogation.
+
+### How often the update runs
+
+The client sends this message when it starts, and then at the interval set by
+`Client.client_info_update_time` in the client's config. The default is one day
+(86400 seconds). A value of `-1` disables the update completely.
+
+The message travels on the client's normal connection, so it is sent at the next
+check-in after the interval expires. This is normally within one poll interval,
+which is 60 seconds by default.
+
+`Client.client_info_update_time` is a client config setting, so changing it on
+the server does not change clients that are already installed. Setting it in the
+`Client` section of the server config (and restarting the server) means that
+every package you build from that server (MSI, DEB or RPM) includes the new
+value, and clients upgraded to those packages pick it up when they restart.
+
+If you need the latest information sooner, collect `Generic.Client.Info`
+manually or with a hunt. The client record is updated as soon as the collection
+finishes.
+
+### Client version after an upgrade
+
+The stored version is the version of the client that sent the update, taken from
+the running binary. It therefore changes when the client is upgraded.
+
+An upgrade restarts the client, and a restarted client sends its client info on
+its first check-in. On a single server this means a freshly upgraded client
+normally reports its new version within about one poll interval (60 seconds by
+default), not after the full update period.
+
+The update period only matters for clients that keep running while their
+details change, such as a hostname change picked up by DHCP. If the periodic
+update is disabled with `-1`, the stored version stays at the last reported
+value until you interrogate the client again.
+
+> [!NOTE] The interrogation report is a snapshot
+> The report on the host's VQL Drilldown tab is the result of the last
+> interrogation flow. It does not change when the background update runs. The
+> Overview tab shows the current client record, which does reflect background
+> updates.
 
 ## Custom artifact override
 
@@ -66,5 +110,8 @@ changed as the server expects fields from these sources to be present in all
 interrogation flows. There are no constraints on what your custom sources can
 contain.
 
-Background client info updates support custom artifact override.
-
+> [!NOTE] Custom artifact override applies to interrogation only
+> The background client info update described above is generated by the client
+> itself and does not run any VQL. It is not affected by
+> `Custom.Generic.Client.Info`, and it never returns data from your custom
+> sources. Only a full interrogation collects those.

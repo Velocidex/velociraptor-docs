@@ -24,6 +24,9 @@ description: |
 
 type: SERVER_EVENT
 
+required_permissions:
+  - READ_RESULTS
+
 sources:
   - query: |
       SELECT * FROM foreach(

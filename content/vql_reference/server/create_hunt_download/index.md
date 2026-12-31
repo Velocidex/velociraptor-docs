@@ -20,7 +20,9 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/downloads/downloads.go#L190" source_label="vql/server/downloads/downloads.go:190" >}}
+
+**Required permissions:** `PREPARE_RESULTS`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -31,9 +33,6 @@ format|Format to export (csv,json) defaults to both.|string
 base|Base filename to write to.|string
 password|An optional password to encrypt the collection zip.|string
 expand_sparse|If set we expand sparse files in the archive.|bool
-
-**Required permissions:** `PREPARE_RESULTS`
-
 ### Description
 
 Creates a download pack for a hunt.

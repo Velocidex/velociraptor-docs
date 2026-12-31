@@ -44,7 +44,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/flows/results.go#L310" source_label="vql/server/flows/results.go:310" >}}
+
+**Required permissions:** `READ_RESULTS`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -62,9 +64,6 @@ notebook_cell_table|A notebook cell can have multiple tables.)|int64
 start_row|Start reading the result set from this row|int64
 count|Maximum number of rows to fetch (default unlimited)|int64
 orgs|Run the query over these orgs. If empty use the current org.|list of string
-
-**Required permissions:** `READ_RESULTS`
-
 ### Description
 
 Retrieve rows from an artifact's source.

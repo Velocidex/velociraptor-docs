@@ -48,7 +48,9 @@ build:
 
 
 
-{{< badge >}}Accessor{{< /badge >}}
+{{< vql-meta type="Accessor" platforms="apple|macOS (Intel);linux|Linux (x86_64);windows|Windows (32-bit, x86_64)" source_url="https://github.com/Velocidex/velociraptor/blob/master/accessors/ssh/ssh.go#L61" source_label="accessors/ssh/ssh.go:61" >}}
+
+**Required permissions:** `NETWORK`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -58,9 +60,6 @@ password|The password to use to log into the remote system.|string
 private_key|A private key to use to log into the remote system instead of a password.|string
 hostname|The hostname to log into.|string
 hostkey|A base64 encoded host key. If specified we reject connections that do not present this host key.|string
-
-**Required permissions:** `NETWORK`
-
 ### Description
 
 Access a remote system's filesystem via `SSH/SFTP`.

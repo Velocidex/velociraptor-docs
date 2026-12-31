@@ -23,6 +23,8 @@ enableRobotsTXT = true
 [services]
   [services.googleAnalytics]
     ID = "G-QYH72LMYCS"
+  [services.rss]
+    limit = 100
 
 # Make summary/description generation predictable.
 [imaging]
@@ -316,12 +318,7 @@ enableRobotsTXT = true
   [[params.banners]]
     key = "banner-closed"
     variant = "advisory"
-    message = "Please update to 0.77.3 or later to address [multiple CVEs](/announcements/advisories/v0-77-2/)."
-
-  [[params.banners]]
-    key = "banner-closed-release-0.77.4"
-    variant = "release"
-    message = "Velociraptor [0.77.4](/downloads/) is now available!"
+    message = "Please update to 0.77.6 or later to address [multiple CVEs](/announcements/advisories/v0.77/)."
 
   [params.toc]
     displayTags = false

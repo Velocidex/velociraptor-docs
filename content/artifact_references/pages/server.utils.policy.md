@@ -26,6 +26,10 @@ description: |
 
 type: SERVER
 
+required_permissions:
+  - FILESYSTEM_READ
+  - FILESYSTEM_WRITE
+
 parameters:
 - name: ServerConfigFile
   type: string
@@ -34,7 +38,7 @@ parameters:
 - name: OutputFilePath
   type: string
   description: Where to write the modified configuration file.
-  default: /tmp/1.yaml
+  default: /tmp/modified_config.yaml
 
 - name: GUIAccessByIP
   type: csv
@@ -94,6 +98,16 @@ export: |
       WHERE type =~ "Function" AND perms =~ "FILESYSTEM_WRITE|MACHINE_STATE"
       ORDER BY name
 
+  LET PluginsWithNetwork = SELECT name, metadata.permissions as perms
+      FROM help()
+      WHERE type =~ "Plugin" AND perms =~ "NETWORK"
+      ORDER BY name
+
+  LET FunctionsWithNetwork = SELECT name, metadata.permissions as perms
+      FROM help()
+      WHERE type =~ "Function" AND perms =~ "NETWORK"
+      ORDER BY name
+
   // Utility functions to manipulate config files
 
   // Checks if the client config looks right.
@@ -134,6 +148,24 @@ sources:
         set(item=config.security,
             field="denied_functions",
             value=FunctionsWithFileWrite.name)
+
+    // Add to the lists that DisableServerPlugins_Write may have set.
+    LET _ <= DisableServerPlugins_Network &&
+        set(item=config.security,
+            field="denied_plugins",
+            value=if(condition=config.security.denied_plugins,
+                     then=config.security.denied_plugins + PluginsWithNetwork.name,
+                     else=PluginsWithNetwork.name)) AND
+        set(item=config.security,
+            field="denied_functions",
+            value=if(condition=config.security.denied_functions,
+                     then=config.security.denied_functions + FunctionsWithNetwork.name,
+                     else=FunctionsWithNetwork.name))
+
+    LET _ <= DisableInventoryServiceExternalAccess &&
+        set(item=config.security,
+            field="disable_inventory_service_external_access",
+            value=TRUE )
 
     LET _ <= ForceSecrets &&
         set(item=config.security,

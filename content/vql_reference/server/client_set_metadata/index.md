@@ -56,7 +56,9 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/clients/metadata.go#L187" source_label="vql/server/clients/metadata.go:187" >}}
+
+**Required permissions:** `COLLECT_CLIENT`, `SERVER_ADMIN`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -64,9 +66,6 @@ client_id||string (required)
 metadata|A dict containing metadata. If not specified we use kwargs.|ordereddict.Dict
 modify|A modification callback lambda. This performs an atomic mutation on the client metadata..|Lambda
 `**`|Free Form Args|
-
-**Required permissions:** `COLLECT_CLIENT`, `SERVER_ADMIN`
-
 ### Description
 
 Sets client metadata.

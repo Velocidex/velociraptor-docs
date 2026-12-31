@@ -12,7 +12,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/regexparser.go#L265" source_label="vql/parsers/regexparser.go:265" >}}
 
 Arg | Description | Type
 ----|-------------|-----

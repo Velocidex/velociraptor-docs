@@ -12,16 +12,15 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/pst_parser.go#L219" source_label="vql/parsers/pst_parser.go:219" >}}
+
+**Required permissions:** `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
 filename|The PST file to parse.|OSPath (required)
 accessor|The accessor to use|string
 raw|If set we emit the raw message object for all objects|bool
-
-**Required permissions:** `FILESYSTEM_READ`
-
 ### Description
 
 Parse a PST file and extract email data.

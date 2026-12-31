@@ -64,7 +64,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/golang/generators.go#L182" source_label="vql/golang/generators.go:182" >}}
 
 Arg | Description | Type
 ----|-------------|-----

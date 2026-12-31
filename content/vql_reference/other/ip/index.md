@@ -59,7 +59,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/functions/networks.go#L83" source_label="vql/functions/networks.go:83" >}}
 
 Arg | Description | Type
 ----|-------------|-----

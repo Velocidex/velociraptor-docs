@@ -123,6 +123,7 @@ sources:
            AND Query
            AND NOT Process.CommandLine =~ CommandLineExclusion
            AND Process.Exe =~ ImageRegex
+           AND Process.CommandLine =~ CommandLineRegex
            AND Query =~ QueryRegex
            AND Answer =~ AnswerRegex
 ````

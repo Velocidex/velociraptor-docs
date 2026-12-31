@@ -377,8 +377,9 @@ or
 ```
 
 The output file will be automatically named to include the version and
-architecture, but you can choose any file name you want and specify it with the
-`--output <your_file_name>` flag.
+architecture. By default it is written to the current directory; use
+`--output <directory>` to write it to a different (existing) directory
+instead.
 
 By default, if the `--binary` flag is not specified, then the installer package
 will be created using the binary that invoked the command. To package a binary

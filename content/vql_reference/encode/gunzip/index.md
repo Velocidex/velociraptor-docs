@@ -19,7 +19,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/functions/gunzip.go#L82" source_label="vql/functions/gunzip.go:82" >}}
 
 Arg | Description | Type
 ----|-------------|-----

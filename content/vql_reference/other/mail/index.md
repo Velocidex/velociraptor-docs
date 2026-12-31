@@ -40,7 +40,9 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/networking/mail.go#L319" source_label="vql/networking/mail.go:319" >}}
+
+**Required permissions:** `NETWORK`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -58,9 +60,6 @@ skip_verify|Skip SSL verification(default: False).|bool
 root_ca|As a better alternative to disable_ssl_security, allows root ca certs to be added here.|string
 secret|Alternatively use a secret from the secrets service. Secret must be of type 'SMTP Creds'|string
 headers|A dict of headers to send.|ordereddict.Dict
-
-**Required permissions:** `NETWORK`
-
 ### Description
 
 Send Email to a remote server.

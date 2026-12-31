@@ -39,7 +39,9 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="windows|Windows (x86_64)" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/windows/winpmem.go#L183" source_label="vql/windows/winpmem.go:183" >}}
+
+**Required permissions:** `MACHINE_STATE`, `FILESYSTEM_WRITE`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -47,9 +49,6 @@ service|The name of the driver service to install.|string
 image_path|If specified we write a physical memory image on this path.|string
 compression|When writing a memory image use this compression (default none) can be none, s2, snappy, gzip.|string
 driver_path|Specify where to extract the driver - by default we use the temp folder|string
-
-**Required permissions:** `MACHINE_STATE`
-
 ### Description
 
 Uses the `winpmem` driver to take a memory image.

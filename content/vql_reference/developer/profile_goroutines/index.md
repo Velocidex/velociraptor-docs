@@ -12,14 +12,13 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/golang/goroutines.go#L134" source_label="vql/golang/goroutines.go:134" >}}
+
+**Required permissions:** `MACHINE_STATE`
 
 Arg | Description | Type
 ----|-------------|-----
 verbose|Emit information in verbose form.|bool
-
-**Required permissions:** `MACHINE_STATE`
-
 ### Description
 
 Enumerates all running goroutines.

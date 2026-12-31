@@ -24,7 +24,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/favorites/create.go#L100" source_label="vql/server/favorites/create.go:100" >}}
 
 Arg | Description | Type
 ----|-------------|-----

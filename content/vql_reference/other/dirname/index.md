@@ -23,7 +23,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/functions/paths.go#L68" source_label="vql/functions/paths.go:68" >}}
 
 Arg | Description | Type
 ----|-------------|-----

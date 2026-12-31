@@ -24,7 +24,7 @@ description: |
 {{< feature-grid >}}
 
   {{< feature icon="calendar" title="Announcements" url="/announcements/" banner=true kicker="Releases, security advisories & community news" >}}
-    **2026-11-23 - Velociraptor 0.77.4 is now available!**
+    **2026-12-22 - Velociraptor 0.77.6 is now available!**
   {{< /feature >}}
 
   {{< feature icon="fast-forward" title="Quickstart" url="/docs/deployment/quickstart/" >}}

@@ -12,8 +12,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
-
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/info.go#L120" source_label="vql/tools/info.go:120" >}}
 
 **Required permissions:** `MACHINE_STATE`
 

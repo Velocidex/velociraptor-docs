@@ -34,6 +34,14 @@ description: |
 
 type: SERVER
 
+required_permissions:
+  - COLLECT_SERVER
+  - FILESYSTEM_READ
+  - FILESYSTEM_WRITE
+  - MACHINE_STATE
+  - READ_RESULTS
+  - SERVER_ADMIN
+
 parameters:
   - name: OS
     default: Windows
@@ -54,7 +62,7 @@ parameters:
 
   - name: encryption_scheme
     description: |
-      Encryption scheme to use. Currently supported are Password, X509 or PGP
+      Encryption scheme to use. Currently supported are Password or X509
 
   - name: encryption_args
     description: |
@@ -351,7 +359,7 @@ parameters:
 
          -- For X509 encryption we use a random session password.
          SELECT join(array=RandomPassword.A) as Pass From scope()
-         WHERE encryption_scheme =~ "pgp|x509"
+         WHERE encryption_scheme =~ "x509"
           AND log(message="I will generate a container password using the %v scheme",
                   args=encryption_scheme)
 
@@ -374,7 +382,7 @@ parameters:
           then=dict(
              EncryptedPass=pk_encrypt(data=pass[0].Pass,
                 public_key=encryption_args.public_key,
-             scheme=encryption_scheme),
+                scheme=encryption_scheme),
           Scheme=encryption_scheme,
           PublicKey=encryption_args.public_key))
 
@@ -479,7 +487,7 @@ export: |
            "enum": ["ZIP", "GCS", "S3", "Azure", "SMBShare", "SFTP", "WebDAV"]
         },
         "EncryptionScheme": {
-           "enum": ["None", "X509", "Password", "PGP"],
+           "enum": ["None", "X509", "Password"],
            "default": "None"
         },
         "EncryptionArgs": {
@@ -706,21 +714,25 @@ sources:
 
       // Choose the right target binary depending on the target OS
       LET tool_name = SELECT * FROM switch(
-       a={ SELECT "VelociraptorWindows" AS Type FROM scope() WHERE OS = "Windows"},
-       b={ SELECT "VelociraptorWindowsArm64" AS Type FROM scope() WHERE OS = "WindowsArm64"},
-       c={ SELECT "VelociraptorLinux" AS Type FROM scope() WHERE OS = "Linux"},
-       d={ SELECT "VelociraptorCollector" AS Type FROM scope() WHERE OS = "MacOS"},
-       e={ SELECT "VelociraptorCollector" AS Type FROM scope() WHERE OS = "MacOSArm"},
-       f={ SELECT "VelociraptorCollector" AS Type FROM scope() WHERE OS = "Generic"},
-       g={ SELECT "" AS Type FROM scope()
+       a={ SELECT "VelociraptorWindows" AS Type, ".exe" AS Ext FROM scope() WHERE OS = "Windows"},
+       b={ SELECT "VelociraptorWindowsArm64" AS Type, ".exe" AS Ext FROM scope() WHERE OS = "WindowsArm64"},
+       c={ SELECT "VelociraptorLinux" AS Type, "" AS Ext FROM scope() WHERE OS = "Linux"},
+       d={ SELECT "VelociraptorCollector" AS Type, "" AS Ext FROM scope() WHERE OS = "MacOS"},
+       e={ SELECT "VelociraptorCollector" AS Type, "" AS Ext FROM scope() WHERE OS = "MacOSArm"},
+       f={ SELECT "VelociraptorCollector" AS Type, "" AS Ext FROM scope() WHERE OS = "Generic"},
+       g={ SELECT "" AS Type, "" AS Ext FROM scope()
            WHERE NOT log(message="Unknown target type " + OS) }
       )
 
       LET Target <= tool_name[0].Type
 
-      // This is what we will call it.
+      // This is what we will call it. inventory_get() requires
+      // SERVER_ADMIN, which a user launching this artifact with
+      // COLLECT_SERVER may not hold: then name it after the target.
       LET CollectorName <= opt_collector_filename ||
-          format(format='Collector_%v', args=inventory_get(tool=Target).Definition.filename)
+          format(format='Collector_%v',
+                 args=inventory_get(tool=Target).Definition.filename ||
+                      Target + tool_name[0].Ext)
 
       LET CollectionArtifact <= SELECT Value FROM switch(
         a = { SELECT CommonCollections + StandardCollection AS Value

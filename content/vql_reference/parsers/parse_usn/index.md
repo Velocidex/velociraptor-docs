@@ -24,7 +24,9 @@ build:
 
 
 
-{{< badge >}}Plugin{{< /badge >}}
+{{< vql-meta type="Plugin" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/usn/usn.go#L223" source_label="vql/parsers/usn/usn.go:223" >}}
+
+**Required permissions:** `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -35,9 +37,6 @@ mft_filename|A path to a raw $MFT file to use for path resolution.|OSPath
 usn_filename|A path to a raw USN file to parse. If not provided we extract it from the Device or Image file.|OSPath
 start_offset|The starting offset of the first USN record to parse.|int64
 fast_paths|If set we resolve full paths using faster but less accurate algorithm.|bool
-
-**Required permissions:** `FILESYSTEM_READ`
-
 ### Description
 
 Parse the USN journal from a device, image file or USN file.

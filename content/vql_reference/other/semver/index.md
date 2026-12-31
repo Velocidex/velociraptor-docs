@@ -12,7 +12,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/functions/semver.go#L163" source_label="vql/functions/semver.go:163" >}}
 
 Arg | Description | Type
 ----|-------------|-----

@@ -46,18 +46,20 @@ not yet been categorized.
 |[eval](eval)|Function|Evaluate a vql lambda function on the current scope|
 |[favorites_list](favorites_list)|Plugin|List all user's favorites|
 |[filesystems](filesystems)|Plugin|Enumerates mounted filesystems|
-|[for](for)|Plugin|Iterate over a list|
 |[gcs_pubsub_publish](gcs_pubsub_publish)|Function|Publish a message to Google PubSub|
 |[generate](generate)|Function|Create a named generator that receives rows from the query|
 |[geoip](geoip)|Function|Lookup an IP Address using the MaxMind GeoIP database|
 |[getpid](getpid)|Function|Returns the current pid of the Velociraptor process|
 |[help](help)|Plugin|Dump information about all VQL functions and plugins|
 |[host](host)|Function|Perform a DNS resolution|
+|[hunt_estimate](hunt_estimate)|Function|Count the clients a hunt with these conditions would schedule on|
 |[hunt_reindex](hunt_reindex)|Plugin|Reindex a hunt|
 |[index](index)|Plugin|Create a local index from a query|
 |[index_search](index_search)|Plugin|Search a previously created index|
 |[info](info)|Function|Get information about the running host|
 |[ip](ip)|Function|Format an IP address|
+|[kafka_consume](kafka_consume)|Plugin|Read records from Kafka topics as rows|
+|[kafka_upload](kafka_upload)|Plugin|Upload rows to a Kafka topic|
 |[lazy_dict](lazy_dict)|Function|Construct a dict from arbitrary keyword args - does not materialize args so it is suitable for building args via `**` expansion|
 |[logscale_upload](logscale_upload)|Plugin|Upload rows to LogScale ingestion server|
 |[lru](lru)|Function|Creates an LRU object|
@@ -66,6 +68,7 @@ not yet been categorized.
 |[map](map)|Function|Apply a map on a list of items|
 |[max](max)|Function|Finds the largest item in the aggregate|
 |[min](min)|Function|Finds the smallest item in the aggregate|
+|[mock_filesystem](mock_filesystem)|Function|Mock the filesystem - used for tests|
 |[netcat](netcat)|Plugin|Make a tcp connection and read data from a socket|
 |[notebooks](notebooks)|Plugin|List all notebooks|
 |[parse_pst](parse_pst)|Plugin|Parse a PST file and extract email data|
@@ -120,7 +123,7 @@ not yet been categorized.
 |[user_message](user_message)|Function|Send the user a message which will appear in the user notification view|
 |[user_messages](user_messages)|Plugin|Emit the user's console messages|
 |[uuid](uuid)|Function|Generate a UUID|
-|[verify](verify)|Function|verify an artifact|
+|[verify](verify)|Function|verify an artifact or a VQL query|
 |[version](version)|Function|Gets the version of a VQL plugin or function|
 |[write_crypto_file](write_crypto_file)|Plugin|Write a query into an encrypted local storage file|
 |[write_csv](write_csv)|Plugin|Write a query into a CSV file|

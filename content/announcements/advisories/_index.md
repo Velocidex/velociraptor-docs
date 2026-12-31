@@ -21,7 +21,7 @@ cascade:
 ---
 
 The following CVEs have been noted. View the [Summary of recent
-CVEs](/announcements/advisories/v0-77-2/#fixed-in-release-0774) for
+CVEs](/announcements/advisories/v0.77/#fixed-in-release-0776) for
 more details.
 
 Please upgrade to [the current release](/downloads/).

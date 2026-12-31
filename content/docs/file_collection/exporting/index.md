@@ -83,6 +83,15 @@ applied to the zip. This GUI indicates this with a "lock" icon button in the
 Password-protected exports have the `_locked` suffix added to the download file
 name.
 
+> [!NOTE] Download passwords are shared secrets
+> A download password is not a private secret. It is not encrypted or
+> hidden from other users, and any user who can log in to the GUI can
+> read it (for example with the
+> [user_options](/vql_reference/server/user_options/) VQL function).
+> This lets colleagues open exports you prepared for them. Choose a
+> standard value that everyone on your team recognizes, such as
+> `infected`, and never use a real password here.
+
 To unset the password protection behavior, clear the download password in your
 user preferences. However, for a particular download you can toggle the "lock"
 icon button to not apply password protection.

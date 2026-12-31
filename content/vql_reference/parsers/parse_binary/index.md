@@ -39,7 +39,9 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/parsers/binary.go#L34" source_label="vql/parsers/binary.go:34" >}}
+
+**Required permissions:** `FILESYSTEM_READ`
 
 Arg | Description | Type
 ----|-------------|-----
@@ -49,9 +51,6 @@ profile|Profile to use (see [vfilter](https://github.com/Velocidex/vtypes)).|str
 struct|Name of the struct in the profile to instantiate.|string (required)
 offset|Start parsing from this offset|int64
 env|Additional environment variables to make available to the profile|ordereddict.Dict
-
-**Required permissions:** `FILESYSTEM_READ`
-
 ### Description
 
 Parse a binary file into a data structure using a profile.

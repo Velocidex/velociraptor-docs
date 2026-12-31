@@ -12,7 +12,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/sigma/logsource.go#L123" source_label="vql/sigma/logsource.go:123" >}}
 
 ### Description
 

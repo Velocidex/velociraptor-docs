@@ -12,7 +12,7 @@ build:
 
 
 
-{{< badge >}}Function{{< /badge >}}
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/functions/bits/shift.go#L56" source_label="vql/functions/bits/shift.go:56" >}}
 
 Arg | Description | Type
 ----|-------------|-----

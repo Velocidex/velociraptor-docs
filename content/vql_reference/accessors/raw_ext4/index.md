@@ -33,7 +33,7 @@ build:
 
 
 
-{{< badge >}}Accessor{{< /badge >}}
+{{< vql-meta type="Accessor" platforms="apple|macOS (Intel);linux|Linux (x86_64);windows|Windows (32-bit, x86_64)" source_url="https://github.com/Velocidex/velociraptor/blob/master/accessors/ext4/ext4_accessor.go#L89" source_label="accessors/ext4/ext4_accessor.go:89" >}}
 
 ### Description
 
