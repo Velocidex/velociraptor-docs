@@ -93,6 +93,13 @@ For the last 2 cases above it is recommended to use bold text for
 emphasis the first time a term is used. When doing so it is not
 necessary to use quotes around the term.
 
+### Bold and italic
+
+Use double asterisks for bold (`**bold**`) and single underscores for
+italic (`_italic_`). Do not use single asterisks for italic.
+Underscores are the convention used by most of the existing
+documentation.
+
 ### Block code
 
 We currently support `browser`, `python`, `yaml`, `sql`, `json`,
@@ -274,6 +281,35 @@ example title such as "Example: Recursive use case".
 
 Bold all UI elements (buttons, tabs, menu names) to help users scan
 the page quickly.
+
+#### Button icons
+
+When you refer to a GUI button that has an icon, include the same
+FontAwesome icon inline so the reader can match the text to what they
+see on screen. Write the button name in bold, then the icon in
+parentheses:
+
+```md
+Select the **Add user** (<i class="fa-solid fa-plus"></i>) button.
+```
+
+Use the icon that the GUI actually uses, not a lookalike. The GUI
+renders icons with `<FontAwesomeIcon icon="..."/>` in
+`gui/velociraptor/src/components/`; the `icon` value maps to the
+`fa-solid fa-<name>` class (for example, `plus` becomes
+`fa-solid fa-plus`). Check the relevant component before adding an
+icon to a page.
+
+This is one of the few cases where inline HTML is the right choice
+(see [HTML content](#html-content)); there is no markdown equivalent
+for an icon. Some older pages still use the legacy `fas` prefix (for
+example, `<i class="fas fa-plus"></i>`), but prefer the `fa-solid`
+form for new content.
+
+> [!NOTE]
+> Don't confuse this with the built-in `icon` shortcode, which renders
+> Hextra's SVG icon set (such as the checkmarks in tables). GUI button
+> icons come from FontAwesome and use the inline `<i>` form above.
 
 
 ### CLI command reference pages
