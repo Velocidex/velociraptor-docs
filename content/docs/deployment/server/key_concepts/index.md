@@ -357,4 +357,5 @@ permissions the user has.
 Please see
 [Velociraptor’s ACL model](/blog/2020/2020-03-29-velociraptors-acl-model-7f497575daee/)
 and [Roles and permissions](/docs/deployment/security/#roles-and-permissions)
-for a more detailed discussion of this topic.
+for a more detailed discussion of this topic. To manage users and their roles
+in the GUI, see [Managing Users](/docs/gui/user_management/).

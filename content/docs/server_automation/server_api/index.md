@@ -175,10 +175,11 @@ file.
 
 #### Managing API roles
 
-The Velociraptor GUI contains a User Management screen where you can inspect all
-the currently issued API users as well as GUI users. There is inherently no
-difference between API users and GUI users other than the fact that API users
-are authenticated with certificates.
+The Velociraptor GUI contains a
+[User Management screen](/docs/gui/user_management/)
+where you can inspect all issued API users as well as GUI users. There is
+inherently no difference between API users and GUI users other than the fact
+that API users are authenticated with certificates.
 
 ![User Management](user_management.png)
 
@@ -207,8 +208,8 @@ $ velociraptor --config server.config.yaml acl show bob@local
 {"roles":["administrator","api"]}
 ```
 
-Or you can view the roles and effective permissions in the GUI's User Management
-screen:
+Or you can view the roles and effective permissions in the GUI's
+[User Management screen](/docs/gui/user_management/#change-roles-and-permissions):
 
 ![User Management > Roles and Permissions](viewing_acls.png)
 
@@ -220,7 +221,8 @@ SELECT * FROM gui_users() WHERE name = "bob@local"
 
 ##### Changing roles
 
-Roles can be easily added or removed in the GUI's User Management screen.
+Roles can be easily added or removed in the GUI's
+[User Management screen](/docs/gui/user_management/#change-roles-and-permissions).
 
 On the command line you can change the permissions of an existing
 user by granting a different role using the `acl grant` command. The `acl grant`
