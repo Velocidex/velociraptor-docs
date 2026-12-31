@@ -126,7 +126,7 @@ specify its type as `CLIENT_EVENT`
 
 ![Adding a custom event artifact](event_artifact.png)
 
-> [!TIP] The different types of artifacts
+> [!NOTE] The different types of artifacts
 > What is the difference between a `CLIENT` and a `CLIENT_EVENT` artifact?
 >
 > A `CLIENT` artifact is collected from the client, by sending a query,

@@ -83,7 +83,7 @@ applied to the zip. This GUI indicates this with a "lock" icon button in the
 Password-protected exports have the `_locked` suffix added to the download file
 name.
 
-> [!NOTE] Download passwords are shared secrets
+> [!WARNING] Download passwords are shared secrets
 > A download password is not a private secret. It is not encrypted or
 > hidden from other users, and any user who can log in to the GUI can
 > read it (for example with the

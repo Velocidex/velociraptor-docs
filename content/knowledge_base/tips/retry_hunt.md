@@ -57,7 +57,7 @@ However, it is much more useful to keep all related collections in the
 same hunt. This helps when analyzing the hunt results in the notebook
 or exporting all the related files at once.
 
-> [!TIP] Hunts are a set of collections
+> [!NOTE] Hunts are a set of collections
 > It is best to think of a `hunt` as just a set of related artifact
 > collections. You can add/remove collections from this set at will.
 

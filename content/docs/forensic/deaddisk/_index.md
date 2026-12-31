@@ -53,7 +53,7 @@ config using the `--remap` CLI flag.
 
 ![Running a client with a dead disk remapping config](deaddisk_client.svg)
 
-> [!TIP]
+> [!NOTE]
 > Velociraptor can use the same accessor remapping & impersonation approach with
 > [offline collection containers](/docs/deployment/offline_collections/collection_data/#dead-disk-analysis-on-a-collection-container).
 

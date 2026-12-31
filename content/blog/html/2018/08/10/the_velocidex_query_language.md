@@ -123,7 +123,7 @@ since epoch time:
 SELECT FullPath, timestamp(epoch=Sys.Mtim.Sec) as mtimefrom glob(globs="/bin/*")
 ```
 
-> [!NOTE]
+> [!WARNING]
 > Some VQL functions have side effects, or are more expensive to run. It
 > is important to understand that VQL transforms the columns emitted from
 > a plugin BEFORE it applies filtering conditions. This is needed in order

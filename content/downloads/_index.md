@@ -119,7 +119,7 @@ regular build uses the light weight Minio client library. If your
 server needs AWS integration (particularly around credentials) you
 will probably need to use the Sumo build.
 
-> [!NOTE] Support for Windows 7
+> [!WARNING] Support for Windows 7
 > Golang has officially [ended support for Windows
 > 7](https://github.com/golang/go/issues/57003) with the Go 1.20
 > release. Current builds do not support this platform.

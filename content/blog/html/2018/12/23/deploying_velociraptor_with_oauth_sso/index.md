@@ -84,7 +84,7 @@ Further down we need to provide an authorized domain
 In order to add an Authorized domain we need to *verify it*. Google\'s
 help pages explain it further:
 
-> [!TIP] Authorized domains
+> [!NOTE] Authorized domains
 > To protect you and your users, Google restricts your OAuth 2.0
 > application to using Authorized Domains. If you have verified the domain
 > with Google, you can use any Top Private Domain as an Authorized Domain.
@@ -118,7 +118,7 @@ Velociraptor accepts this redirect and uses it to log the user on.
 
 ![](6.png)
 
-> [!NOTE]
+> [!WARNING]
 > The UI is a bit confusing here - you must press enter after typing the
 > redirect URL to have it registered **before** you hit *Create* otherwise
 > it misses that you typed it completely. I spent some time stumped on

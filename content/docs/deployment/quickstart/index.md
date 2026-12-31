@@ -26,7 +26,7 @@ certificate scheme and public DNS configuration. To explore these other options
 please see the [Deployment](/docs/deployment/) section.
 
 
-> [!NOTE] Production Use Disclaimer
+> [!WARNING] Production Use Disclaimer
 > Please note that in this simple configuration the Velociraptor server should
 > not be exposed to the public internet, particularly because Basic
 > authentication mode is vulnerable to brute-force attacks.

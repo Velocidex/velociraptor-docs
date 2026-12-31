@@ -27,7 +27,7 @@ If you're really in a hurry you can start a self-contained
 on your local machine which will allow you to experiment and get a feel for how
 Velociraptor works.
 
-> [!TIP] Using Velociraptor integrated with Rapid7 InsightIDR?
+> [!NOTE] Using Velociraptor integrated with Rapid7 InsightIDR?
 > These deployment steps apply to open source Velociraptor only. Read the
 > [InsightIDR documentation](https://docs.rapid7.com/insightidr/velociraptor-integration)
 > to learn more about how Velociraptor is deployed with the Rapid7 Insight Platform.
@@ -192,7 +192,7 @@ In this mode:
 
 ![Instant mode automatically enrolls a single client](gui_windows.svg)
 
-> [!NOTE] Instant Velociraptor: Persisting your data
+> [!WARNING] Instant Velociraptor: Persisting your data
 > By default the `gui` command uses the temp folder as it's data store (by default
 > a subfolder named `gui_datastore`). The `gui` command also automatically creates
 > new server and client configuration files in this datastore folder. This allows

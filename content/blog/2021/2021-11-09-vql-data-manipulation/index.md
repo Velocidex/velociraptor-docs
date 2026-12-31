@@ -58,7 +58,7 @@ spring to mind readily.  In this instance I am selecting Yara.NTFS. I have
 leveraged this artifact in the field for hunting malware, searching logs or
 any other capability where both metadata and content based discovery is desired.
 
-> [!TIP] Windows.Detection.Yara.NTFS
+> [!NOTE] Windows.Detection.Yara.NTFS
 > * This artifact searches the MFT, returns a list of target files then runs Yara over the target list.
 > * The artifact leverages `Windows.NTFS.MFT` so similar regex filters can be applied including Path, Size and date.
 > * The artifact also has an option to search across all attached drives and upload any files with Yara hits.
@@ -116,7 +116,7 @@ as a hex formatted buffer and key in embedded C Sharp code as seen below.
 So far we have only collected files that have suspicious content. Now we want
 to post process the result and try to extract more information from the payload.
 
-> [!TIP] Velociraptor notebook
+> [!NOTE] Velociraptor notebook
 > The Velociraptor notebook is a gui component that lets the user run VQL directly
 > on the server. In this case we are leveraging the notebook attached to our hunt
 > to post process results opposed to downloading the files and processing offline.
@@ -173,7 +173,7 @@ SELECT * FROM foreach(row=targets,
 ```
 
 
-> [!TIP] Parse records with regex
+> [!NOTE] Parse records with regex
 > `parse_records_with_regex()` is a VQL plugin that parses a file with a set of regexp and yields matches as records. The file is read into a large buffer. Then each regular expression is applied to the buffer, and all matches are emitted as rows.
 >
 > The regular expressions are specified in the Go syntax. They are expected to contain capture variables to name the matches extracted.

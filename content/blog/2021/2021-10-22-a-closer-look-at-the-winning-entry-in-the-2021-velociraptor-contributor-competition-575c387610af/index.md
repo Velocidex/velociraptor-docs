@@ -227,7 +227,7 @@ The key things to notice about these artifacts are:
 
 1. We give them a generous timeout because we could be targeting a large set of files that were previously collected and are now being analyzed “offline”. Also `Capa` is written in Python and slow as molasses.
 
-> [!NOTE]
+> [!WARNING]
 > Windows Defender will probably prevent `Capa` from running. You may need to temporarily disable it’s realtime protection option or else add a realtime scanning exclusion for the folder your testing on.
 
 ## Step 4: Have Velociraptor server decide what the client should do next

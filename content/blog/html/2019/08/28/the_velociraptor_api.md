@@ -87,7 +87,7 @@ You can see this process in the screenshot below:
 
 ![Image](../fuse.png)
 
-> [!TIP]
+> [!WARNING]
 > Do not run the fuse API command as a different user to what is
 > currently logged in (e.g. do not run as Administrator). If you do then
 > you will not be able to see the FUSE drive in your user's desktop

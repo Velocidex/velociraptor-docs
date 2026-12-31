@@ -121,7 +121,7 @@ This may be useful if your intention is to capture point-in-time copies of
 certain files, but if used carelessly it can result in a lot of wasted disk
 space on the server.
 
-> [!TIP] Handling 'Locked' Files with Accessors
+> [!NOTE] Handling 'Locked' Files with Accessors
 > One of the most powerful features of Velociraptor's file collection is its
 > ability to automatically bypass operating system file-locking and other
 > restrictions on Windows endpoints. This is thanks to Velociraptor's modular
