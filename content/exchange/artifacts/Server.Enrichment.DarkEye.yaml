@@ -1,0 +1,358 @@
+name: Server.Enrichment.DarkEye
+author: Juan Manuel Tejada, DarkEye
+description: |
+  Look up a domain or an email address in two DarkEye products and return
+  the ransomware, breach, leak and stealer records that mention it:
+
+  - HaveIBeenRansom (https://haveibeenransom.com) shows where a domain or
+    an email address appears in data published by ransomware gangs, in
+    data breaches and in other leaks.
+  - Breach House (https://breach.house) collects ransomware, breach, lead
+    and stealer posts from leak sites, with the date each post was
+    discovered.
+
+  A value that contains `@` is looked up as an email address, and anything
+  else as a domain.
+
+  Each product has its own API token, kept in a server HTTP Secrets
+  credential. Set at least one of HIBRSecret and BreachHouseSecret. A
+  product whose secret name is empty is not queried. Create the secrets
+  with these fields:
+
+  - HaveIBeenRansom, for example named `darkeye_hibr`: url_regex
+    `^https://haveibeenransom\.com/api/metadata/` and extra_headers
+    `Authorization: Bearer <token>`, with the token from your
+    HaveIBeenRansom account (see https://haveibeenransom.com/howapi).
+  - Breach House, for example named `darkeye_breach_house`: url_regex
+    `^https://breach\.house/api/v1/search` and extra_headers
+    `Authorization: Bearer <token>`, with the token from your Breach
+    House account (see https://breach.house/docs).
+
+  The url_regex keeps each token on its own host. The tokens stay in the
+  secret store and are not artifact parameters. Grant the secrets only to
+  the analysts who run this artifact.
+
+  Only the indicator leaves the server: HaveIBeenRansom receives it in the
+  request path and Breach House as the search query. Breach House search is
+  free text, so a record is kept only when its website is the domain or one
+  of its subdomains (or, without a website, when its title names the
+  domain), or when one of its text fields contains the exact email address.
+
+  Each row is one record with Product and Category set:
+
+  - Product: HaveIBeenRansom or Breach House.
+  - Category: `ransomware`, `breach` or `leak` for HaveIBeenRansom;
+    `ransomware`, `breach`, `leads` or `stealer` for Breach House.
+  - Id, Title, Website, Group, Country and Discovered (a date) come from
+    the listing. Fields a source does not provide are empty.
+  - Truncated is true when the product had more records than were
+    returned: HaveIBeenRansom is read for up to five pages and each
+    product returns up to MaxRecords records.
+
+  A product that fails returns one row with Error set and no records, for
+  example after an HTTP 401 or 403 (check the token and plan) or an HTTP
+  429 (rate or daily limit reached). The artifact does not retry failed
+  requests.
+
+  No rows for a product means that no record matched. It is not proof that
+  the domain or address is clean.
+
+  Run from a server notebook, for example:
+
+      SELECT * FROM Artifact.Server.Enrichment.DarkEye(
+        Indicator="example.com",
+        HIBRSecret="darkeye_hibr",
+        BreachHouseSecret="darkeye_breach_house")
+
+  To enrich hunt results, deduplicate first and pace the lookups:
+
+      SELECT * FROM foreach(
+        row={SELECT Domain FROM source() GROUP BY Domain},
+        query={SELECT * FROM Artifact.Server.Enrichment.DarkEye(
+          Indicator=Domain, HIBRSecret="darkeye_hibr",
+          BreachHouseSecret="darkeye_breach_house") WHERE sleep(time=2)})
+
+reference:
+  - https://haveibeenransom.com/howapi
+  - https://breach.house/docs
+
+type: SERVER
+
+parameters:
+  - name: Indicator
+    type: string
+    description: Domain or email address to look up.
+  - name: HIBRSecret
+    type: string
+    description: Name of the HTTP Secrets credential that holds the HaveIBeenRansom token. Leave empty to skip HaveIBeenRansom.
+  - name: BreachHouseSecret
+    type: string
+    description: Name of the HTTP Secrets credential that holds the Breach House token. Leave empty to skip Breach House.
+  - name: MaxRecords
+    type: int
+    default: 100
+    description: Maximum number of records returned per product (1 to 500).
+  - name: HIBRURL
+    type: string
+    default: https://haveibeenransom.com/api/metadata/
+    description: HaveIBeenRansom metadata API URL. The secret's url_regex must match it.
+  - name: BreachHouseURL
+    type: string
+    default: https://breach.house/api/v1/search
+    description: Breach House search API URL. The secret's url_regex must match it.
+
+sources:
+  - query: |
+      LET UA <= "Velociraptor-DarkEye/1.0"
+      LET MaxPages <= 5
+      LET PageSize <= 25
+      LET Cap <= int(int=MaxRecords)
+
+      // Normalize the indicator the same way for both products.
+      LET Value <= lowcase(string=strip(string=Indicator))
+      LET IsEmail <= Value =~ "@"
+      LET Term <= if(condition=IsEmail, then=Value,
+                     else=regex_replace(source=Value, re="\\.$", replace=""))
+      LET Host <= if(condition=IsEmail,
+                     then=regex_replace(source=Term, re="^.*@", replace=""),
+                     else=Term)
+      LET Label <= "[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
+      LET HostOK <= len(list=Host) <= 253
+          AND Host =~ ("^(?:" + Label + "\\.)+" + Label + "$")
+          AND NOT Host =~ "\\.[0-9]+$"
+      LET EmailOK <= Term =~ "^[^@\\s]+@[^@\\s]+$"
+      LET Kind <= if(condition=IsEmail, then="email", else="domain")
+      LET Valid <= HostOK AND (NOT IsEmail OR EmailOK)
+      LET RunHIBR <= Valid AND HIBRSecret AND Cap >= 1 AND Cap <= 500
+      LET RunBH <= Valid AND BreachHouseSecret AND Cap >= 1 AND Cap <= 500
+
+      // The term as a literal inside a regular expression.
+      LET TermRE <= regex_replace(source=Term,
+          re="([\\\\.+*?()|\\[\\]{}^$])", replace="\\$1")
+      LET EmailRE <= "(?i)(?:^|[^\\w.+%@-])" + TermRE
+          + "(?:$|[^\\w@+.-]|\\.(?:$|\\W))"
+      LET TitleRE <= "(?:^|[^\\w-])" + TermRE + "(?:$|[^\\w.-]|\\.(?:$|\\W))"
+      LET WebsiteRE <= "^(?:.+\\.)?" + TermRE + "$"
+
+      // Single-line printable text, or "" for anything but text, a number
+      // or a timestamp (parse_json() turns RFC 3339 strings into times).
+      LET Clean(X, Size) = if(
+          condition=typeof(a=X) =~ "^(string|u?int(64)?|time\\.Time)$",
+          then=substr(str=strip(string=regex_replace(
+              source=regex_replace(
+                  source=regex_replace(source=str(str=X), re="\\s+", replace=" "),
+                  re="\\p{C}", replace=""),
+              re=" +", replace=" ")), end=Size),
+          else="")
+
+      LET HostOf(Website) = regex_replace(
+          source=regex_replace(source=lowcase(string=Website),
+              re="^(?:[a-z][a-z0-9+.-]*:)?(?://)?(?:[^@/?#]*@)?([^/:?#]*).*$",
+              replace="$1"),
+          re="\\.$", replace="")
+
+      LET HTTPError(Response, Body) = if(
+          condition=Response = 401 OR Response = 403,
+          then=format(format="HTTP %v (check the API token and plan)", args=Response),
+          else=if(condition=Response = 429,
+              then="HTTP 429 (rate or daily limit reached)",
+              else=if(condition=Response != 200,
+                  then=format(format="HTTP %v", args=Response),
+                  else=if(condition=typeof(a=Body) != "*ordereddict.Dict"
+                      OR (typeof(a=Body.success) = "bool" AND NOT Body.success)
+                      OR Body.error != NULL,
+                      then="unexpected response"))))
+
+      LET Record(Product, Category, Item, Truncated) = dict(
+          Indicator=Term,
+          Type=Kind,
+          Product=Product,
+          Category=Category,
+          Id=Clean(X=Item.id_source || Item.victim_id || Item.id, Size=512),
+          Title=Clean(X=Item.post_title || Item.name, Size=512),
+          Website=Clean(X=Item.website, Size=512),
+          Group=Clean(X=Item.group_name, Size=512),
+          Country=Clean(X=Item.country, Size=512),
+          Discovered=substr(str=Clean(X=Item.discovered, Size=512), end=10),
+          Truncated=Truncated,
+          Error="")
+
+      LET ErrorRow(Product, Message) = dict(
+          Indicator=Term, Type=Kind, Product=Product, Category="",
+          Id="", Title="", Website="", Group="", Country="",
+          Discovered="", Truncated=FALSE, Error=Message)
+
+      // HaveIBeenRansom: one page per request, following has_next.
+      LET HIBRBase <= HIBRURL + Kind + "/"
+          + regex_replace(source=url(query=dict(x=Term)).RawQuery,
+                          re="^x=", replace="")
+
+      LET HIBRPages(Page) = SELECT * FROM foreach(
+          row={
+            SELECT Page, Response, parse_json(data=Content) AS Body
+            FROM http_client(
+                url=if(condition=Page = 1, then=HIBRBase,
+                       else=HIBRBase + "/" + str(str=Page)),
+                secret=HIBRSecret,
+                headers=dict(Accept="application/json"),
+                user_agent=UA)
+          },
+          query={
+            SELECT * FROM chain(
+              a={
+                SELECT Page, Response, Body,
+                    if(condition=Body.sources != NULL, then=Body.sources,
+                       else=Body.results) AS Items,
+                    if(condition=typeof(a=Body.has_next) = "bool",
+                       then=Body.has_next,
+                       else=Body.pagination.has_next) AS HasNext
+                FROM scope()
+              },
+              b={
+                SELECT * FROM if(
+                  condition=Response = 200 AND Page < MaxPages
+                    AND (Body.has_next = TRUE
+                      OR (typeof(a=Body.has_next) != "bool"
+                        AND Body.pagination.has_next = TRUE)),
+                  then={ SELECT * FROM HIBRPages(Page=Page + 1) })
+              })
+          })
+
+      LET HIBRPagesRead <= SELECT * FROM if(condition=RunHIBR,
+          then={ SELECT * FROM HIBRPages(Page=1) })
+
+      LET HIBRBad <= SELECT * FROM HIBRPagesRead
+          WHERE HTTPError(Response=Response, Body=Body)
+             OR typeof(a=Items) != "[]interface {}"
+             OR typeof(a=HasNext) != "bool"
+
+      LET HIBRError <= if(condition=NOT RunHIBR, then="",
+          else=if(condition=NOT HIBRPagesRead,
+              then="no response (check the secret name, its url_regex and that it is shared with you)",
+              else=if(condition=HIBRBad,
+                  then=HTTPError(Response=HIBRBad[0].Response,
+                                 Body=HIBRBad[0].Body) || "unexpected response")))
+
+      LET HIBRMore <= HIBRPagesRead AND HIBRPagesRead[-1].HasNext
+
+      LET HIBRSeen <= dict()
+      LET HIBRAll <= SELECT * FROM foreach(row=HIBRPagesRead, query={
+          SELECT Record(Product="HaveIBeenRansom",
+              Category=if(condition=_value.leak_type = "ransomware_leak",
+                  then="ransomware",
+                  else=if(condition=_value.leak_type = "traditional_breach",
+                      then="breach", else="leak")),
+              Item=_value, Truncated=FALSE) AS R
+          FROM items(item=Items)
+        })
+        WHERE NOT get(item=HIBRSeen, field=R.Id || serialize(item=R))
+          AND set(item=HIBRSeen, field=R.Id || serialize(item=R), value=TRUE)
+
+      LET HIBRTruncated <= HIBRMore OR len(list=HIBRAll) > Cap
+
+      LET HIBRRows = SELECT * FROM if(condition=HIBRError,
+          then={ SELECT ErrorRow(Product="HaveIBeenRansom", Message=HIBRError) AS _value
+                  FROM scope() },
+          else={
+            SELECT * FROM items(item=HIBRAll.R)
+            WHERE _key < Cap
+          })
+
+      // Breach House: one search request, four sections.
+      LET BHResponse <= SELECT Response, parse_json(data=Content) AS Body
+          FROM if(condition=RunBH, then={
+            SELECT * FROM http_client(
+                url=BreachHouseURL,
+                params=dict(q=Term, `limit`=str(str=PageSize)),
+                secret=BreachHouseSecret,
+                headers=dict(Accept="application/json"),
+                user_agent=UA)
+          })
+
+      LET BHBody <= BHResponse[0].Body
+
+      LET BHSections <= SELECT Name, Category,
+            if(condition=typeof(a=Raw) = "*ordereddict.Dict",
+               then=Raw.results, else=Raw) AS Results,
+            if(condition=typeof(a=Raw) = "*ordereddict.Dict",
+               then=Raw.total) AS Total
+          FROM foreach(row=[
+              dict(Name="ransomware", Category="ransomware"),
+              dict(Name="breaches", Category="breach"),
+              dict(Name="leads", Category="leads"),
+              dict(Name="stealers", Category="stealer")],
+            query={ SELECT Name, Category, get(item=BHBody, field=Name) AS Raw
+                    FROM scope() })
+
+      LET BHBadSections <= SELECT * FROM BHSections
+          WHERE typeof(a=Results) != "[]interface {}"
+
+      LET BHError <= if(condition=NOT RunBH, then="",
+          else=if(condition=NOT BHResponse,
+              then="no response (check the secret name, its url_regex and that it is shared with you)",
+              else=HTTPError(Response=BHResponse[0].Response, Body=BHBody)
+                || if(condition=BHBadSections, then="unexpected response")))
+
+      LET BHTruncated <= SELECT * FROM BHSections
+          WHERE if(condition=typeof(a=Total) =~ "int",
+                   then=Total > len(list=Results),
+                   else=len(list=Results) >= PageSize)
+
+      LET Matches(Item) = if(condition=IsEmail,
+          then=format(format="%v %v %v %v %v", args=[
+              Clean(X=Item.post_title, Size=4000), Clean(X=Item.name, Size=4000),
+              Clean(X=Item.website, Size=4000), Clean(X=Item.description, Size=4000),
+              Clean(X=Item.meta_description, Size=4000)]) =~ EmailRE,
+          else=if(condition=Clean(X=Item.website, Size=512),
+              then=HostOf(Website=Clean(X=Item.website, Size=512)) =~ WebsiteRE,
+              else=lowcase(string=Clean(X=Item.post_title || Item.name, Size=512))
+                   =~ TitleRE))
+
+      LET BHSeen <= dict()
+      LET BHAll <= SELECT * FROM foreach(row=BHSections, query={
+          SELECT Record(Product="Breach House", Category=Category,
+                        Item=_value, Truncated=FALSE) AS R
+          FROM items(item=Results)
+          WHERE Matches(Item=_value)
+        })
+        WHERE NOT get(item=BHSeen, field=R.Category + ":" + (R.Id || serialize(item=R)))
+          AND set(item=BHSeen, field=R.Category + ":" + (R.Id || serialize(item=R)),
+                  value=TRUE)
+
+      LET BHIsTruncated <= BHTruncated OR len(list=BHAll) > Cap
+
+      LET BHRows = SELECT * FROM if(condition=BHError,
+          then={ SELECT ErrorRow(Product="Breach House", Message=BHError) AS _value
+                  FROM scope() },
+          else={
+            SELECT * FROM items(item=BHAll.R)
+            WHERE _key < Cap
+          })
+
+      LET Problem <= if(condition=NOT Valid,
+          then="Indicator is not a valid domain or email address.",
+          else=if(condition=NOT HIBRSecret AND NOT BreachHouseSecret,
+              then="Set HIBRSecret or BreachHouseSecret (at least one is required).",
+              else=if(condition=Cap < 1 OR Cap > 500,
+                  then="MaxRecords must be between 1 and 500.")))
+
+      LET Columns(Row, IsTruncated) = dict(
+          Indicator=Row.Indicator, Type=Row.Type, Product=Row.Product,
+          Category=Row.Category, Id=Row.Id, Title=Row.Title,
+          Website=Row.Website, Group=Row.Group, Country=Row.Country,
+          Discovered=Row.Discovered,
+          Truncated=IsTruncated AND NOT Row.Error, Error=Row.Error)
+
+      SELECT * FROM foreach(column="_value", row={
+        SELECT * FROM if(condition=Problem,
+          then={
+            SELECT ErrorRow(Product="", Message=Problem) AS _value FROM scope()
+          },
+          else={
+            SELECT * FROM chain(
+              a={ SELECT Columns(Row=_value, IsTruncated=HIBRTruncated) AS _value
+                  FROM HIBRRows },
+              b={ SELECT Columns(Row=_value, IsTruncated=BHIsTruncated) AS _value
+                  FROM BHRows })
+          })
+      })
