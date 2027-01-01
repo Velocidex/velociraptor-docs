@@ -33,6 +33,7 @@ resources:
 tools:
   - name: EvtxHussar17
     url: https://github.com/yarox24/EvtxHussar/releases/download/1.7/EvtxHussar1.7_windows_amd64.zip
+    expected_hash: 58d0f097fd67e72daf625d1f63514ff81f32f352d3ab5b126ca5afc6582201ee
     serve_locally: true
 
 precondition:

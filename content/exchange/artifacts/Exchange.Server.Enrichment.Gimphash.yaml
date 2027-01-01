@@ -16,6 +16,7 @@ author: Wes Lambert -- @therealwlambert
 tools:
   - name: Gimphash
     url: https://github.com/NextronSystems/gimphash/releases/download/0.2.0/go_gimphash_windows.exe
+    expected_hash: 0d539dd871111bceb4768add6b05308ebf5b24a65b0b17093276659bc621d7a9
 parameters:
   - name: File
     type: string

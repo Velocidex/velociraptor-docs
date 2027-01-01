@@ -14,6 +14,7 @@ author: Wes Lambert - @therealwlambert, @weslambert@infosec.exchange
 tools:
   - name: ChopChopGo
     url: https://github.com/M00NLIG7/ChopChopGo/releases/download/v1.0.0-beta-3/ChopChopGo_v1.0.0-beta-3.zip
+    expected_hash: 0c93c9380c06447fb1e99e607965835d26d83b096c7ad9968ded2b0be16a0ed1
 
 precondition: SELECT OS From info() where OS = 'linux'
 

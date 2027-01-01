@@ -30,6 +30,7 @@ tools:
       url: https://raw.githubusercontent.com/mattifestation/TCGLogTools/master/TCGLogTools.psm1
     - name: TCGLogToolsExecution
       url: https://gist.githubusercontent.com/mgreen27/d7bd2480069f714f31296d5f38fe7f0c/raw/708002dd858a38e8e8885e926c3016f80057a7d4/Run-TCGLogTools.ps1
+      expected_hash: 1e50e561ef7f793815705bd64b40034061cb40248a96239313ebc5cb574b18ee
 
 
 parameters:

@@ -10,6 +10,7 @@ description: |
 tools:
   - name: yaraexecutable
     url: https://github.com/VirusTotal/yara/releases/download/v4.3.2/yara-4.3.2-2150-win64.zip
+    expected_hash: d878593371a0cdc0946a26e460c3bf0a0964018647a0e2239b1dc25ddc0d2365
     
 parameters:
  - name: ScanType
