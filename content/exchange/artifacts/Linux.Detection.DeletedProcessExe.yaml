@@ -1,0 +1,99 @@
+name: Linux.Detection.DeletedProcessExe
+author: "Ahmed Bahar - @zerotracedev"
+description: |
+  Finds processes whose executable has been deleted from disk while the
+  process keeps running.
+
+  Droppers and implants often start a payload and then delete it
+  (`/tmp/.x & rm /tmp/.x`), so nothing is left on disk for file-based
+  scanning or triage collection. The kernel still holds the file open:
+  `/proc/<pid>/exe` points to the old path followed by ` (deleted)` and can
+  still be read, so the binary can be hashed and recovered as long as the
+  process is alive.
+
+  A deleted executable is also normal after a package upgrade: the package
+  manager replaces `/usr/sbin/sshd` while the old daemon keeps running until
+  it is restarted. The artifact tells the two cases apart by checking
+  whether a file exists at the original path again. The path is looked up
+  through `/proc/<pid>/root`, so processes in containers are checked
+  against the container's own filesystem:
+
+  - `HIGH`: the file is gone and the path is in a world-writable or hidden
+    location (`/tmp`, `/var/tmp`, `/dev/shm`, `/run/user`, or any path
+    component starting with a dot).
+  - `MEDIUM`: the file is gone from any other location.
+  - `LOW`: a file exists at the path again. This is usually an upgraded
+    package whose process has not been restarted. Hidden unless `ShowAll`
+    is set.
+
+  Processes running from `memfd_create()` memory files (`/memfd:...`) are
+  covered by `Linux.Detection.MemFD` and are skipped unless `IncludeMemfd`
+  is set.
+
+  `Hash` is computed from `/proc/<pid>/exe`, i.e. from the binary that is
+  actually running, not from whatever is at the path now. Set
+  `UploadBinary` to recover the deleted binaries of `HIGH` and `MEDIUM`
+  findings. Run the artifact as root: without root, only the processes of the
+  client's own user can be inspected.
+
+  * ATT&CK tactic: Defense Evasion (Stealth)
+  * ATT&CK technique: T1070.004 Indicator Removal: File Deletion
+
+reference:
+  - https://attack.mitre.org/techniques/T1070/004/
+  - https://man7.org/linux/man-pages/man5/proc_pid_exe.5.html
+
+type: CLIENT
+
+precondition: SELECT OS From info() where OS = 'linux'
+
+parameters:
+  - name: SuspiciousPathRegex
+    description: Deleted executables under these paths are reported as HIGH.
+    type: regex
+    default: ^/(tmp|var/tmp|dev/shm|run/user)/|/\.
+  - name: ShowAll
+    description: Also report LOW findings (a file exists at the path again, usually a package upgrade).
+    type: bool
+  - name: IncludeMemfd
+    description: Also report processes running from memfd_create() memory files.
+    type: bool
+  - name: UploadBinary
+    description: Upload the running binary of HIGH and MEDIUM findings from /proc/<pid>/exe.
+    type: bool
+
+sources:
+  - query: |
+      -- /proc/<pid>/exe is read with raw_file: the file accessor follows the
+      -- link to the deleted path and fails, raw_file opens the running binary.
+      LET Deleted = SELECT OSPath.Dirname.Basename AS Pid,
+             OSPath.String AS ExeLink,
+             regex_replace(source=Data.Link, re=' \\(deleted\\)$', replace='') AS Path
+        FROM glob(globs="/proc/[0-9]*/exe")
+        WHERE Data.Link =~ ' \\(deleted\\)$'
+          AND (IncludeMemfd OR NOT Data.Link =~ '^/memfd:')
+
+      -- look the path up through the process's own root, so processes in
+      -- containers are checked against the container's filesystem
+      LET Findings = SELECT Pid, Path, ExeLink,
+             stat(filename="/proc/" + Pid + "/root" + Path).OSPath AS ReplacedBy
+        FROM Deleted
+
+      LET Rated = SELECT Pid, Path, ExeLink,
+             if(condition=ReplacedBy, then="LOW",
+                else=if(condition=Path =~ SuspiciousPathRegex
+                          OR Path =~ '^/memfd:',
+                        then="HIGH", else="MEDIUM")) AS Severity,
+             if(condition=ReplacedBy, then=TRUE, else=FALSE) AS FileAtPathNow
+        FROM Findings
+
+      SELECT Severity, int(int=Pid) AS Pid,
+             { SELECT Ppid, Name, Username, CommandLine, CreateTime
+               FROM pslist(pid=int(int=Pid)) } AS Process,
+             Path, FileAtPathNow,
+             hash(path=ExeLink, accessor="raw_file", hashselect="SHA256").SHA256 AS Hash,
+             if(condition=UploadBinary AND Severity != "LOW",
+                then=upload(file=ExeLink, accessor="raw_file",
+                            name=format(format="%v_%v", args=[Pid, basename(path=Path)]))) AS Upload
+      FROM Rated
+      WHERE ShowAll OR Severity != "LOW"
