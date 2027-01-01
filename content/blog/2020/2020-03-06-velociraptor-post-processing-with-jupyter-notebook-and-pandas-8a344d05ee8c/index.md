@@ -101,7 +101,7 @@ If all goes well, the Velociraptor Python bindings will attempt to connect to th
 
 ![](../../img/1zIo1vmWBb8L_5U9LIy0_ag.png)
 
-> [!NOTE]
+> [!WARNING]
 > NOTE: The VQL queries we issue in the notebook run directly on the server. You can do anything with these queries, including collecting new artifact on any endpoint, starting and stopping hunts and inspecting any collected data. Velociraptor currently does not offer fine grained ACLs — being able to run VQL is effectively the same as having root level access everywhere. Please take care to secure the API key file on your workstation.
 
 ### Using Jupyter to investigate a hunt

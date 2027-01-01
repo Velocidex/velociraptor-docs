@@ -38,7 +38,7 @@ In this page we discuss the client monitoring architecture and
 demonstrate how it can be used to feed events from the endpoint to the
 server.
 
-> [!TIP]
+> [!NOTE]
 > VQL event plugins generally start with the word "watch" to indicate they are
 > event plugins (e.g. `watch_etw`, `watch_evtx`, `watch_usn` etc). Usually event
 > plugins will have a corresponding non-event plugin, for example `watch_etvx()`
@@ -95,7 +95,7 @@ client labels. We refer to the set of all clients having a specific label as a
   that label applied then the event table for that client will include
   the event artifacts assigned to that label group.
 
-> [!TIP] Controlling event queries on clients using labels
+> [!NOTE] Controlling event queries on clients using labels
 > Note that label group membership is dynamic - clients may be added or
 > removed from label groups at any time by applying or removing the
 > relevant label. Applying a label to a client automatically updates the

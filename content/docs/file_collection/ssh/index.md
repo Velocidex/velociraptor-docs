@@ -309,7 +309,7 @@ There are three ways to get the correct value:
 Both give you the same string, because it is the same key encoded the
 same way.
 
-> [!IMPORTANT] Two things to watch out for
+> [!WARNING] Two things to watch out for
 > **A host can have several keys.** A typical SSH server holds a
 > separate host key for each algorithm it supports (RSA, ECDSA,
 > Ed25519) and presents whichever one the two sides agree on during the

@@ -66,7 +66,7 @@ FROM hunt_results(hunt_id=HuntId,
 WHERE Name =~ "mike"
 ```
 
-> [!TIP] Using labels to control hunts and monitoring
+> [!NOTE] Using labels to control hunts and monitoring
 > Labels applied to clients essentially form groups. Many features in
 > Velociraptor apply to these groups and it is possible to move clients
 > in and out of these during the course of an investigation.

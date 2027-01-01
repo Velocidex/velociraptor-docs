@@ -77,7 +77,7 @@ be redeployed onto a new server and everything should work again:
 4. After a short time, all clients will re-enroll and the system will
    become functional again.
 
-> [!TIP] Requirements
+> [!IMPORTANT] Requirements
 > For a successful recovery the following are required:
 >
 > 1. A backup of the server Debian/RPM package last used to upgrade the
@@ -202,7 +202,7 @@ they are restored along with the rest of the server state.
 
 ### Restoring a daily backup
 
-> [!NOTE] The server configuration is not part of the backup
+> [!IMPORTANT] The server configuration is not part of the backup
 > Daily backups contain server state, but not the server configuration
 > file itself. Keep a copy of your server config separately so you can
 > fully recover a deployment.

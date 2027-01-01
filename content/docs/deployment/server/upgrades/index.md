@@ -18,7 +18,7 @@ version along with your existing configuration file. You then apply
 the new package to your server using the appropriate package
 management tool.
 
-> [!NOTE] Backing up your configuration file
+> [!IMPORTANT] Backing up your configuration file
 > When the config is generated (typically using the `velociraptor config
 > generate` command), new cryptographic keys are created and stored in
 > the config. These keys allow the clients and server to establish trust

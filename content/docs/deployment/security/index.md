@@ -194,7 +194,7 @@ This symmetric key is encoded in a **Cipher Properties** protobuf
 which is encrypted in turn using the receiving party’s public key and
 signed using the sending party’s private key.
 
-> [!TIP] Messages are double encrypted
+> [!NOTE] Messages are double encrypted
 > You might have noticed that **MessageList** protobufs are encrypted
 > and signed, but they are usually still delivered within a TLS session,
 > so there are two layers of encryption.
@@ -1477,7 +1477,7 @@ security:
       - /proc/
 ```
 
-> [!TIP] How do the denied and allowed sets interact?
+> [!NOTE] How do the denied and allowed sets interact?
 > * If only the allowed set is specified, Velociraptor denies any prefix
 >   outside the allowed set.
 > * If only the denied set is specified, Velociraptor denies any prefix

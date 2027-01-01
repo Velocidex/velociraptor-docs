@@ -102,7 +102,7 @@ gives the container access to your existing data.
 Upgrading a Docker-based deployment is straightforward because all
 persistent data is stored on mounted volumes.
 
-> [!NOTE] Keep your configuration file
+> [!IMPORTANT] Keep your configuration file
 > Your configuration file contains the cryptographic keys that establish
 > trust between the server and its clients. When upgrading, you must
 > reuse the same configuration file so that existing clients can

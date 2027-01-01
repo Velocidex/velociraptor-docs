@@ -23,7 +23,7 @@ the collection that Velociraptor understands. This standardized data structure
 allows Velociraptor to import the data from it, while making use of the
 associated metadata when importing.
 
-> [!TIP]
+> [!NOTE]
 > Collection containers are also used when exporting collections or hunts from the
 > server. So the same data format that the offline collector uses can also be used
 > to transfer data from one server to another, for example

@@ -319,7 +319,7 @@ all orgs are accessible.
 
 ![Where to find the client configs for all orgs](client_config_orgs.svg)
 
-> [!NOTE] Re-signing the repacked MSI
+> [!TIP] Re-signing the repacked MSI
 > While the Velociraptor binary inside the MSI is officially signed by Rapid7 LLC
 > and is unaffected by the MSI repacking process, we recommend that the MSI also
 > be signed by a valid code signing certificate after repacking.
@@ -925,7 +925,7 @@ can verify that Velociraptor is running:
 
 ![Task manager output](10.png)
 
-> [!NOTE] Preventing multiple instances of Velociraptor
+> [!WARNING] Preventing multiple instances of Velociraptor
 > In our experience GPO deployments are not very reliable - we often find the
 > Velociraptor client will be launched multiple times on the endpoint. It is
 > highly recommended that you use the `--mutant` flag to specify a mutant

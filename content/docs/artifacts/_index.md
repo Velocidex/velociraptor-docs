@@ -279,7 +279,7 @@ artifacts as a single file, such as an
 downloaded from the
 [Artifact Exchange](/exchange/).
 
-> [!NOTE] Be aware of filesystem permissions
+> [!WARNING] Be aware of filesystem permissions
 > When installed as a service, Velociraptor's datastore directory is owned by the
 > service account named `velociraptor` and accessible to the `velociraptor` user
 > group. New users often overlook this fact and create files in the datastore

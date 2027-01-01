@@ -402,7 +402,7 @@ same `Generic.Utils.DeadDiskRemapping` artifact.
 
 ## Running a virtual client that uses the remapping
 
-> [!NOTE] The remapping config contains static path information
+> [!WARNING] The remapping config contains static path information
 > You should ensure that the disk image file or mount point has the exact same
 > path when running the client as it had when you created the remapping config,
 > since the remapping config contains this path.

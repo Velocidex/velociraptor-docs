@@ -297,7 +297,7 @@ The interface has the following parts:
    endpoints fetch the same file. Consider delegating serving to a
    cloud provider as described earlier.
 
-> [!TIP] The Velociraptor Public directory
+> [!WARNING] The Velociraptor Public directory
 > No authentication is required to fetch URLs from the
 > Velociraptor public directory, only knowledge of the obfuscated
 > URL itself. This means that the URL is in itself a form of shared

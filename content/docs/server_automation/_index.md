@@ -150,7 +150,7 @@ WHERE Name =~ "Mike"
 ![Labeling machines based on a hunt query](label_users.png)
 
 
-> [!TIP] VQL Queries are lazy
+> [!NOTE] VQL Queries are lazy
 > Remember that VQL queries are lazy. This means that the label()
 > function will only be evaluated on rows that pass the condition `Name
 > =~ "Mike"`. Rows that do not include this name will be eliminated

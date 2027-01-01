@@ -12,7 +12,7 @@ author: "Mike Cohen"
 date: 2022-01-05
 ---
 
-> [!TIP]
+> [!NOTE]
 > This article discusses new features appearing in Velociraptor's 0.6.3
 > release. Earlier releases may not have the same features.
 

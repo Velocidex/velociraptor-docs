@@ -54,7 +54,7 @@ Variable names can only consist of alphanumeric characters,
 underscores (`_`), and dashes (`-`), and cannot begin with a numeric
 or a dash character. They are also case-sensitive.
 
-> [!TIP] Throwaway variables
+> [!NOTE] Throwaway variables
 > In artifacts you might sometimes see just a `_` used as a variable
 > name. This is a naming convention (not a language-enforced rule) for
 > an anonymous or "throwaway" variable, where we don't care about the
@@ -790,7 +790,7 @@ LET MyFunc(X) = X + 5
 SELECT MyFunc(X=6) FROM scope()
 ```
 
-> [!TIP] Differences between a VQL plugin and VQL function
+> [!NOTE] Differences between a VQL plugin and VQL function
 > Remember the difference between a VQL plugin and a VQL function is
 > that a plugin returns multiple rows and therefore needs to appear
 > between the FROM and WHERE clauses. A function simply takes several

@@ -277,7 +277,7 @@ step is to create a server event artifact and add it to server monitoring. This
 will monitor for incoming results and then populate the metadata fields with
 data from these results.
 
-> [!NOTE]
+> [!TIP]
 > You do not have to create your own monitoring artifacts. There are two
 > artifacts in the [exchange](/exchange/) that will likely cover most of
 > your needs:

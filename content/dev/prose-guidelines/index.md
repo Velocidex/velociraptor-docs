@@ -365,7 +365,7 @@ notes and see-also sections.
 Use `######` (Level-6) headings for examples (see the
 [examples](#examples) section above).
 
-> [!TIP]
+> [!NOTE]
 > The heading hierarchy for CLI command pages is:
 >
 > - `### [ command.subcommand ]` — command signature

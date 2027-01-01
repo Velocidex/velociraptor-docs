@@ -217,7 +217,7 @@ the `msg` portion of each syslog line. If you ingest these logs into a
 SIEM, we recommend configuring JSON parsing on the receiving side so
 that `level`, `time`, and `msg` become queryable fields.
 
-> [!NOTE] Protocol choice
+> [!WARNING] Protocol choice
 > UDP is the simplest option but offers no delivery guarantee. If the
 > syslog server is unreachable or the network drops packets, messages
 > are lost silently and Velociraptor continues to run normally.

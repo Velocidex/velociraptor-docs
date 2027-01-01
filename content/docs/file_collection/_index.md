@@ -25,7 +25,7 @@ many features that allow you to do this quickly and efficiently. This section
 covers Velociraptor's features that support file acquisition, and explains how
 to work with these files after you acquire them.
 
-> [!TIP] Understanding Collections vs. File Acquisition
+> [!NOTE] Understanding Collections vs. File Acquisition
 > We refer to the process of running an artifact as "a collection", regardless of
 > whether the process copies files from the target system. While VQL queries _can_
 > copy files, this is only one of many available actions.
@@ -137,7 +137,7 @@ Beyond uploading files to the server, specialized plugins like `upload_s3()`,
 data
 [directly to external cloud storage providers or remote servers](#remote-upload-destinations).
 
-> [!TIP] Terminology note
+> [!NOTE] Terminology note
 > New users might find the "upload" and "download" terminology a bit confusing.
 >
 > - In the context of Velociraptor we generally use the term **upload** to refer

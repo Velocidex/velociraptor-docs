@@ -262,7 +262,7 @@ line. For example, suppose I wanted to use the
 [Windows.Triage.Targets](https://triage.velocidex.com/docs/windows.triage.targets/)
 artifact to perform a triage acquisition.
 
-> [!TIP] The Velociraptor Triage Artifacts
+> [!NOTE] The Velociraptor Triage Artifacts
 > [The Velociraptor Triage Project](https://triage.velocidex.com/) is a
 > related project to develop an effective triage acquisition and
 > preservation solution using VQL.
