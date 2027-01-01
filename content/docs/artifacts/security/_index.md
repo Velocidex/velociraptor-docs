@@ -59,7 +59,10 @@ permissions](/docs/deployment/security/#roles-and-permissions).
 
 ## Permissions used on this page
 
-The rest of this page uses the following permissions:
+Artifact security comes down to a small set of
+[permissions](/docs/deployment/security/#permission-reference). These five
+decide whether a user can launch an artifact, edit it, or run VQL in a
+notebook, so they appear throughout this page:
 
 | Permission | What it allows |
 | --- | --- |

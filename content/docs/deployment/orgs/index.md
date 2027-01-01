@@ -119,9 +119,10 @@ a "bootstrap" artifact when setting up new servers.
 
 #### Assigning users to the new org
 
-Once the new org is created you can assign users to the Org using the
-[Adding a New User](/docs/deployment/security/#adding-a-new-user)
-procedure.
+Once the new org is created you can assign users to the org using the
+[Add a user](/docs/gui/user_management/#add-a-user) and
+[Assign a user to organizations](/docs/gui/user_management/#assign-a-user-to-organizations)
+procedures.
 
 #### Org Security
 

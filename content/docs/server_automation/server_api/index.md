@@ -151,7 +151,7 @@ certificates, the CA's certificate, and connection parameters.
 ###### Example
 
 ```
-$ velociraptor --config server.config.yaml config api_client --name Mike --role api api.config.yaml
+$ velociraptor --config server.config.yaml config api_client --name Mike --role api,investigator api.config.yaml
 ```
 
 This command can be broken into:
@@ -167,15 +167,15 @@ This command can be broken into:
    the user does not exist then it will be created in the datastore and the
    server will need to be restarted for it to recognize the new user.
 
-4. `--role api`: This option also assigns a role to the new identity. The role
-   is used to test permissions of what the caller may do. If `--role` is
-   specified then the user will be created on the server if it does not already
-   exist. In the example above the user is granted the `api` role, which is
-   required for API queries and event watching. If the client also needs to
-   perform actions, add the appropriate role as a comma-separated value, such as
-   `--role investigator,api` or `--role administrator,api`. The `administrator`
-   role does not include `api`; without `api`, even an administrator is refused
-   by the API `Query` endpoint.
+4. `--role api,investigator`: This option also assigns roles to the new
+   identity. Roles are used to test permissions of what the caller may do. If
+   `--role` is specified then the user will be created on the server if it does
+   not already exist. In the example above the user is granted the `api` role,
+   which is required for API queries and event watching, and the `investigator`
+   role, which allows the client to collect artifacts and perform other actions.
+   Separate roles with commas and no spaces. The `administrator` role does not
+   include `api`; without `api`, even an administrator is refused by the API
+   `Query` endpoint.
 
 The API connection string included in the API config is constructed from the
 values `API.hostname` and `API.bindaddress` in the server configuration, so you
@@ -184,10 +184,11 @@ file.
 
 #### Managing API roles
 
-The Velociraptor GUI contains a User Management screen where you can inspect all
-the currently issued API users as well as GUI users. There is inherently no
-difference between API users and GUI users other than the fact that API users
-are authenticated with certificates.
+The Velociraptor GUI contains a
+[User Management screen](/docs/gui/user_management/)
+where you can inspect all issued API users as well as GUI users. There is
+inherently no difference between API users and GUI users other than the fact
+that API users are authenticated with certificates.
 
 ![User Management](user_management.png)
 
@@ -216,8 +217,8 @@ $ velociraptor --config server.config.yaml acl show bob@local
 {"roles":["administrator","api"]}
 ```
 
-Or you can view the roles and effective permissions in the GUI's User Management
-screen:
+Or you can view the roles and effective permissions in the GUI's
+[User Management screen](/docs/gui/user_management/#change-roles-and-permissions):
 
 ![User Management > Roles and Permissions](viewing_acls.png)
 
@@ -229,7 +230,8 @@ SELECT * FROM gui_users() WHERE name = "bob@local"
 
 ##### Changing roles
 
-Roles can be easily added or removed in the GUI's User Management screen.
+Roles can be easily added or removed in the GUI's
+[User Management screen](/docs/gui/user_management/#change-roles-and-permissions).
 
 On the command line you can change the permissions of an existing
 user by granting a different role using the `acl grant` command. The `acl grant`

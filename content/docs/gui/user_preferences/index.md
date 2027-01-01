@@ -56,7 +56,20 @@ button next to the user name at the top-right corner of the screen.
   does not change the times in any way (just changes their
   representation). Internally all times are always serialized in UTC.
 
-### Managing user preferences via VQL
+## Changing your own password
+
+With Basic authentication, you can change your own password from the User
+Preferences panel. Open the **Password** section, select **Update Password**,
+enter the new password in both fields, and select **Submit**.
+
+![Changing your own password](update-own-password.svg)
+
+With any other authenticator (OIDC, OAuth2, SAML, or client certificates),
+passwords are not used and the Password section is not shown. See
+[Basic authentication](/docs/deployment/security/#basic-authentication) for how
+Velociraptor stores and verifies passwords.
+
+## Managing user preferences via VQL
 
 The [user_options](/vql_reference/server/user_options/) VQL function
 reads and updates the GUI preferences for a user. The `user` argument

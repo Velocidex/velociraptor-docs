@@ -37,6 +37,11 @@ description: |
     from the deployment quickstart to the configuration reference.
   {{< /feature >}}
 
+  {{< feature icon="support" title="Troubleshooting" url="/docs/troubleshooting/" >}}
+    Diagnose and resolve common deployment, client, server and VQL issues
+    with step-by-step guidance.
+  {{< /feature >}}
+
   {{< feature icon="newspaper" title="Blog" url="/blog/" >}}
     News, release announcements and articles from the Velociraptor team
     and community.
