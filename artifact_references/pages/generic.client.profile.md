@@ -1,0 +1,158 @@
+# Generic.Client.Profile
+
+Collects runtime profiling data including goroutines, memory, CPU,
+and metrics from the client.
+
+This is useful when you notice a high CPU load in the client and
+want to understand why that's happening.
+
+The artifact collects all profiles. The most useful are:
+
+1. Goroutines: This shows the backtraces of all currently running
+   goroutines. It will generally show most of the code working in the
+   current running set of queries.
+
+2. Heap: This shows all allocations currently in use and where they
+   are allocated from. This is useful if the client is taking too
+   much memory.
+
+3. Profile: This takes a CPU profile of the running process for the
+   number of seconds specified in the Duration parameter. You can
+   read profiles by using:
+
+```
+go tool pprof -callgrind -output=profile.grind profile.bin
+kcachegrind profile.grind
+```
+
+Note that this really only makes sense when another query is running
+at the same time since this artifacts itself will not be doing very
+much other than just measuring the state of the process.
+
+NOTE: As of 0.7.0 release, this artifact will also collect
+goroutines and heap profiles as distinct sources in a more readable
+way.
+
+
+---
+
+````yaml
+name: Generic.Client.Profile
+description: |
+  Collects runtime profiling data including goroutines, memory, CPU,
+  and metrics from the client.
+
+  This is useful when you notice a high CPU load in the client and
+  want to understand why that's happening.
+
+  The artifact collects all profiles. The most useful are:
+
+  1. Goroutines: This shows the backtraces of all currently running
+     goroutines. It will generally show most of the code working in the
+     current running set of queries.
+
+  2. Heap: This shows all allocations currently in use and where they
+     are allocated from. This is useful if the client is taking too
+     much memory.
+
+  3. Profile: This takes a CPU profile of the running process for the
+     number of seconds specified in the Duration parameter. You can
+     read profiles by using:
+
+  ```
+  go tool pprof -callgrind -output=profile.grind profile.bin
+  kcachegrind profile.grind
+  ```
+
+  Note that this really only makes sense when another query is running
+  at the same time since this artifacts itself will not be doing very
+  much other than just measuring the state of the process.
+
+  NOTE: As of 0.7.0 release, this artifact will also collect
+  goroutines and heap profiles as distinct sources in a more readable
+  way.
+
+parameters:
+  - name: Type
+    description: |
+      A regex of the profile types to collect. By default everything is
+      collected - only change this to skip providers that are too large.
+    type: regex
+    default: .+
+  - name: Duration
+    description: Duration in seconds of the CPU profile and trace samples.
+    type: int
+    default: 30
+
+export: |
+    LET CleanUp(Name) = regex_replace(
+        re="www.velocidex.com/golang/velociraptor/",
+        replace="", source=Name)
+
+sources:
+  - query: |
+      -- Older clients do not support selecting the Go runtime
+      -- profiles by type, so just collect everything there.
+      LET ProfileArgs <= if(condition=version(plugin="profile") >= 3,
+         then=dict(type=Type, debug=1, duration=Duration),
+         else=dict(allocs=TRUE, block=TRUE, goroutine=TRUE, heap=TRUE,
+                   mutex=TRUE, profile=TRUE, trace=TRUE, type='.+',
+                   debug=1, duration=Duration))
+
+      LET X = scope()
+
+      SELECT *, X.OSPath && X.Type && upload(name=X.Type + ".bin", file=X.OSPath) AS File
+      FROM profile(`**`=ProfileArgs)
+
+  - name: Goroutines
+    query: |
+      -- Only show our own code. This removed unnecessary library
+      -- calls and cleans up the output.
+      SELECT *, {
+         SELECT format(format="%v (%v:%v)",
+             args=[CleanUp(Name=Name), basename(path=File), Line])
+         FROM CallStack
+         WHERE File =~ 'velociraptor|vfilter|go-ntfs'
+         LIMIT 10
+      } AS CallStack
+      FROM profile_goroutines()
+      WHERE CallStack
+
+  - name: Memory
+    query: |
+      SELECT InUseBytes, InUseObjects, {
+          SELECT format(format="%v (%v:%v)",
+            args=[CleanUp(Name=Name), basename(path=File), Line])
+          FROM CallStack
+          WHERE File =~ 'velociraptor|vfilter|go-ntfs'
+          LIMIT 10
+      } AS CallStack
+      FROM profile_memory()
+      ORDER BY InUseBytes DESC
+
+  - name: Logs
+    query: |
+      SELECT * FROM profile(type='logs')
+
+  - name: RunningQueries
+    query: |
+      SELECT Started AS Timestamp, Duration, Query
+      FROM profile(type='ActiveQueries')
+
+  - name: AllQueries
+    query: |
+      SELECT Started AS Timestamp, Status, Duration, Query
+      FROM profile(type='RecentQueries')
+
+  - name: Metrics
+    query: |
+      SELECT *
+      FROM profile(type='Metrics')
+
+column_types:
+  - name: InUseBytes
+    type: mb
+````
+
+
+

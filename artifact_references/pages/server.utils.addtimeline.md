@@ -1,0 +1,58 @@
+# Server.Utils.AddTimeline
+
+Adds a new timeline entry to a notebook super-timeline with results
+from a provided VQL query.
+
+
+---
+
+````yaml
+name: Server.Utils.AddTimeline
+description: |
+  Adds a new timeline entry to a notebook super-timeline with results
+  from a provided VQL query.
+
+type: SERVER
+
+required_permissions:
+  - READ_RESULTS
+
+parameters:
+  - name: NotebookId
+  - name: Timeline
+    description: SuperTimeline name
+  - name: ChildName
+    description: Name of child timeline
+  - name: Query
+    description: A query that will be parsed and run.
+  - name: Key
+    description: Sort column for time
+  - name: MessageColumn
+    description: The name of the column to appear as the message
+  - name: RemoveLimit
+    description: If specified, we remove the limit clause before adding to the timeline.
+    type: bool
+  - name: Env
+    type: json
+
+sources:
+  - query: |
+      -- query() over-declares permissions for the static analysis -
+      -- the inner query is checked at runtime.
+      -- linter: required_permissions:^(EXECVE|FILESYSTEM_WRITE|IMPERSONATION|MACHINE_STATE)$
+      SELECT timeline_add(
+         notebook_id=NotebookId,
+         timeline=Timeline,
+         name=ChildName,
+         message_column=MessageColumn,
+         query={
+           SELECT * FROM query(query=if(condition=RemoveLimit,
+             then=regex_replace(re="(?i)LIMIT [0-9]+", replace="", source=Query),
+             else=Query), env=Env)
+         },
+         key=Key), RemoveLimit
+      FROM scope()
+````
+
+
+

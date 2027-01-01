@@ -1,0 +1,146 @@
+# Server.Monitor.Profile
+
+Collects server profiling data including goroutine traces, memory
+heap, CPU profiles, and metrics.
+
+This is useful when you notice a high CPU load in the server
+and want to understand why it's happening.
+
+The artifact collects all profiles. The most useful are:
+
+1. Goroutines: This shows the backtraces of all currently running
+   goroutines. It will generally show most of the code working in the
+   current running set of queries.
+
+2. Heap: This shows all allocations currently in use and where they
+   are allocated from. This is useful if the server is taking too
+   much memory.
+
+3. Profile: This takes a CPU profile of the running process for the
+   number of seconds specified in the Duration parameter. You can
+   read profiles by using:
+
+```
+go tool pprof -callgrind -output=profile.grind profile.bin
+kcachegrind profile.grind
+```
+
+NOTE: As of 0.7.0 release, this artifact will also collect
+goroutines and heap profiles as distinct sources in a more readable
+way.
+
+
+---
+
+````yaml
+name: Server.Monitor.Profile
+description: |
+  Collects server profiling data including goroutine traces, memory
+  heap, CPU profiles, and metrics.
+  
+  This is useful when you notice a high CPU load in the server
+  and want to understand why it's happening.
+
+  The artifact collects all profiles. The most useful are:
+
+  1. Goroutines: This shows the backtraces of all currently running
+     goroutines. It will generally show most of the code working in the
+     current running set of queries.
+
+  2. Heap: This shows all allocations currently in use and where they
+     are allocated from. This is useful if the server is taking too
+     much memory.
+
+  3. Profile: This takes a CPU profile of the running process for the
+     number of seconds specified in the Duration parameter. You can
+     read profiles by using:
+
+  ```
+  go tool pprof -callgrind -output=profile.grind profile.bin
+  kcachegrind profile.grind
+  ```
+
+  NOTE: As of 0.7.0 release, this artifact will also collect
+  goroutines and heap profiles as distinct sources in a more readable
+  way.
+
+type: SERVER
+
+required_permissions:
+  - FILESYSTEM_READ
+  - MACHINE_STATE
+
+parameters:
+  - name: Type
+    description: |
+      A regex of the profile types to collect. By default everything is
+      collected - only change this to skip providers that are too large.
+    type: regex
+    default: .+
+  - name: Duration
+    description: Duration in seconds of the CPU profile and trace samples.
+    type: int
+    default: 30
+
+export: |
+    LET CleanUp(Name) = regex_replace(
+        re="www.velocidex.com/golang/velociraptor/",
+        replace="", source=Name)
+
+sources:
+  - query: |
+      SELECT *,
+             if(condition=get(field="OSPath"),
+                then=upload(name=Type + ".bin", file=OSPath)) AS File
+      FROM profile(type=Type, debug=1, duration=Duration)
+
+  - name: Goroutines
+    query: |
+      SELECT *, {
+         SELECT format(format="%v (%v:%v)",
+             args=[CleanUp(Name=Name), basename(path=File), Line])
+         FROM CallStack
+         WHERE File =~ 'velociraptor|vfilter|go-ntfs'
+         LIMIT 10
+      } AS CallStack
+      FROM profile_goroutines()
+      WHERE CallStack
+
+  - name: Memory
+    query: |
+      SELECT InUseBytes, InUseObjects, {
+          SELECT format(format="%v (%v:%v)",
+            args=[CleanUp(Name=Name), basename(path=File), Line])
+          FROM CallStack
+          WHERE File =~ 'velociraptor|vfilter|go-ntfs'
+          LIMIT 10
+      } AS CallStack
+      FROM profile_memory()
+      ORDER BY InUseBytes DESC
+
+  - name: Logs
+    query: |
+      SELECT * FROM profile(type='logs')
+
+  - name: RunningQueries
+    query: |
+      SELECT Started AS Timestamp, Duration, Query
+      FROM profile(type='ActiveQueries')
+
+  - name: AllQueries
+    query: |
+      SELECT Started AS Timestamp, Status, Duration, Query
+      FROM profile(type='RecentQueries')
+
+  - name: Metrics
+    query: |
+      SELECT *
+      FROM profile(type='Metrics')
+
+column_types:
+  - name: InUseBytes
+    type: mb
+````
+
+
+

@@ -1,0 +1,22 @@
+# hunt_update
+
+
+
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/server/hunts/stop.go#L178" source_label="vql/server/hunts/stop.go:178" >}}
+
+**Required permissions:** `START_HUNT`
+
+Arg | Description | Type
+----|-------------|-----
+hunt_id|The hunt to update|string (required)
+stop|Stop the hunt|bool
+start|Start the hunt|bool
+description|Update hunt description|string
+expires|Update hunt expiry|Any
+add_labels|Labels to be added to hunt|list of string
+del_labels|Labels to be removed from hunt|list of string
+### Description
+
+Update a hunt.
+
+

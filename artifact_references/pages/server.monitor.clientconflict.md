@@ -1,0 +1,54 @@
+# Server.Monitor.ClientConflict
+
+Detects client ID conflicts on the server and forces affected
+clients to rekey with a new identity.
+
+Sometimes the Velociraptor client is installed into a VM template
+image with an existing writeback file. In this case each cloned
+instance will start the client with the same client ID. When
+multiple clients attempt to simultaneously connect to the server
+with the same client ID, the server will reject them with the HTTP
+"409 Rejected" response.
+
+This artifact detects such conflicts and instructs the affected
+clients to generate a new client ID (saving their new keys into
+their writeback files) and then reconnect with the server.
+
+
+---
+
+````yaml
+name: Server.Monitor.ClientConflict
+type: SERVER_EVENT
+
+required_permissions:
+  - READ_RESULTS
+description: |
+  Detects client ID conflicts on the server and forces affected
+  clients to rekey with a new identity.
+
+  Sometimes the Velociraptor client is installed into a VM template
+  image with an existing writeback file. In this case each cloned
+  instance will start the client with the same client ID. When
+  multiple clients attempt to simultaneously connect to the server
+  with the same client ID, the server will reject them with the HTTP
+  "409 Rejected" response.
+
+  This artifact detects such conflicts and instructs the affected
+  clients to generate a new client ID (saving their new keys into
+  their writeback files) and then reconnect with the server.
+
+sources:
+  - query: |
+      -- collect_client()/get_flow()/cancel_flow() check the COLLECT_*
+      -- permission for the actual target at runtime.
+      -- linter: required_permissions:^(COLLECT_BASIC|COLLECT_CLIENT|COLLECT_SERVER)$
+      SELECT
+        collect_client(client_id=ClientId,
+            artifacts="Generic.Client.Rekey", env=dict())
+      AS NewCollection
+      FROM watch_monitoring(artifact="Server.Internal.ClientConflict")
+````
+
+
+

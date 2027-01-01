@@ -1,0 +1,16 @@
+# js_call
+
+
+
+{{< vql-meta type="Function" platforms="all" source_url="https://github.com/Velocidex/velociraptor/blob/master/vql/tools/js.go#L159" source_label="vql/tools/js.go:159" >}}
+
+Arg | Description | Type
+----|-------------|-----
+func|JS function to call.|string (required)
+args|Positional args for the function.|Any
+key|If set use this key to cache the JS VM.|string
+### Description
+
+Compile and run javascript code.
+
+
