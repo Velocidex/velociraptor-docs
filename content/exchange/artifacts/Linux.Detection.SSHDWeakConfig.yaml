@@ -1,0 +1,125 @@
+name: Linux.Detection.SSHDWeakConfig
+author: "Ahmed Bahar - @zerotracedev"
+description: |
+  Finds OpenSSH server settings that weaken authentication, hide logins or
+  open tunnels.
+
+  After getting root on a Linux host, attackers often change `sshd_config`
+  instead of installing a backdoor. One line is enough to allow empty
+  passwords, accept one key for every account, or stop logging logins. The
+  change looks like normal administration and survives reboots.
+
+  The artifact reads `/etc/ssh/sshd_config` and the files it includes, the
+  same way sshd does: keywords are case-insensitive, `Keyword value` and
+  `Keyword=value` are both accepted, values can be quoted, and relative
+  `Include` paths start at `/etc/ssh`. Includes inside included files are
+  not followed, but an `Include` outside `/etc/ssh` is reported.
+  Settings from an `Include` placed inside a `Match` block are shown with an
+  empty `Match`.
+
+  Every configured line is compared with the `Rules` table. `Match` shows the
+  `Match` block the line belongs to, and is empty for global settings.
+
+  sshd uses the first value it finds for most keywords, so a reported line
+  can be overridden by an earlier one. Run `sshd -T` on the host to see the
+  effective global settings. Options given on the sshd command line are not
+  checked.
+
+  `FileMtime` shows when the file was last changed. Comparing it with
+  the install date of the host and with the other files is a quick way to
+  spot a late change.
+
+  Settings that are common and a matter of policy, such as
+  `PasswordAuthentication yes`, are not in the default rules. Add them to
+  `Rules` if your policy forbids them.
+
+  * ATT&CK tactics: Persistence, Defense Evasion
+  * ATT&CK techniques: T1098.004 SSH Authorized Keys, T1556 Modify
+    Authentication Process
+
+reference:
+  - https://attack.mitre.org/techniques/T1098/004/
+  - https://attack.mitre.org/techniques/T1556/
+  - https://man.openbsd.org/sshd_config
+
+type: CLIENT
+
+precondition: SELECT OS From info() where OS = 'linux'
+
+parameters:
+  - name: ConfigFile
+    description: Main configuration file of the SSH server.
+    default: /etc/ssh/sshd_config
+  - name: Rules
+    description: Keyword (lower case), regex for the weak value, severity and reason.
+    type: csv
+    default: |
+      Keyword,ValueRegex,Severity,Reason
+      permitemptypasswords,^yes$,HIGH,Accounts without a password can log in
+      strictmodes,^no$,HIGH,Key files that other users can write to are accepted
+      permituserenvironment,^yes$|LD_|^\*,HIGH,Users can set variables such as LD_PRELOAD for their login
+      hostbasedauthentication,^yes$,HIGH,Logins are accepted based on the client host
+      loglevel,^quiet$,HIGH,Logins are not logged
+      loglevel,^(fatal|error)$,MEDIUM,Successful logins are not logged
+      authorizedkeysfile,(^|\s)/(tmp|var/tmp|dev/shm)/,HIGH,Keys are read from a world-writable directory
+      authorizedkeysfile,(^|\s)/[^%\s]+(\s|$),MEDIUM,One key file is accepted for every user
+      authorizedkeyscommand,^/(tmp|var/tmp|dev/shm|home)/,HIGH,Keys come from a program in an unusual path
+      authorizedkeyscommand,^/,LOW,Keys come from a program: check that it is expected
+      trustedusercakeys,^/,LOW,Certificates signed by this CA can log in: check that it is expected
+      permitrootlogin,^yes$,MEDIUM,Root can log in with a password
+      ignorerhosts,^(no|shosts-only)$,MEDIUM,rhosts or shosts files of users are trusted
+      gatewayports,^(yes|clientspecified)$,MEDIUM,Forwarded ports can be reached from other hosts
+      permittunnel,^(yes|point-to-point|ethernet)$,MEDIUM,Clients can create VPN tunnels
+      include,(^|\s)/([^e]|e[^t]|et[^c]|etc/[^s]),MEDIUM,Settings are read from outside /etc/ssh
+
+sources:
+  - query: |
+      -- one row per line: keyword, value and the Match block it belongs to
+      LET Blocks(Path) = SELECT _value AS Block,
+             parse_string_with_regex(string=_value,
+                regex='^Match (?P<M>[^\\n]*)').M AS Match
+        FROM foreach(row=split(sep="\x01",
+             string=regex_replace(re='(?im)^[ \\t]*Match[ \\t=]+',
+                replace="\x01Match ",
+                source=read_file(filename=Path, length=1000000))))
+
+      LET Settings(Path) = SELECT * FROM foreach(row=Blocks(Path=Path),
+        query={
+          SELECT Path AS File, Match, lowcase(string=Keyword) AS Keyword,
+                 regex_replace(re='"', replace='', source=Value) AS Value,
+                 Line
+          FROM parse_records_with_regex(accessor="data", file=Block,
+             regex='(?m)^(?P<Line>[ \\t]*(?P<Keyword>[A-Za-z]+)(?:[ \\t]*=[ \\t]*|[ \\t]+)(?P<Value>[^\\r\\n#]*[^\\s#]))')
+        })
+
+      LET Main = SELECT * FROM Settings(Path=ConfigFile)
+
+      LET Included = SELECT * FROM foreach(
+        row={
+          SELECT * FROM foreach(row={
+              SELECT split(string=Value, sep='\\s+') AS Globs
+              FROM Main WHERE Keyword = "include"
+            }, query={
+              SELECT if(condition=_value =~ '^/', then=_value,
+                        else="/etc/ssh/" + _value) AS Glob
+              FROM foreach(row=Globs)
+            })
+        }, query={
+          SELECT * FROM foreach(row={
+              SELECT OSPath.String AS IncludedPath FROM glob(globs=Glob)
+            }, query={ SELECT * FROM Settings(Path=IncludedPath) })
+        })
+
+      -- the first matching rule of a line is reported
+      SELECT * FROM foreach(
+        row={
+          SELECT File, Match, Line, Keyword AS LineKeyword, Value AS LineValue
+          FROM chain(a=Main, b=Included)
+        },
+        query={
+          SELECT Severity, File, Match, Line, Reason,
+                 stat(filename=File).Mtime AS FileMtime
+          FROM Rules
+          WHERE Keyword = LineKeyword AND LineValue =~ ValueRegex
+          LIMIT 1
+        })
