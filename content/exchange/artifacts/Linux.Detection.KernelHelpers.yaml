@@ -1,0 +1,134 @@
+name: Linux.Detection.KernelHelpers
+author: "Ahmed Bahar - @zerotracedev"
+description: |
+  Checks the programs that the Linux kernel is configured to run by itself.
+
+  A few kernel settings hold the path of a user space program. The kernel
+  starts that program as root, in the host's namespaces, when something
+  happens: a process crashes, a module is requested, a device appears. An
+  attacker who can write one of these settings gets code execution as root
+  without a cron job, a service or a changed binary. Writing `core_pattern` or
+  `uevent_helper` from a privileged container is also a well known way to
+  escape to the host.
+
+  The artifact reads:
+
+  | Setting | Program runs when |
+  |---|---|
+  | `/proc/sys/kernel/core_pattern` | a process dumps core (only if the value starts with a pipe) |
+  | `/proc/sys/kernel/modprobe` | the kernel requests a module |
+  | `/proc/sys/kernel/poweroff_cmd` | the kernel starts an orderly shutdown |
+  | `/proc/sys/kernel/hotplug`, `/sys/kernel/uevent_helper` | a device event is sent |
+  | `/proc/sys/fs/binfmt_misc/*` | a file with a registered format is executed (runs as the calling user) |
+
+  Each program is rated:
+
+  - `HIGH`: the program, or one of its arguments, is in a world-writable,
+    hidden, container or `/proc` path; the program file is not owned by root or
+    is writable by everyone; or the kernel is set to run a shell or a script
+    interpreter directly.
+  - `MEDIUM`: the program is not in `ExpectedHelpers`, or is a `binfmt_misc`
+    interpreter with the `C` flag, which makes it run with the
+    credentials of a setuid file.
+  - `INFO`: nothing unusual. Hidden unless `ShowAll` is set.
+
+  `Reasons` lists every check that matched. Add crash handlers or interpreters
+  that are normal in your environment to `ExpectedHelpers`.
+
+  These settings are lost on reboot. To find out how a value was set, look at
+  `/etc/sysctl.conf`, `/etc/sysctl.d`, `/etc/binfmt.d` and `/usr/lib/binfmt.d`.
+
+  * ATT&CK tactics: Persistence, Privilege Escalation
+  * ATT&CK techniques: T1546 Event Triggered Execution, T1611 Escape to Host
+
+reference:
+  - https://attack.mitre.org/techniques/T1546/
+  - https://attack.mitre.org/techniques/T1611/
+  - https://man7.org/linux/man-pages/man5/core.5.html
+  - https://docs.kernel.org/admin-guide/sysctl/kernel.html
+  - https://docs.kernel.org/admin-guide/binfmt-misc.html
+
+type: CLIENT
+
+precondition: SELECT OS From info() where OS = 'linux'
+
+parameters:
+  - name: ExpectedHelpers
+    description: Programs that are normal for these settings. Matched against the full path of the program.
+    type: regex
+    default: ^(/usr)?/s?bin/(modprobe|poweroff|true|false)$|^/usr/share/apport/apport$|^(/usr)?/lib/systemd/systemd-coredump$|^/usr/libexec/abrt-hook-ccpp$|^/usr/(bin|libexec/qemu-binfmt)/(qemu-[a-z0-9_]+(-static|-binfmt-P)?|[a-z0-9_]+-binfmt-P)$|^/usr/bin/(python3\.[0-9]+|jexec|cli|mono|wine|llvm-runtime\.binfmt)$|^/usr/lib/binfmt-support/run-detectors$|^/init$
+  - name: SuspiciousPathRegex
+    description: Programs or arguments that contain one of these paths are reported as HIGH.
+    type: regex
+    default: (^|[\s|=])/(tmp|var/tmp|dev|run/user|home|proc)/|/\.|/(overlay2?|containers?|containerd|docker|kubelet)/
+  - name: InterpreterRegex
+    description: Shells and interpreters that the kernel should not run directly. Not applied to binfmt_misc.
+    type: regex
+    default: /(busybox|env|(ba|da|k|z)?sh|python[0-9.]*|perl|ruby|php|nc|ncat|socat|curl|wget)$
+  - name: ShowAll
+    description: Also report programs with no findings.
+    type: bool
+
+sources:
+  - query: |
+      LET Settings = SELECT OSPath.String AS Setting,
+             regex_replace(re='\\s+$', replace='',
+                source=read_file(filename=OSPath, length=4096)) AS Value
+        FROM glob(globs=["/proc/sys/kernel/core_pattern",
+                         "/proc/sys/kernel/modprobe",
+                         "/proc/sys/kernel/poweroff_cmd",
+                         "/proc/sys/kernel/hotplug",
+                         "/sys/kernel/uevent_helper",
+                         "/proc/sys/fs/binfmt_misc/*"])
+        WHERE NOT Setting =~ '/binfmt_misc/(register|status)$'
+
+      -- a core_pattern without a leading pipe is a file name, not a program
+      LET Programs = SELECT Setting, Value,
+             Setting =~ '/binfmt_misc/' AS IsBinfmt,
+             if(condition=Setting =~ '/binfmt_misc/',
+                then=parse_string_with_regex(string=Value,
+                       regex='(?m)^interpreter (?P<P>.+)$').P,
+                else=parse_string_with_regex(string=Value,
+                       regex='^\\|?\\s*(?P<P>/\\S*)').P) AS Program
+        FROM Settings
+        WHERE Value
+          AND NOT (Setting =~ 'core_pattern$' AND NOT Value =~ '^\\|')
+
+      LET Checked = SELECT *, stat(filename=Program) AS File,
+             if(condition=IsBinfmt, then=Program, else=Value) AS Command,
+             -- make relative links absolute enough for the path check
+             regex_replace(source=stat(filename=Program).Data.Link || "",
+                re='^(\\.\\./)+', replace='/') AS LinkTarget,
+             parse_string_with_regex(string=Value,
+                regex='(?m)^flags: (?P<F>\\S*)$').F AS Flags
+        FROM Programs
+
+      LET Rated = SELECT *,
+             filter(list=(
+                if(condition=Command =~ SuspiciousPathRegex
+                          OR LinkTarget =~ SuspiciousPathRegex,
+                   then="suspicious path"),
+                if(condition=File AND File.Sys.Uid != 0,
+                   then="not owned by root"),
+                -- the mode of a symlink is always rwxrwxrwx
+                if(condition=File AND File.Mode.String =~ '^[^L].{6}.w',
+                   then="writable by everyone"),
+                if(condition=NOT IsBinfmt AND Program =~ InterpreterRegex,
+                   then="shell or interpreter")), regex='.+') AS High,
+             filter(list=(
+                if(condition=NOT Program =~ ExpectedHelpers,
+                   then="not an expected helper"),
+                if(condition=IsBinfmt AND Flags =~ 'C',
+                   then="runs with setuid credentials")), regex='.+') AS Medium
+        FROM Checked
+
+      SELECT if(condition=High, then="HIGH",
+                else=if(condition=Medium, then="MEDIUM", else="INFO")) AS Severity,
+             Setting, Program, LinkTarget, Value, High + Medium AS Reasons,
+             if(condition=File, then=TRUE, else=FALSE) AS FileExists,
+             File.Sys.Uid AS Uid, File.Mode.String AS Mode,
+             File.Mtime AS Mtime,
+             if(condition=File, then=hash(path=Program,
+                hashselect="SHA256").SHA256) AS Hash
+      FROM Rated
+      WHERE ShowAll OR Severity != "INFO"
