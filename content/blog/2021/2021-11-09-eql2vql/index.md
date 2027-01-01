@@ -294,7 +294,7 @@ $ python3 parser/eql2vql.py -p SysmonETWProvider ~/projects/detection-rules/rule
 Created artifact 'Windows.Sysmon.EventDetection' with 1 detections
 ```
 
-> [!TIP] Advantage of ETW
+> [!NOTE] Advantage of ETW
 > We have previously discussed how event logs can be [turned off or
 > disabled](/blog/2021/2021-01-29-disabled-event-log-files-a3529a08adbe/)
 > which would interfere with tools that rely on event logs

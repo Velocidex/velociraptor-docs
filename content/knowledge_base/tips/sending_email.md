@@ -60,7 +60,7 @@ SELECT mail(
 FROM scope()
 ```
 
-> [!TIP]
+> [!NOTE]
 > This encoding is handled automatically by the
 > [`Generic.Utils.SendEmail`](/artifact_references/pages/generic.utils.sendemail/)
 > artifact described [below](/knowledge_base/tips/sending_email/#the-genericutilssendemail-artifact).
@@ -259,7 +259,7 @@ SELECT * FROM Artifact.Generic.Utils.SendEmail(
 )
 ```
 
-> [!NOTE]
+> [!TIP]
 > Some e-mail clients (like Evolution) do not follow the RFC 2045
 > specification and fail to parse e-mails with boundaries using
 > certain characters. Set `UseSimpleBoundary` to "true" in

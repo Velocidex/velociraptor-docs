@@ -55,7 +55,7 @@ for testing, so it is generally recommended unless you have a strong preference
 for something else. If you choose to use another Linux distro then please note
 that it needs to be one that uses systemd, although most do these days.
 
-> [!NOTE] Network filtering requirements
+> [!IMPORTANT] Network filtering requirements
 > The virtual machine must be able to receive connections over *both* ports 80 and
 > 443. Be sure to check inbound filtering Access Control Lists to ensure that
 > access is allowed. When using SSL, both the client communication and the Admin

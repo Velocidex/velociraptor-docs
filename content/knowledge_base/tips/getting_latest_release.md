@@ -61,7 +61,7 @@ gpg:               imported: 1
 ```
 
 
-> [!WARNING] API limiting
+> [!TIP] API limiting
 > GitHub limits how many unauthenticated API requests are allowed per IP
 > address. If you need to increase this limit, create a personal access
 > token (see

@@ -24,7 +24,7 @@ described in the [deployment options](/docs/deployment/#command-line-investigati
 [artifact collection](/docs/cli/commands/artifacts/#-artifacts-collect-), and
 [query command](/docs/cli/commands/query/) page.
 
-> [!NOTE] Filesystem permissions on the command line
+> [!WARNING] Filesystem permissions on the command line
 > When installed as a service, Velociraptor's datastore directory is owned by the
 > service account named `velociraptor` and accessible to the `velociraptor` user
 > group. New users often aren't aware of this fact and run CLI commands on the

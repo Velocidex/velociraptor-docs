@@ -554,7 +554,7 @@ Sun Nov  7 11:32:29 2021: vql: Time 0: Test: Sending response part 0 334 B (1 ro
 Sun Nov  7 11:32:29 2021: vql: Query Stats: {"RowsScanned":2,"PluginsCalled":2,"FunctionsCalled":2,"ProtocolSearch":0,"ScopeCopy":9}
 ```
 
-> [!TIP] Triggering external code based on server events
+> [!NOTE] Triggering external code based on server events
 > The above query demonstrates a common use case for the API - notifying
 > an external script of an event occurring on the server. For example
 > external python scripts can be notified when a specific artifact is

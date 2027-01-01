@@ -81,7 +81,7 @@ below shows how that looks in the windows task manager
 ![CPU control keeps Velociraptor at 15%](cpu_utilization.png)
 
 
-> [!TIP] Choosing an appropriate CPU limit
+> [!WARNING] Choosing an appropriate CPU limit
 > By reducing the allowed CPU utilization, Velociraptor will be slowed
 > down so collections will take longer. You may need to increase the
 > collection timeout to correspond with the extra time it takes.

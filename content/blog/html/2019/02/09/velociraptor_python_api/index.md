@@ -53,7 +53,7 @@ verify that the certificate each end presents was issued by the
 Velociraptor CA.
 
 
-> [!NOTE]
+> [!WARNING]
 > If you need to have extra security in your environment you should keep
 > the original server.config.yaml file generated in an offline location,
 > then deploy a redacted file (without the CA.private\_key value) on the

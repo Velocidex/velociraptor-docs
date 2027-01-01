@@ -49,7 +49,7 @@ making it easy to target the collection of many files in a single operation.
 > especially when performing bulk file collections.
 
 
-> [!TIP] File Upload Deduplication
+> [!NOTE] File Upload Deduplication
 > Velociraptor automatically deduplicates files before uploading them. If
 > different artifacts request the same file within the same collection on an
 > endpoint, the file is only transferred and stored once. This deduplication is

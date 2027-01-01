@@ -114,7 +114,7 @@ logical device so it can be parsed.
 This means that all paths returned from the `ntfs` accessor start with
 the device name, e.g. `\\.\C:`.
 
-> [!TIP] NTFS parsing and full disk encryption
+> [!NOTE] NTFS parsing and full disk encryption
 > Since Velociraptor operates on the logical device it if not affected
 > by full disk encryption such as Bitlocker. Velociraptor will be able
 > to parse the raw NTFS filesystem regardless of the disk encryption
@@ -202,7 +202,7 @@ ID:
 
 The MFT ID can be take from the output of `glob()` or `parse_mft()`.
 
-> [!TIP] What is this inode all about?
+> [!NOTE] What is this inode all about?
 > In the above you will sometimes see the term `inode` referred to. This
 > term traditionally comes from the Sleuthkit and is a string consisting
 > of a triple of mft id, type id and stream id, e.g. `974-16-0`
@@ -350,7 +350,7 @@ be very large, however only about 30mb was actually collected.
 ![The USN journal collected](image47.png)
 
 
-> [!TIP]
+> [!NOTE]
 > Downloading the file from the `Uploaded Files` tab will pad the sparse
 > regions and produce a large file with ranges of 0 in it. On the other
 > hand, exporting the zip file from the `Overview` tab will store the
