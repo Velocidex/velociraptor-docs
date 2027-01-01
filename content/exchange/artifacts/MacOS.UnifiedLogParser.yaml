@@ -24,6 +24,7 @@ precondition: SELECT OS From info() where OS = 'darwin'
 tools:
   - name: UnifiedLogParser
     url: https://github.com/mandiant/macos-UnifiedLogs/releases/download/v1.0.0/unifiedlog_parser
+    expected_hash: df999b2f7bc4e76252e22637c7b1de87171799e3c9d8ded26f2451952a7c57b7
 
 sources:
   - query: |

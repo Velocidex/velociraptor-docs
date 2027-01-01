@@ -14,6 +14,7 @@ type: CLIENT
 tools:
   - name: DIEC
     url: https://github.com/horsicq/DIE-engine/releases/download/3.03b/die_win64_portable_3.03.zip
+    expected_hash: 02a498b0622a89bdd7dd576a4710a1355914716ad94eea72f9c02dbdc8c8ff27
 
 precondition: SELECT OS From info() where OS = 'windows'
 

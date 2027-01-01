@@ -12,6 +12,7 @@ author: Wes Lambert -- @therealwlambert
 tools:
   - name: Zircolite
     url: https://github.com/wagga40/Zircolite/releases/download/2.8.1/zircolite_win10.exe
+    expected_hash: ea7d0b20f31248d5175d7516630739140c90a5d348fdfafeeb5a77ae6868ba20
 parameters:
   - name: EVTXPath
     default: 'C:\Windows\System32\winevt\Logs'

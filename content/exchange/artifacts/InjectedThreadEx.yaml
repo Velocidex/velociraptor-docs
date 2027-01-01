@@ -31,6 +31,7 @@ resources:
 tools:
     - name: Get-InjectedThreadEx
       url: https://gist.githubusercontent.com/mgreen27/b37467aa725e0445d966c9589c90381a/raw/a3f8ac05fead58f5ba9465da67ae5881576b1762/Get-InjectedThreadEx.ps1
+      expected_hash: 021ea0b4e65d9a07e9bfc56841ba4ad2c6f8702be897f7680658fab96ae1dd7e
 
 parameters:
   - name: TargetPid
