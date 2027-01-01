@@ -1,0 +1,125 @@
+name: Linux.Detection.ProcBindMounts
+author: "Ahmed Bahar - @zerotracedev"
+description: |
+  Finds mounts on top of a process directory in `/proc`, the trick used to
+  hide a running process on Linux without a rootkit.
+
+  `ps`, `top`, `pgrep` and most monitoring agents list processes by reading
+  `/proc/<pid>`. Bind mounting an empty directory over it hides the
+  process: it keeps running, but every tool that reads `/proc` sees an
+  empty directory and skips it.
+
+  ```
+  mkdir /tmp/.empty
+  mount -o bind /tmp/.empty /proc/4242
+  ```
+
+  ATT&CK lists this as T1564.013 (Bind Mounts). The same idea works on a
+  single file: mounting over
+  `/proc/<pid>/cmdline`, `/proc/<pid>/environ` or `/proc/<pid>/exe` changes
+  what responders see for that process.
+
+  The mount itself cannot be hidden this way, because the kernel lists it in
+  `/proc/<pid>/mountinfo`. This artifact reads `mountinfo` once per mount
+  namespace and reports every mount point under `/proc/<number>`:
+
+  - `HIGH`: the whole process directory is covered (`/proc/<pid>`). The
+    process is hidden.
+  - `MEDIUM`: a file or directory inside a process directory is covered
+    (for example `/proc/<pid>/cmdline`). Some of the process's details are
+    replaced.
+
+  `Root` is the directory or file that was mounted on top, i.e. where the
+  decoy lives (for example `/tmp/.empty`), and `Source` is the device it
+  belongs to. `PID` is the hidden process ID as seen in that mount
+  namespace's `/proc`. `ViewedFromPid` is the process whose `mountinfo` was
+  read, which tells you which namespace (host or container) the mount is in.
+
+  Container runtimes mask files such as `/proc/kcore` or `/proc/keys` with
+  mounts, but those are not under a numeric process directory, so they are
+  not reported. Run the artifact as root: without root, only the mount
+  namespaces of processes the client is allowed to inspect are checked.
+
+  To unhide a process found by this artifact, run `umount /proc/<pid>` in the
+  same mount namespace (with `nsenter -t <ViewedFromPid> -m` for a container).
+
+  * ATT&CK tactic: Defense Evasion (Stealth)
+  * ATT&CK technique: T1564.013 Hide Artifacts: Bind Mounts
+
+reference:
+  - https://attack.mitre.org/techniques/T1564/013/
+  - https://www.kernel.org/doc/html/latest/filesystems/proc.html
+  - https://man7.org/linux/man-pages/man5/proc_pid_mountinfo.5.html
+
+type: CLIENT
+
+precondition: SELECT OS From info() where OS = 'linux'
+
+parameters:
+  - name: ScanAllNamespaces
+    description: |
+      Read the mount table of every mount namespace on the host (containers
+      included). If unset, only the client's own mount namespace is read.
+    type: bool
+    default: Y
+  - name: MountPointRegex
+    description: Mount points to report. The default matches /proc/<pid> and anything below it.
+    type: regex
+    default: ^/proc/[0-9]+(/|$)
+
+sources:
+  - query: |
+      -- One process per mount namespace. Without root the namespace link of
+      -- other users' processes is unreadable, so /proc/self is always included.
+      LET Namespaces = SELECT * FROM chain(
+          a={ SELECT "self" AS Pid, "" AS MountNamespace FROM scope() },
+          b={ SELECT * FROM if(condition=ScanAllNamespaces,
+                then={
+                  SELECT OSPath.Dirname.Dirname.Basename AS Pid,
+                         Data.Link AS MountNamespace
+                  FROM glob(globs="/proc/[0-9]*/ns/mnt")
+                  WHERE Data.Link
+                  GROUP BY MountNamespace
+                }) })
+
+      -- mountinfo fields, see proc_pid_mountinfo(5):
+      -- id parent major:minor root mount_point options [optional...] - fstype source super_options
+      LET Mounts = SELECT * FROM foreach(row=Namespaces,
+          query={
+            SELECT Pid AS ViewedFromPid, MountNamespace,
+                   parse_string_with_regex(
+                     string=Line,
+                     regex='^(?P<MountID>[0-9]+) (?P<ParentID>[0-9]+) (?P<Device>[0-9]+:[0-9]+) (?P<Root>\\S+) (?P<MountPoint>\\S+) (?P<Options>\\S+)(?: \\S+)* - (?P<FSType>\\S+) (?P<Source>\\S+) (?P<SuperOptions>\\S+)$') AS M
+            FROM parse_lines(filename="/proc/" + Pid + "/mountinfo")
+          })
+
+      -- mountinfo escapes space, tab, newline and backslash as octal.
+      LET Unescape(P) = regex_replace(
+          source=regex_replace(
+            source=regex_replace(
+              source=regex_replace(source=P, re='\\\\040', replace=' '),
+              re='\\\\011', replace='\t'),
+            re='\\\\012', replace='\n'),
+          re='\\\\134', replace='\\')
+
+      LET Hits = SELECT Unescape(P=M.MountPoint) AS MountPoint,
+             Unescape(P=M.Root) AS Root,
+             M.Source AS Source, M.FSType AS FSType, M.Device AS Device,
+             M.Options AS Options, M.MountID AS MountID, M.ParentID AS ParentID,
+             ViewedFromPid, MountNamespace
+        FROM Mounts
+        WHERE M.MountPoint =~ MountPointRegex
+
+      -- mount IDs are unique across namespaces, so this removes the copy seen via /proc/self
+      SELECT if(condition=MountPoint =~ '^/proc/[0-9]+/?$',
+                then="HIGH", else="MEDIUM") AS Severity,
+             parse_string_with_regex(string=MountPoint,
+                regex='^/proc/(?P<PID>[0-9]+)').PID AS PID,
+             MountPoint, Root, Source, FSType, Device, Options,
+             MountID, ParentID, ViewedFromPid, MountNamespace
+      FROM Hits
+      GROUP BY MountID
+
+column_types:
+  - name: PID
+    type: int
