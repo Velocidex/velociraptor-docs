@@ -129,8 +129,6 @@ pane view by clicking the collapse button at the upper right.
 ![Full screen notebook](fullscreen.png)
 
 
-
-
 ## Running artifacts in a notebook
 
 A VQL cell can call an artifact directly, in the same way as any
