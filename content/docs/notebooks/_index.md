@@ -129,3 +129,68 @@ pane view by clicking the collapse button at the upper right.
 ![Full screen notebook](fullscreen.png)
 
 
+## Running artifacts in a notebook
+
+A VQL cell can call an artifact directly, in the same way as any
+other VQL query. This is useful for running server artifacts,
+testing an artifact's logic, or post-processing results without
+leaving the notebook.
+
+Notebooks run on the server, so an artifact called from a notebook
+also runs on the server — locally, rather than on a client. Calling
+a client artifact from a notebook does not schedule a collection on
+any endpoint, and the results describe the server itself. For
+example, this query returns information about the server host:
+
+```vql
+SELECT * FROM Artifact.Generic.Client.Info()
+```
+
+To run an artifact from a notebook:
+
+1. Open a notebook, or create one by following the
+   [Creating Your First Notebook](/docs/notebooks/creating-your-first-notebook/)
+   walkthrough, and add a VQL cell.
+2. Call the artifact as if it were a VQL plugin, by prefixing its
+   name with `Artifact.`:
+
+   ```vql
+   SELECT * FROM Artifact.ArtifactName()
+   ```
+
+3. Run the cell. The artifact's results are shown in the cell, just
+   like the results of any other VQL query, and later cells can
+   query or post-process them further.
+
+You can select individual columns, and if the artifact has multiple
+[sources](/docs/vql/artifacts/calling/#sources) you can run just
+one of them with the `source` argument:
+
+```vql
+SELECT Hostname, OS, Platform
+FROM Artifact.Generic.Client.Info(source='BasicInformation')
+```
+
+If you do not specify a source, all of the artifact's sources run
+and their results are concatenated into a single table.
+[Parameters](/docs/artifacts/parameters/) for the called artifact
+are passed as keyword arguments, for example
+`Artifact.ArtifactName(parameter1='value1')`. See
+[Calling artifacts from VQL](/docs/vql/artifacts/calling/#parameters)
+for the full syntax.
+
+A few things to keep in mind when running artifacts this way:
+
+- The artifact runs on the server, so a platform-specific client
+  artifact (for example a Windows artifact called from a notebook
+  on a Linux server) may return no rows at all. It never collects
+  from your clients. To collect an artifact from clients, use the
+  [collect_client](/vql_reference/server/collect_client/) plugin
+  for a single client, or the [hunt](/vql_reference/server/hunt/)
+  function to target multiple clients.
+- [Preconditions](/docs/vql/artifacts/calling/#preconditions) in
+  the called artifact are not evaluated by default. Pass
+  `preconditions=TRUE` if you want them to apply.
+- Because no collection lifecycle is started, collection limits
+  such as `max_rows` do not apply to artifacts called from a
+  notebook.
